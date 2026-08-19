@@ -1,0 +1,12 @@
+{
+  "owner": "Dimas Vidillah Christian",
+  "owned_by_label": "Owned by Dimas Vidillah Christian",
+  "classification": "Public-safe documentation",
+  "default_language": "id",
+  "secondary_language": "en",
+  "latest_label": "LATEST",
+  "latest_documentation_version": "5.27.0",
+  "latest_runtime_version": "5.27.0",
+  "latest_tui_version": "1.26.1",
+  "release_channel": "stable"
+}
