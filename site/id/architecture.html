@@ -1,0 +1,27 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Arsitektur dan Alur Kerja | SOC Automation</title><meta name="description" content="Public-safe bilingual SOC Automation documentation"><link rel="stylesheet" href="../assets/docs.css"></head><body><header><span class="brand">SOC Automation Documentation</span><span class="badge">LATEST · v5.27.0</span><div class="search"><input id="q" placeholder="Search documentation..."><div id="results" class="results"></div></div></header><div class="layout"><nav class="sidebar"><div class="lang"><a href="architecture.html">ID</a><a href="../en/architecture.html">EN</a></div><a class="" href="index.html">SOC Automation — Manual Operasional Lengkap</a><a class="" href="overview.html">Gambaran Sistem</a><a class="active" href="architecture.html">Arsitektur dan Alur Kerja</a><a class="" href="installation.html">Instalasi Automation dari Awal</a><a class="" href="configuration.html">Konfigurasi</a><a class="" href="tui-reference.html">Referensi Lengkap TUI</a><a class="" href="feature-ai.html">Feature dan AI Control Center</a><a class="" href="privacy-ai.html">Privacy, Local AI, dan Gemini</a><a class="" href="autofp.html">Auto-FP dan Manual Reconciliation</a><a class="" href="notifications-viewers.html">Telegram dan Viewer</a><a class="" href="operations.html">Operasi Harian</a><a class="" href="update-backup-rollback.html">Update, Backup, dan Rollback</a><a class="" href="runbooks.html">Runbook Gangguan</a><a class="" href="troubleshooting.html">Troubleshooting</a><a class="" href="security.html">Keamanan dan Hardening</a><a class="" href="validation.html">Pengujian dan Acceptance</a><a class="" href="known-issues.html">Known Issues dan Batasan</a><a class="" href="version-history.html">Riwayat Versi</a></nav><main><div class="ownership">Owned by Dimas Vidillah Christian · Public-safe documentation</div><h1>Arsitektur dan Alur Kerja</h1>
+<h2 id="runtime-blue-green">Runtime blue/green</h2>
+<p>SocMaster memonitor heartbeat, PID, restart budget, backoff, startup readiness, graceful shutdown, dan active slot. Hanya worker aktif yang boleh intake. Worker standby mempertahankan readiness tetapi tidak memproses tiket.</p>
+<h2 id="pipeline-penuh">Pipeline penuh</h2>
+<pre><code>
+Jira JQL
+  → validasi project/status/assignee
+  → persistent lease + processing state
+  → Open → L1 Analysis → Waiting
+  → resolve Alert ID
+  → fetch alert SIEM
+  → Local AI sensitive-path discovery
+  → deterministic Python sanitization
+  → residual scan + privacy gate
+  → sharing allowlist / Gemini
+  → output privacy gate
+  → Jira analysis field
+  → decision gate
+      ├─ FALSE POSITIVE eksplisit → False Incident → Done → SIEM close
+      └─ lainnya/ambigu → tetap Waiting
+  → Telegram
+  → audit event + completion/failure state
+</code></pre>
+<h2 id="snapshot-konfigurasi">Snapshot konfigurasi</h2>
+<p>Setiap tiket memakai profile, revision, hash, dan effective feature snapshot saat tiket mulai diproses. Perubahan feature di tengah proses tidak mencampur keputusan dua konfigurasi.</p>
+<h2 id="cutover">Cutover</h2>
+<p>Target standby diverifikasi, active slot diganti atomik, source menunggu drain, target menjalani stabilization, dan automatic failback dilakukan jika target tidak sehat.</p><footer>Owned by Dimas Vidillah Christian | Documentation v5.27.0 LATEST | Manager/TUI v1.26.1</footer></main><aside class="toc"><b>On this page</b><a href="#runtime-blue-green">Runtime blue/green</a><a href="#pipeline-penuh">Pipeline penuh</a><a href="#snapshot-konfigurasi">Snapshot konfigurasi</a><a href="#cutover">Cutover</a></aside></div><script src="../assets/docs.js"></script></body></html>

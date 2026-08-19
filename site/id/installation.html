@@ -1,0 +1,34 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Instalasi Automation dari Awal | SOC Automation</title><meta name="description" content="Public-safe bilingual SOC Automation documentation"><link rel="stylesheet" href="../assets/docs.css"></head><body><header><span class="brand">SOC Automation Documentation</span><span class="badge">LATEST · v5.27.0</span><div class="search"><input id="q" placeholder="Search documentation..."><div id="results" class="results"></div></div></header><div class="layout"><nav class="sidebar"><div class="lang"><a href="installation.html">ID</a><a href="../en/installation.html">EN</a></div><a class="" href="index.html">SOC Automation — Manual Operasional Lengkap</a><a class="" href="overview.html">Gambaran Sistem</a><a class="" href="architecture.html">Arsitektur dan Alur Kerja</a><a class="active" href="installation.html">Instalasi Automation dari Awal</a><a class="" href="configuration.html">Konfigurasi</a><a class="" href="tui-reference.html">Referensi Lengkap TUI</a><a class="" href="feature-ai.html">Feature dan AI Control Center</a><a class="" href="privacy-ai.html">Privacy, Local AI, dan Gemini</a><a class="" href="autofp.html">Auto-FP dan Manual Reconciliation</a><a class="" href="notifications-viewers.html">Telegram dan Viewer</a><a class="" href="operations.html">Operasi Harian</a><a class="" href="update-backup-rollback.html">Update, Backup, dan Rollback</a><a class="" href="runbooks.html">Runbook Gangguan</a><a class="" href="troubleshooting.html">Troubleshooting</a><a class="" href="security.html">Keamanan dan Hardening</a><a class="" href="validation.html">Pengujian dan Acceptance</a><a class="" href="known-issues.html">Known Issues dan Batasan</a><a class="" href="version-history.html">Riwayat Versi</a></nav><main><div class="ownership">Owned by Dimas Vidillah Christian · Public-safe documentation</div><h1>Instalasi Automation dari Awal</h1>
+<h2 id="1-prasyarat-host">1. Prasyarat host</h2>
+<ul><li>WSL/Linux 64-bit dengan user non-root khusus operasi.</li><li>Python sesuai <code>requirements.txt</code>, <code>venv</code>, <code>pip</code>, <code>tmux</code>, <code>systemd --user</code>, <code>curl</code>, <code>unzip</code>, <code>sha256sum</code>.</li><li>Akses jaringan ke Jira, SIEM, Gemini (jika aktif), Telegram (jika aktif), VirusTotal (jika aktif).</li><li>Ollama/Local AI tersedia pada endpoint lokal bila Local AI digunakan.</li><li>Ruang disk untuk releases, backups, audit, SQLite, dan logs.</li></ul>
+<h2 id="2-struktur-direktori">2. Struktur direktori</h2>
+<pre><code>
+~/SOC-Automation/
+├── current → releases/vX.Y.Z
+├── releases/
+├── manager/
+├── shared/
+│   ├── .env
+│   ├── audit_logs/
+│   ├── logs/
+│   ├── control/
+│   ├── workers/
+│   └── ticket_locks.sqlite3
+└── .venv/
+</code></pre>
+<p><code>current</code> harus berupa symlink release aktif. Data persistent berada di <code>shared</code>, bukan di release directory.</p>
+<h2 id="3-virtual-environment">3. Virtual environment</h2>
+<pre><code>
+python3 -m venv ~/SOC-Automation/.venv
+~/SOC-Automation/.venv/bin/pip install -r ~/SOC-Automation/current/requirements.txt
+</code></pre>
+<h2 id="4-shared-configuration">4. Shared configuration</h2>
+<p>Buat <code>shared/.env</code> dari template internal. Set permission minimum <code>0600</code>. Jangan menaruh credential di source release atau dokumentasi.</p>
+<h2 id="5-service-dan-tmux">5. Service dan tmux</h2>
+<p>Pasang user service untuk Manual False-Incident dan Background Auto-FP jika digunakan. Viewer dapat dijalankan oleh user service atau tmux sesuai TUI.</p>
+<h2 id="6-preflight-sebelum-start-pertama">6. Preflight sebelum start pertama</h2>
+<p>Jalankan Configuration Preflight, Runtime Health, Privacy Regression, Local AI Diagnostic, dan Maintenance Readiness. Semua blocker harus diperbaiki sebelum Full Automation.</p>
+<h2 id="7-start-pertama">7. Start pertama</h2>
+<p>Gunakan TUI → Runtime Control → Start All. Pilih mode aman lebih dahulu, misalnya Manual False-Incident <code>SHADOW</code> dan Background Auto-FP <code>SHADOW</code>. Verifikasi master PID, active worker PID, service active, Jira connectivity, dan provider status.</p>
+<h2 id="8-acceptance-criteria">8. Acceptance criteria</h2>
+<ul><li>Hanya satu active worker.</li><li>SQLite integrity <code>ok</code>.</li><li>Jira dan SIEM preflight lulus.</li><li>Privacy regression lulus.</li><li>Viewer hanya listen pada localhost.</li><li>Tidak ada secret pada log/status endpoint.</li></ul><footer>Owned by Dimas Vidillah Christian | Documentation v5.27.0 LATEST | Manager/TUI v1.26.1</footer></main><aside class="toc"><b>On this page</b><a href="#1-prasyarat-host">1. Prasyarat host</a><a href="#2-struktur-direktori">2. Struktur direktori</a><a href="#3-virtual-environment">3. Virtual environment</a><a href="#4-shared-configuration">4. Shared configuration</a><a href="#5-service-dan-tmux">5. Service dan tmux</a><a href="#6-preflight-sebelum-start-pertama">6. Preflight sebelum start pertama</a><a href="#7-start-pertama">7. Start pertama</a><a href="#8-acceptance-criteria">8. Acceptance criteria</a></aside></div><script src="../assets/docs.js"></script></body></html>
