@@ -1,0 +1,28 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="SOC Automation Arsitektur"><title>Arsitektur · SOC Automation</title><link rel="stylesheet" href="../assets/docs.css"></head><body><header class="topbar"><a class="brand" href="../index.html" title="Portfolio Home">SOC Automation Platform</a><div class="top-actions"><span class="pill">LATEST · v5.27.0</span><a class="navbtn" href="../index.html">Portfolio</a><a class="navbtn" href="https://github.com/christiandimasvidillah/soc-automation-releases/releases/latest" target="_blank" rel="noopener">Download</a><a class="navbtn active" href="../en/architecture.html">English</a></div></header><div class="layout"><aside class="sidebar"><input id="search" class="search" placeholder="Cari halaman…"><nav class="nav"><a class="" href="index.html">Beranda</a><a class="" href="overview.html">Ikhtisar Portofolio</a><a class="active" href="architecture.html">Arsitektur</a><a class="" href="installation.html">Instalasi</a><a class="" href="configuration.html">Konfigurasi</a><a class="" href="tui-reference.html">Referensi TUI</a><a class="" href="feature-ai.html">Kontrol Fitur &amp; AI</a><a class="" href="privacy-ai.html">Privasi, Local AI &amp; Gemini</a><a class="" href="jira-siem.html">Integrasi Jira &amp; SIEM</a><a class="" href="autofp.html">Auto-FP &amp; Rekonsiliasi</a><a class="" href="notifications-viewers.html">Notifikasi &amp; Viewer</a><a class="" href="operations.html">Operasi Harian</a><a class="" href="update-backup-rollback.html">Update, Backup &amp; Rollback</a><a class="" href="runbooks.html">Runbook Operasional</a><a class="" href="troubleshooting.html">Troubleshooting</a><a class="" href="security.html">Keamanan &amp; Hardening</a><a class="" href="validation.html">Pengujian &amp; Acceptance</a><a class="" href="known-issues.html">Known Issues</a><a class="" href="version-history.html">Riwayat Versi</a></nav></aside><main class="content"><span class="eyebrow">Dokumentasi SOC Automation</span><h1>Arsitektur</h1><p class="lead">Arsitektur public-safe tanpa endpoint, credential, tenant, rule UUID, atau data produksi.</p><pre>Jira Ticket Intake
+        |
+        v
+Assignment + Persistent Locking
+        |
+        v
+Feature & AI Control Center
+  |                     |
+  | Jira Intake Only    | Full Analysis
+  v                     v
+Waiting + Telegram   SIEM Evidence
+                           |
+                           v
+                 Deterministic Sanitization
+                           |
+                           v
+                 Local AI Residual Detection
+                           |
+                           v
+                      Privacy Gate
+                           |
+                           v
+                    Gemini Analysis
+                           |
+                           v
+                   Policy Decision
+                    /      |      \
+                  Jira    SIEM   Telegram</pre><h2>Komponen</h2><ul><li>SocMaster dan active/standby worker.</li><li>Feature control dan per-ticket snapshot.</li><li>Privacy pipeline sebelum external AI.</li><li>Background Auto-FP dan Manual False-Incident.</li><li>TUI, Status Viewer, Documentation Viewer, audit, dan logs.</li></ul></main></div><footer class="footer">Designed, built, and maintained by <strong>Dimas Vidillah Christian</strong><br>Documentation v5.27.0 · LATEST · Bahasa Indonesia</footer><script src="../assets/docs.js"></script></body></html>
