@@ -1,8 +1,10 @@
 {
+  "latest_runtime": "5.27.0",
+  "latest_manager_tui": "1.27.9",
+  "latest_full_installer": "5.27.0",
+  "latest_manager_release": "manager-v1.27.9",
   "owner": "Dimas Vidillah Christian",
-  "version": "5.27.0",
-  "tui": "1.27.8",
   "status": "latest",
-  "release_url": "https://github.com/christiandimasvidillah/soc-automation-releases/releases/latest",
-  "content_edition": "detailed"
+  "channel": "stable",
+  "manager_release_url": "https://github.com/christiandimasvidillah/soc-automation-releases/releases/tag/manager-v1.27.9"
 }
