@@ -1,31 +1,19 @@
-## Hasil fresh-install acceptance v5.27.0 + Manager/TUI v1.27.11
+## Final fresh-install acceptance — default dan custom root
 
-Pengujian fresh installation dilakukan pada WSL Ubuntu 26.04 LTS menggunakan package Full Installer yang dibangun setelah Manager/TUI v1.27.11 diterapkan.
+Full Installer berbasis runtime v5.27.0 dan Manager/TUI v1.27.11 telah diuji pada WSL Ubuntu 26.04 LTS.
 
-Hasil pada root default:
-
-```text
-Installation root          : ~/SOC-Automation
-Installer execution        : PASS
-Runtime installation       : PASS
-Virtual environment        : PASS
-Manager/TUI installation   : PASS
-Automatic root detection   : PASS
-Explicit --root            : PASS
-Interactive curses startup : PASS
-```
-
-Perintah berikut berhasil membuka TUI:
+Jalur root default berhasil:
 
 ```bash
+python3 install.py
 ~/SOC-Automation/manager/soc-tui
 ```
 
-Perintah dengan root eksplisit juga berhasil:
+Jalur custom root juga berhasil tanpa argumen tambahan saat launcher dijalankan:
 
 ```bash
-~/SOC-Automation/manager/soc-tui \
-  --root "$HOME/SOC-Automation"
+python3 install.py --root "$HOME/SOC-Automation-Custom-Test"
+~/SOC-Automation-Custom-Test/manager/soc-tui
 ```
 
-Aplikasi curses harus dijalankan langsung pada terminal interaktif. Jangan menguji TUI menggunakan pipe, output redirection, command substitution, atau subprocess tanpa pseudo-terminal.
+Hasil membuktikan bahwa installer membuat virtual environment, release aktif, Manager/TUI, metadata `.installation-root`, dan launcher root-aware secara benar pada kedua jalur instalasi.

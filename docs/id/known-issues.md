@@ -1,5 +1,5 @@
-## Batasan pengujian curses
+## Fresh-install portability status
 
-TUI berbasis curses membutuhkan terminal interaktif. Menjalankan TUI melalui pipe, redirection, build subprocess tanpa pseudo-terminal, atau background command dapat menghasilkan `cbreak()`/`nocbreak()` error walaupun launcher dan instalasi valid.
+Masalah generated installer dan non-interactive launcher validation pada internal build v1.27.9–v1.27.10 telah ditutup oleh Manager/TUI v1.27.11.
 
-Gunakan validation stub atau Python compile untuk automated launcher testing. Gunakan terminal interaktif untuk acceptance TUI sebenarnya.
+Instalasi root default dan custom root telah lolos acceptance. TUI curses tetap harus dijalankan langsung pada terminal interaktif.

@@ -1,31 +1,19 @@
-## Fresh-install acceptance for v5.27.0 + Manager/TUI v1.27.11
+## Final fresh-install acceptance — default and custom roots
 
-Fresh-install testing was performed on WSL Ubuntu 26.04 LTS using a Full Installer built after applying Manager/TUI v1.27.11.
+The Full Installer based on runtime v5.27.0 and Manager/TUI v1.27.11 was tested on WSL Ubuntu 26.04 LTS.
 
-Default-root results:
-
-```text
-Installation root          : ~/SOC-Automation
-Installer execution        : PASS
-Runtime installation       : PASS
-Virtual environment        : PASS
-Manager/TUI installation   : PASS
-Automatic root detection   : PASS
-Explicit --root            : PASS
-Interactive curses startup : PASS
-```
-
-The following command opened the TUI successfully:
+The default-root path passed:
 
 ```bash
+python3 install.py
 ~/SOC-Automation/manager/soc-tui
 ```
 
-The explicit-root command also succeeded:
+The custom-root path also passed without an additional argument when launching the installed TUI:
 
 ```bash
-~/SOC-Automation/manager/soc-tui \
-  --root "$HOME/SOC-Automation"
+python3 install.py --root "$HOME/SOC-Automation-Custom-Test"
+~/SOC-Automation-Custom-Test/manager/soc-tui
 ```
 
-Curses applications must be launched directly from an interactive terminal. Do not test the TUI through pipes, output redirection, command substitution, or a subprocess without a pseudo-terminal.
+The results confirm that the installer correctly creates the virtual environment, active release, Manager/TUI, `.installation-root` metadata, and root-aware launcher for both installation paths.

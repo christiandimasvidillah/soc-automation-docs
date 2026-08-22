@@ -1,5 +1,5 @@
-## Curses test limitation
+## Fresh-install portability status
 
-The curses-based TUI requires an interactive terminal. Running the TUI through a pipe, redirection, a build subprocess without a pseudo-terminal, or a background command may produce `cbreak()`/`nocbreak()` errors even when the launcher and installation are valid.
+The generated-installer and non-interactive launcher-validation defects in internal builds v1.27.9–v1.27.10 are closed by Manager/TUI v1.27.11.
 
-Use a validation stub or Python compilation for automated launcher tests. Use an interactive terminal for actual TUI acceptance.
+Both default-root and custom-root installations passed acceptance. The curses TUI must still be launched directly from an interactive terminal.

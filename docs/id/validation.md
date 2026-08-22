@@ -1,19 +1,16 @@
-## Fresh-install acceptance — root default
-
-Status acceptance root default:
+## Final Full Installer acceptance — PASS
 
 ```text
-Download/distribution path : PASS
-Installer execution        : PASS
-Runtime copied             : PASS
-Manager copied             : PASS
-Virtual environment        : PASS
-Current symlink            : PASS
-Automatic root detection   : PASS
-Explicit root override     : PASS
-TUI startup                : PASS
+Default-root installation       : PASS
+Default-root autodetection      : PASS
+Default-root explicit --root    : PASS
+Custom-root installation        : PASS
+Custom-root autodetection       : PASS
+Interactive TUI startup         : PASS
+Generated installer compile     : PASS
+Extracted installer compile     : PASS
+Internal checksums              : PASS
+Package scan                    : PASS
 ```
 
-Pesan `_curses.error: cbreak() returned ERR` yang muncul saat TUI dijalankan melalui pipe atau subprocess non-interaktif tidak diklasifikasikan sebagai kegagalan launcher. Acceptance TUI harus dilakukan langsung pada terminal dengan `stdin` dan `stdout` berupa TTY.
-
-Custom-root acceptance tetap wajib diselesaikan sebelum Full Installer revision baru dipromosikan sebagai Latest.
+Full Installer revision 2 dapat dipromosikan setelah nama file final, SHA-256 final, `SHA256SUMS`, dan `release.json` dibuat dari artifact yang sama.

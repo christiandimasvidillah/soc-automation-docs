@@ -1,7 +1,7 @@
-## Acceptance update — v1.27.11 on the default root
+## Full Installer v5.27.0-r2 — Portable Full Installation Release
 
-A fresh installation on WSL Ubuntu 26.04 LTS successfully installed runtime v5.27.0 and Manager/TUI v1.27.11 under `~/SOC-Automation`.
+**Status:** Ready for publication after final artifact checksum generation  
+**Runtime:** v5.27.0  
+**Manager/TUI:** v1.27.11
 
-The launcher opened the TUI successfully through both automatic root detection and explicit `--root`. The earlier curses error was confirmed to be caused by a non-interactive execution context rather than a root-aware launcher defect.
-
-The new Full Installer revision remains **pending** until custom-root testing is complete.
+Revision 2 adds a root-aware launcher, installation-root metadata, shared-directory initialization, generated-installer compilation, extracted-installer compilation, isolated launcher validation, and fresh-install acceptance for both default and custom roots.
