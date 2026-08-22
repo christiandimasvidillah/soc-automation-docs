@@ -1,10 +1,34 @@
----
-title: "Portfolio Overview"
----
+# Portfolio Overview
 
-<span class="eyebrow">SOC Automation Documentation</span>
-<p class="lead">SOC Automation combines SOC operations, workflow automation, privacy engineering, AI safety, observability, and secure release engineering.</p>
-<section><h2>Purpose</h2><p>The project reduces repetitive work, enforces consistent processing, protects sensitive-data boundaries, and creates sufficient audit evidence for later review.</p></section>
-<section><h2>Problems addressed</h2><ul><li>Manual context switching between Jira, SIEM, threat intelligence, and Telegram.</li><li>Sensitive evidence may reach an external AI provider without appropriate sanitization.</li><li>The same ticket may be processed repeatedly or by multiple workers.</li><li>Automatic closure without guardrails may create false negatives.</li><li>Manual updates are difficult to reproduce, verify, and roll back.</li><li>Scattered documentation makes onboarding and operational recovery difficult.</li></ul></section>
-<section><h2>Design principles</h2><div class="cards"><article><h3>Fail closed</h3><p>Failed queries, ambiguous identities, privacy-gate failures, or inconsistent states result in manual review.</p></article><article><h3>Deterministic first</h3><p>Python performs the primary sanitization; Local AI only helps detect residual sensitive data.</p></article><article><h3>Operator controlled</h3><p>Profiles and action modes are selected through the TUI and recorded in audit logs.</p></article><article><h3>Idempotent</h3><p>Persistent locks and result states prevent duplication and support targeted retries.</p></article><article><h3>Observable</h3><p>Workers, services, queues, history, AI providers, and circuit breakers are visible.</p></article><article><h3>Transactional</h3><p>Updates are staged, validated, activated atomically, and rolled back when post-deployment verification fails.</p></article></div></section>
-<section><h2>Skills demonstrated</h2><ul><li>Python, Linux/WSL, curses TUI, SQLite, systemd user services, and tmux.</li><li>REST API integrations for Jira, SIEM, AI, Telegram, and threat intelligence.</li><li>A privacy-preserving AI pipeline with a defined external-provider boundary.</li><li>Blue/green runtime operations, health checks, backups, updates, rollback, and recovery.</li><li>GitHub Pages, GitHub Releases, installer scanning, and bilingual technical documentation.</li></ul></section>
+SOC Automation is a cybersecurity automation portfolio project combining SOC operations, workflow engineering, privacy engineering, AI safety, observability, and secure release engineering.
+
+## Objectives
+
+- Reduce repetitive triage work.
+- Keep Jira and SIEM workflows consistent.
+- Prevent sensitive raw evidence from being sent directly to external AI.
+- Prevent duplicate processing through persistent locks and idempotency.
+- Provide traceable decisions through audit and history.
+- Make updates, rollback, and installer distribution reproducible.
+
+## Design principles
+
+### Fail closed
+
+Query failures, ambiguous identity, blocked privacy gates, expired candidates, or inconsistent live state result in manual review.
+
+### Deterministic first
+
+Python performs primary sanitization. Local AI only searches for residual sensitive data.
+
+### Operator controlled
+
+Profiles, features, action modes, updates, backups, rollback, diagnostics, and installer builds are managed through the TUI.
+
+### Observable and auditable
+
+Master, workers, services, queues, ticket stages, providers, modes, circuit breakers, logs, audit, and history are inspectable.
+
+## Demonstrated skills
+
+Python, Linux/WSL, curses TUI, REST APIs, Jira, SIEM, Local AI, Gemini, SQLite, background services, tmux, systemd user services, blue/green operations, privacy gates, secure package distribution, GitHub Pages, GitHub Releases, and bilingual documentation.

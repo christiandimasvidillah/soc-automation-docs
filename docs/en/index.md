@@ -1,10 +1,39 @@
----
-title: "Home"
----
+# Home
 
-<span class="eyebrow">SOC Automation Documentation</span>
-<p class="lead">Comprehensive operational documentation for understanding, installing, configuring, operating, securing, monitoring, updating, and recovering SOC Automation.</p>
-<section><h2>Where to start</h2><ol><li>If this is the first time you are reviewing the project, read Portfolio Overview and then Architecture.</li><li>For a new installation, follow Installation from checksum verification through commissioning.</li><li>After installation, complete the local configuration and run configuration preflight and privacy regression.</li><li>Read the TUI Reference before starting services or enabling automated actions.</li><li>Use Daily Operations for startup, monitoring, mode changes, and shutdown.</li><li>Use Operational Runbooks and Troubleshooting when an operational issue occurs.</li></ol></section>
-<section><h2>What the automation does</h2><div class="cards"><article><h3>Ticket orchestration</h3><p>Searches Jira tickets, validates assignment, normalizes workflow status, acquires a persistent lock, and prevents duplicate processing.</p></article><article><h3>SIEM evidence</h3><p>Retrieves SIEM evidence only when the effective feature state permits it and binds the evidence to the correct alert identity.</p></article><article><h3>Privacy before AI</h3><p>Runs deterministic sanitization first, uses Local AI to detect residual sensitive data, and lets the privacy gate decide whether Gemini may be called.</p></article><article><h3>Controlled response</h3><p>Checks policy, allowlists, risk, candidate binding, rate limits, and circuit breakers before any action.</p></article><article><h3>Operational control</h3><p>Provides a TUI, web viewers, health information, logs, audit, history, backup, update, rollback, and diagnostics.</p></article><article><h3>Secure release</h3><p>Builds installers from an explicit active-file allowlist and validates secrets, compilation, manifests, checksums, and ZIP integrity.</p></article></div></section>
-<section><h2>Four primary usage paths</h2><ul><li>New installation: Full Installer → local configuration → commissioning → SHADOW mode.</li><li>Existing installation: incremental patch → readiness check → dry run → transactional apply → verification.</li><li>JIRA_INTAKE_ONLY: Jira Waiting status and Telegram notification; raw SIEM evidence and AI providers are not called.</li><li>FULL_AUTOMATION: Jira → SIEM → privacy pipeline → AI → policy → Jira, SIEM, and Telegram actions.</li></ul></section>
-<div class="callout info"><strong>Important principle</strong><br/>The automation assists analysts; it does not remove analyst accountability. Uncertainty must lead to manual review, not automatic closure.</div>
+This documentation explains SOC Automation for new users, operators, portfolio reviewers, and maintainers.
+
+## Current release status
+
+- Runtime: **v5.27.0**
+- Manager/TUI: **v1.27.11**
+- Full Installer: **v5.27.0-r2**
+- Channel: **Stable**
+- Default-root acceptance: **PASS**
+- Custom-root acceptance: **PASS**
+
+## Recommended reading path
+
+1. Read **Portfolio Overview** to understand the problem space.
+2. Read **Architecture** to understand the control plane, data plane, state, and integrations.
+3. Follow **Complete Installation** for package verification, default/custom roots, configuration, and commissioning.
+4. Study **TUI Reference** before starting services or enabling automatic actions.
+5. Use **Daily Operations**, **Runbooks**, and **Troubleshooting** during operation.
+6. Review **Security**, **Validation**, **Known Issues**, and **Version History** before upgrades or releases.
+
+## Main flow
+
+```text
+Jira intake
+→ assignment and persistent lock
+→ feature snapshot
+→ SIEM evidence (when effective ON)
+→ deterministic sanitization
+→ Local AI residual detection
+→ privacy gate
+→ Gemini analysis (when allowed)
+→ policy decision
+→ Jira / SIEM / Telegram
+→ audit, history, and health
+```
+
+> Uncertainty, identity mismatch, privacy failure, or partial state must end in manual review rather than automatic closure.

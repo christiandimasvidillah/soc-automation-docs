@@ -1,11 +1,27 @@
-<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Pengujian &amp; Acceptance"><title>Pengujian &amp; Acceptance - SOC Automation Platform</title><link rel="stylesheet" href="../assets/docs.css"></head><body><header class="site-header"><button class="mobile-menu" data-menu-toggle aria-label="Toggle navigation">Menu</button><a class="brand" href="../index.html"><span class="brand-mark">SO</span><span>SOC Automation Platform</span></a><div class="header-actions"><span class="status-badge">LATEST - Runtime v5.27.0 - TUI v1.27.9</span><a class="header-link" href="../en/validation.html">English</a><a class="header-link portfolio-link" href="../index.html">Portofolio</a><a class="header-link" href="https://github.com/christiandimasvidillah/soc-automation-releases/releases/latest">Download</a></div></header><div class="docs-shell"><aside class="sidebar"><p class="sidebar-title">Dokumentasi operasional</p><a href="index.html">Beranda</a><a href="overview.html">Ikhtisar</a><a href="architecture.html">Arsitektur</a><a href="installation.html">Instalasi</a><a href="configuration.html">Konfigurasi</a><a href="tui-reference.html">Referensi TUI</a><a href="feature-ai.html">Feature dan AI</a><a href="privacy-ai.html">Privacy dan AI</a><a href="jira-siem.html">Jira dan SIEM</a><a href="autofp.html">Auto-FP</a><a href="notifications-viewers.html">Notifikasi dan Viewer</a><a href="operations.html">Operasi Harian</a><a href="update-backup-rollback.html">Update dan Rollback</a><a href="runbooks.html">Runbook</a><a href="troubleshooting.html">Troubleshooting</a><a href="security.html">Keamanan</a><a href="validation.html">Validasi</a><a href="known-issues.html">Known Issues</a><a href="version-history.html">Riwayat Versi</a></aside><div class="content-wrap"><article class="article"><div class="article-header"><h1>Pengujian &amp; Acceptance</h1><div class="article-meta"><span class="meta-chip">Runtime v5.27.0</span><span class="meta-chip">Manager/TUI v1.27.9</span><span class="meta-chip">Bahasa Indonesia</span></div></div><p><span class="eyebrow">Dokumentasi SOC Automation</span></p>
-<p class="lead">Gate yang harus lulus sebelum release dianggap stabil.</p>
-<section><h2>Functional</h2><ul><li>Ticket intake dan workflow.</li><li>Lock, idempotency, retry.</li><li>SIEM retrieval.</li><li>Privacy pipeline.</li><li>Telegram.</li><li>Manual reconciliation dan Auto-FP.</li><li>Viewer dan TUI.</li></ul></section>
-<section><h2>Safety</h2><ul><li>No-action saat SHADOW.</li><li>No-SIEM/no-AI saat JIRA_INTAKE_ONLY.</li><li>Privacy residual blocker.</li><li>Wrong UUID/hash/candidate expiry.</li><li>Circuit breaker dan rate limit.</li></ul></section>
-<section><h2>Distribution</h2><ul><li>Active source scan.</li><li>Installer scan.</li><li>Secret findings = 0.</li><li>Synthetic fixture dicatat eksplisit.</li><li>Compile seluruh payload.</li><li>Internal SHA256SUMS.</li><li>Manifest integrity.</li><li>External checksum.</li><li>ZIP integrity.</li><li>Installation simulation.</li></ul></section>
-<section><h2>v5.27.0 SHA-256</h2><pre>8c07e00097fd0758c95a9cc59ed249a874dc74055026302663dcc2915359cb71</pre></section>
-
-<h2 id="acceptance-custom-root">Acceptance custom root</h2>
-<p>Uji default root, custom root, metadata, environment override, explicit <code>--root</code>, dan pesan error effective root.</p>
-<h2 id="acceptance-custom-root_1">Acceptance custom root</h2>
-<p>Uji default root, custom root, metadata, environment override, explicit <code>--root</code>, dan pesan error effective root.</p></article></div></div><footer class="site-footer">Designed, built, and maintained by Dimas Vidillah Christian</footer><script src="../assets/docs.js"></script></body></html>
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Validation"><title>Validation - SOC Automation Platform</title><link rel="stylesheet" href="../assets/docs.css"></head><body><header class="site-header"><button class="mobile-menu" data-menu-toggle aria-label="Toggle navigation">Menu</button><a class="brand" href="../index.html"><span class="brand-mark">SO</span><span>SOC Automation Platform</span></a><div class="header-actions"><span class="status-badge">latest - Runtime v5.27.0 - TUI v1.27.11</span><a class="header-link" href="../en/validation.html">English</a><a class="header-link portfolio-link" href="../index.html">Portofolio</a><a class="header-link" href="https://github.com/christiandimasvidillah/soc-automation-releases/releases/latest">Download</a></div></header><div class="docs-shell"><aside class="sidebar"><p class="sidebar-title">Dokumentasi operasional</p><a href="index.html">Beranda</a><a href="overview.html">Ikhtisar</a><a href="architecture.html">Arsitektur</a><a href="installation.html">Instalasi</a><a href="configuration.html">Konfigurasi</a><a href="tui-reference.html">Referensi TUI</a><a href="feature-ai.html">Feature dan AI</a><a href="privacy-ai.html">Privacy dan AI</a><a href="jira-siem.html">Jira dan SIEM</a><a href="autofp.html">Auto-FP</a><a href="notifications-viewers.html">Notifikasi dan Viewer</a><a href="operations.html">Operasi Harian</a><a href="update-backup-rollback.html">Update dan Rollback</a><a href="runbooks.html">Runbook</a><a href="troubleshooting.html">Troubleshooting</a><a href="security.html">Keamanan</a><a href="validation.html">Validasi</a><a href="known-issues.html">Known Issues</a><a href="version-history.html">Riwayat Versi</a></aside><div class="content-wrap"><article class="article"><div class="article-header"><h1>Validation</h1><div class="article-meta"><span class="meta-chip">Runtime v5.27.0</span><span class="meta-chip">Manager/TUI v1.27.11</span><span class="meta-chip">Bahasa Indonesia</span></div></div><h1 id="pengujian-acceptance">Pengujian &amp; Acceptance</h1>
+<h2 id="functional-gates">Functional gates</h2>
+<p>Ticket intake, workflow, lock, retry, SIEM retrieval, privacy pipeline, AI schema, Telegram, viewer, manual reconciliation, dan Auto-FP.</p>
+<h2 id="safety-gates">Safety gates</h2>
+<p>No-action pada SHADOW, no-SIEM/no-AI pada intake-only, privacy blocker, wrong UUID/hash, candidate expiry, circuit breaker, rate limit, dan partial recovery.</p>
+<h2 id="distribution-gates">Distribution gates</h2>
+<ul>
+<li>Active source scan: PASS</li>
+<li>Installer ZIP scan: PASS</li>
+<li>Secret findings: 0</li>
+<li>Generated installer compile: PASS</li>
+<li>Installed TUI compile: PASS</li>
+<li>Custom-root simulation: PASS</li>
+<li>Extracted installer compile: PASS</li>
+<li>Internal checksums: PASS</li>
+<li>ZIP integrity: PASS</li>
+</ul>
+<h2 id="fresh-install-acceptance">Fresh-install acceptance</h2>
+<pre><code class="language-text">WSL Ubuntu 26.04 LTS
+Default-root installation  : PASS
+Default-root autodetection : PASS
+Explicit --root            : PASS
+Custom-root installation   : PASS
+Custom-root autodetection  : PASS
+Interactive TUI startup    : PASS
+</code></pre>
+<p>Full Installer v5.27.0-r2 hanya boleh dipublikasikan menggunakan artifact final dan SHA-256 final yang sama.</p></article></div></div><footer class="site-footer">Designed, built, and maintained by Dimas Vidillah Christian</footer><script src="../assets/docs.js"></script></body></html>

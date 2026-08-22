@@ -1,10 +1,42 @@
----
-title: "Konfigurasi"
----
+# Konfigurasi
 
-<span class="eyebrow">Dokumentasi SOC Automation</span>
-<p class="lead">Cara mengatur secret, runtime settings, profiles, feature flags, action modes, dan provider AI.</p>
-<section><h2>Kategori</h2><div class="cards"><article><h3>Secrets</h3><p>Credential Jira, SIEM, Telegram, Gemini, dan VirusTotal. Hanya disimpan lokal.</p></article><article><h3>Runtime</h3><p>Polling interval, max workers, JQL, status names, timeout, retry, dan path.</p></article><article><h3>Feature control</h3><p>Profile, configured flags, effective state, revision, dan config hash.</p></article><article><h3>Action modes</h3><p>Manual False-Incident dan Background Auto-FP.</p></article><article><h3>AI</h3><p>Provider, endpoint, model, allowed models, timeout, dan availability.</p></article><article><h3>Policy</h3><p>Allowlist, rule scope, blocker, evidence requirements, TTL, dan rate limit.</p></article></div></section>
-<section><h2>Operating profiles</h2><ul><li>FULL_AUTOMATION — pipeline penuh dan action sesuai mode.</li><li>JIRA_INTAKE_ONLY — tidak mengambil SIEM dan tidak memanggil AI; Jira Waiting dan Telegram tetap berjalan.</li><li>PRIVACY_LOCAL_AI_ONLY — privacy processing lokal tanpa Gemini.</li><li>AI_ANALYSIS_NO_AUTO_ACTION — analysis aktif tetapi action otomatis diblokir atau SHADOW.</li><li>MAINTENANCE_SAFE_MODE — intake/action dibatasi selama maintenance.</li><li>CUSTOM — kombinasi individual yang tetap melalui dependency validation.</li></ul></section>
-<section><h2>Configured vs Effective</h2><p>Configured adalah pilihan operator. Effective adalah kondisi yang benar-benar digunakan setelah profile, dependency, provider availability, dan policy diterapkan.</p><div class="callout info"><strong>Contoh</strong><br/>Gemini configured ON dapat menjadi effective BLOCKED ketika SIEM retrieval atau privacy sanitization OFF.</div></section>
-<section><h2>Mengubah konfigurasi</h2><ol><li>Buka Feature Control Center.</li><li>Pilih profile atau fitur individual.</li><li>Tinjau dependency dan effective preview.</li><li>Apply perubahan.</li><li>Catat revision dan audit.</li><li>Verifikasi Dashboard, Web Viewer, dan satu polling cycle.</li></ol></section>
+## Kategori konfigurasi
+
+### Secrets
+
+Jira, SIEM, Telegram, Gemini, VirusTotal, dan credential lain hanya disimpan lokal. Dashboard hanya boleh menunjukkan `CONFIGURED` atau `MISSING`.
+
+### Runtime
+
+Polling interval, JQL, timeout, retry, worker count, status names, paths, retention, dan thresholds.
+
+### Feature control
+
+Profile, configured flags, effective state, revision, dependency reason, dan config hash.
+
+### Action policy
+
+Mode Auto-FP/manual reconciliation, allowlist, rule scope, evidence requirement, TTL, rate limit, dan circuit breaker.
+
+## Operating profiles
+
+- `FULL_AUTOMATION`: pipeline penuh sesuai action mode.
+- `JIRA_INTAKE_ONLY`: Jira Waiting + Telegram; SIEM/AI dilewati.
+- `PRIVACY_LOCAL_AI_ONLY`: privacy processing lokal tanpa Gemini.
+- `AI_ANALYSIS_NO_AUTO_ACTION`: analysis aktif, action diblokir atau SHADOW.
+- `MAINTENANCE_SAFE_MODE`: intake/action dibatasi selama maintenance.
+- `CUSTOM`: konfigurasi individual yang tetap melalui dependency validation.
+
+## Configured vs effective
+
+Configured adalah pilihan operator. Effective adalah hasil setelah profile, dependencies, provider availability, dan policy. Jangan menyimpulkan fitur aktif hanya karena service berjalan.
+
+## Prosedur perubahan aman
+
+1. Periksa ticket in-flight.
+2. Pilih profile atau feature melalui TUI.
+3. Tinjau effective preview dan blocker.
+4. Apply lalu catat revision/config hash.
+5. Verifikasi Dashboard dan Viewer.
+6. Uji satu polling cycle.
+7. Rollback konfigurasi bila hasil tidak sesuai.

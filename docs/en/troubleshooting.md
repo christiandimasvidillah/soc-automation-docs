@@ -1,36 +1,25 @@
-## TUI reports `cbreak() returned ERR`
+# Troubleshooting
 
-The following message indicates that curses does not have a valid interactive terminal:
+## TUI does not start
 
-```text
-_curses.error: cbreak() returned ERR
-_curses.error: nocbreak() returned ERR
-```
+Check `.venv/bin/python`, `manager/soc_control_tui.py`, `current/VERSION`, `.installation-root`, launcher permissions, and interactive terminal availability.
 
-Avoid launching the TUI with patterns such as:
+## `cbreak()` / `nocbreak()` errors
 
-```bash
-soc-tui | tee output.log
-soc-tui > output.log
-OUTPUT="$(soc-tui)"
-```
+Curses has no TTY. Do not use pipes, redirection, command substitution, or non-interactive subprocesses. Launch `manager/soc-tui` directly.
 
-Launch it directly:
+## Tickets are not processed
 
-```bash
-~/SOC-Automation/manager/soc-tui
-```
+Check JQL, effective `jira_polling`, worker role, locks, Jira status, circuit breaker, last poll, and logs.
 
-Use an explicit root when required:
+## Waiting without AI
 
-```bash
-~/SOC-Automation/manager/soc-tui --root "$HOME/SOC-Automation"
-```
+Check profile, SIEM effective state, privacy gate, Local AI/Gemini availability, and manual-review reason.
 
-Terminal checks:
+## Package rejected
 
-```bash
-test -t 0 && echo "stdin TTY PASS"
-test -t 1 && echo "stdout TTY PASS"
-printf 'TERM=<%s>\n' "${TERM-UNSET}"
-```
+Check application identity, package type, version, minimum version, manifest file list, checksum, and compile gates.
+
+## Checksum mismatch
+
+Do not install. Confirm that ZIP and checksum are a matching pair and the file was not renamed after checksum generation.

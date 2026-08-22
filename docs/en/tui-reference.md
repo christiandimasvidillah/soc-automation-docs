@@ -1,15 +1,29 @@
----
-title: "TUI Reference"
----
+# TUI Reference
 
-<span class="eyebrow">SOC Automation Documentation</span>
-<p class="lead">Every menu, its purpose, impact, recommended use, and expected result.</p>
-<section><h2>Dashboard</h2><p>Displays runtime and TUI versions, active slot, master, workers, PIDs, roles, health, SQLite integrity, service status, feature profile, Local AI, Gemini, viewers, and live tickets. Green means healthy, active, or alive; yellow means standby, shadow, or ready; red means failed, dead, or inactive; UNKNOWN means the collector has insufficient evidence.</p></section>
-<section><h2>Runtime Control</h2><ul><li>Live ticket processing — automatically refreshes active tickets and processing stages.</li><li>Reconcile ghost tickets — aligns local state with live Jira state.</li><li>Ticket observability — displays queues, attempts, duration, failures, and stuck states.</li><li>Ticket history — shows retained completed and failed results.</li><li>Restart workers — performs a controlled slot restart.</li><li>Start ALL — starts the runtime and supporting services with selected modes.</li><li>Graceful Stop runtime — drains and stops the master and workers only.</li><li>Graceful Stop ALL — disables action modes, stops services, drains the runtime, verifies inactivity, and writes audit.</li></ul></section>
-<section><h2>Update Manager</h2><ul><li>Inspect the package and manifest.</li><li>Verify SHA-256.</li><li>Run the maintenance-readiness gate.</li><li>Dry-run the patch without changing files.</li><li>Apply the runtime patch transactionally.</li><li>Apply a Manager/TUI update.</li><li>View deployment and release status.</li><li>Roll back to the previous or a specified version.</li></ul></section>
-<section><h2>Audit Viewer</h2><p>Reads audit files in read-only mode from restricted paths. Use Summary for normal review and Full JSON only when detailed technical evidence is required.</p></section>
-<section><h2>Log Viewer</h2><p>Focus on timestamps, components, ticket keys, stages, error codes, fingerprints, retries, transitions, and recovery. Never copy secrets or raw evidence into public locations.</p></section>
-<section><h2>Diagnostics</h2><ul><li>System health and filesystem checks.</li><li>Configuration preflight.</li><li>Privacy regression and sanitizer diagnostics.</li><li>Local AI endpoint, model, and schema checks.</li><li>Runtime health and readiness.</li><li>Backup verification.</li><li>Auto-FP and manual-reconciliation diagnostics.</li><li>Release qualification.</li></ul></section>
-<section><h2>Viewer Services</h2><p>Starts, stops, restarts, and reports status and URLs for Status Viewer and Documentation Viewer. Local viewers must remain bound to the loopback interface.</p></section>
-<section><h2>Maintenance</h2><ul><li>Cleanup and retention.</li><li>Sharing allowlist management.</li><li>Ticket reprocessing and live-state reconciliation.</li><li>Secret scanning and Safe Full Installer builds.</li><li>Backup verification.</li><li>Compilation and test utilities.</li></ul></section>
-<section><h2>Feature Control Center</h2><p>Displays configured and effective states, profiles, revisions, dependency reasons, Local AI, Gemini, and individual feature controls.</p></section>
+## General navigation
+
+Use arrow keys, Enter, and the footer-defined back action. The TUI must run directly in an interactive terminal.
+
+## Dashboard
+
+Runtime/TUI versions, active slot, master, workers, health, services, feature profile, AI provider/model, viewers, database, and live tickets.
+
+## Runtime Control
+
+Live processing, ghost reconciliation, observability/history, worker restart, Start ALL, Graceful Stop runtime, and Graceful Stop ALL.
+
+## Update Manager
+
+Package inspection, checksum, readiness, dry-run, transactional runtime apply, Manager/TUI update, deployment status, and rollback.
+
+## Diagnostics
+
+Configuration preflight, privacy regression, Local AI schema/model, runtime health, backup verification, release qualification, action-engine diagnostics, and filesystem checks.
+
+## Maintenance
+
+Retention, cleanup, allowlists, ticket reprocessing, live reconciliation, secret scan, Safe Full Installer build, installer ZIP scan, compilation, and tests.
+
+## Status interpretation
+
+`HEALTHY/RUNNING/ACTIVE` is proven healthy; `READY/STANDBY/SHADOW` is available but not full action; `FAILED/DEAD/STOPPED` requires action; `UNKNOWN` is insufficient evidence.

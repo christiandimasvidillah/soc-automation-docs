@@ -1,10 +1,34 @@
----
-title: "Ikhtisar Portofolio"
----
+# Ikhtisar Portofolio
 
-<span class="eyebrow">Dokumentasi SOC Automation</span>
-<p class="lead">SOC Automation menggabungkan operasi SOC, workflow automation, privacy engineering, AI safety, observability, dan secure release engineering.</p>
-<section><h2>Tujuan</h2><p>Tujuan proyek adalah mengurangi pekerjaan berulang, membuat proses lebih konsisten, menjaga batas data sensitif, dan menyediakan bukti audit yang cukup agar setiap keputusan dapat diperiksa ulang.</p></section>
-<section><h2>Masalah yang diselesaikan</h2><ul><li>Perpindahan manual antara Jira, SIEM, threat intelligence, dan Telegram.</li><li>Evidence sensitif berisiko terkirim ke AI eksternal tanpa sanitasi.</li><li>Tiket dapat diproses ulang atau oleh beberapa worker.</li><li>Auto-close tanpa guardrail dapat menghasilkan false negative.</li><li>Update manual sulit direproduksi, diverifikasi, dan di-rollback.</li><li>Dokumentasi tersebar menyulitkan onboarding dan recovery.</li></ul></section>
-<section><h2>Prinsip desain</h2><div class="cards"><article><h3>Fail closed</h3><p>Query gagal, identity ambigu, privacy gate gagal, atau state tidak konsisten menghasilkan manual review.</p></article><article><h3>Deterministic first</h3><p>Python melakukan sanitasi utama; Local AI hanya membantu menemukan residual.</p></article><article><h3>Operator controlled</h3><p>Profile dan action mode dipilih melalui TUI dan dicatat.</p></article><article><h3>Idempotent</h3><p>Persistent lock dan result state mencegah duplikasi dan mendukung retry terarah.</p></article><article><h3>Observable</h3><p>Worker, service, queue, history, AI provider, dan circuit breaker dapat dilihat.</p></article><article><h3>Transactional</h3><p>Update distage, divalidasi, diaktifkan atomik, dan di-rollback jika verification gagal.</p></article></div></section>
-<section><h2>Kemampuan yang diperlihatkan</h2><ul><li>Python, Linux/WSL, curses TUI, SQLite, systemd user services, dan tmux.</li><li>REST API integration untuk Jira, SIEM, AI, Telegram, dan threat intelligence.</li><li>Privacy-preserving AI pipeline dengan external-provider boundary.</li><li>Blue/green runtime, health, backup, update, rollback, dan recovery.</li><li>GitHub Pages, GitHub Releases, installer scanning, dan dokumentasi bilingual.</li></ul></section>
+SOC Automation adalah proyek portofolio cybersecurity automation yang menggabungkan operasi SOC, workflow engineering, privacy engineering, AI safety, observability, dan secure release engineering.
+
+## Tujuan
+
+- Mengurangi pekerjaan triage yang repetitif.
+- Menjaga konsistensi Jira dan SIEM workflow.
+- Mencegah raw evidence sensitif dikirim langsung ke external AI.
+- Mencegah duplicate processing melalui persistent lock dan idempotency.
+- Menyediakan keputusan yang dapat ditelusuri melalui audit dan history.
+- Membuat update, rollback, dan distribusi installer dapat direproduksi.
+
+## Prinsip desain
+
+### Fail closed
+
+Query gagal, identity ambigu, privacy gate blocked, candidate expired, atau live state tidak sesuai menghasilkan manual review.
+
+### Deterministic first
+
+Python melakukan sanitasi utama. Local AI hanya mencari residual yang terlewat dan tidak menggantikan sanitizer.
+
+### Operator controlled
+
+Profile, feature, action mode, update, backup, rollback, diagnostics, dan installer build dikelola melalui TUI.
+
+### Observable dan auditable
+
+Master, worker, service, queue, ticket stage, provider, mode, circuit breaker, logs, audit, dan history dapat diperiksa.
+
+## Skill yang diperlihatkan
+
+Python, Linux/WSL, curses TUI, REST API, Jira, SIEM, Local AI, Gemini, SQLite, background services, tmux, systemd user services, blue/green operations, privacy gate, secure package distribution, GitHub Pages, GitHub Releases, dan dokumentasi bilingual.

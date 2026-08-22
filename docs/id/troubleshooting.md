@@ -1,36 +1,25 @@
-## TUI menampilkan `cbreak() returned ERR`
+# Troubleshooting
 
-Pesan berikut menunjukkan bahwa curses tidak memiliki terminal interaktif yang valid:
+## TUI tidak terbuka
 
-```text
-_curses.error: cbreak() returned ERR
-_curses.error: nocbreak() returned ERR
-```
+Periksa `.venv/bin/python`, `manager/soc_control_tui.py`, `current/VERSION`, `.installation-root`, permission launcher, dan terminal interaktif.
 
-Hindari menjalankan TUI dengan pola berikut:
+## `cbreak()` / `nocbreak()` error
 
-```bash
-soc-tui | tee output.log
-soc-tui > output.log
-OUTPUT="$(soc-tui)"
-```
+Curses tidak memiliki TTY. Jangan gunakan pipe, redirect, command substitution, atau subprocess non-interaktif. Jalankan `manager/soc-tui` langsung.
 
-Jalankan TUI langsung:
+## Tiket tidak diproses
 
-```bash
-~/SOC-Automation/manager/soc-tui
-```
+Periksa JQL, effective `jira_polling`, worker role, lock, Jira status, circuit breaker, last poll, dan logs.
 
-Jika perlu menentukan root:
+## Waiting tanpa AI
 
-```bash
-~/SOC-Automation/manager/soc-tui --root "$HOME/SOC-Automation"
-```
+Periksa profile, SIEM effective state, privacy gate, Local AI/Gemini availability, dan manual-review reason.
 
-Pemeriksaan terminal:
+## Package ditolak
 
-```bash
-test -t 0 && echo "stdin TTY PASS"
-test -t 1 && echo "stdout TTY PASS"
-printf 'TERM=<%s>\n' "${TERM-UNSET}"
-```
+Periksa application identity, package type, version, minimum version, manifest file list, checksum, dan compile gates.
+
+## Checksum mismatch
+
+Jangan install. Pastikan ZIP dan `.sha256` merupakan pasangan yang sama dan file tidak di-rename setelah checksum dibuat.

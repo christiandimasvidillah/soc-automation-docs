@@ -1,5 +1,21 @@
-## Fresh-install portability status
+# Known Issues
 
-The generated-installer and non-interactive launcher-validation defects in internal builds v1.27.9–v1.27.10 are closed by Manager/TUI v1.27.11.
+## Public edition
 
-Both default-root and custom-root installations passed acceptance. The curses TUI must still be launched directly from an interactive terminal.
+Environment-specific endpoints, identities, allowlists, thresholds, and configuration are hidden. Use internal runbooks for production details.
+
+## Full Installer
+
+For new installations only; do not apply it through the incremental Update Manager.
+
+## Curses
+
+The TUI requires an interactive terminal. Pipes/redirection may produce `cbreak()` errors even when installation is valid.
+
+## Superseded internal builds
+
+v1.27.9 had a generated-installer newline defect; v1.27.10 inherited the production environment during non-interactive launcher validation; v1.27.11 is the recommended cumulative update.
+
+## AI availability
+
+Configured ON may become effective BLOCKED. Always use effective state and fail-closed behavior.

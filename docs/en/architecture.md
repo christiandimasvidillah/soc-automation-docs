@@ -1,22 +1,46 @@
----
-title: "Architecture"
----
+# Architecture
 
-<span class="eyebrow">SOC Automation Documentation</span>
-<p class="lead">The relationship between the control plane, data plane, persistent state, and external integrations.</p>
-<section><h2>Primary flow</h2><pre>Jira polling
-  -&gt; eligibility and assignment
-  -&gt; persistent ticket lock
-  -&gt; feature snapshot
-     -&gt; JIRA_INTAKE_ONLY: Waiting + Telegram
-     -&gt; FULL: SIEM evidence
-              -&gt; deterministic sanitization
-              -&gt; Local AI residual detection
-              -&gt; privacy gate
-              -&gt; Gemini analysis
-              -&gt; policy decision
-              -&gt; Jira / SIEM / Telegram
-  -&gt; audit + history + health</pre></section>
-<section><h2>Control plane</h2><ul><li>SocMaster manages the active slot, standby slot, and worker lifecycle.</li><li>The Manager/TUI controls startup, shutdown, updates, rollback, diagnostics, viewers, maintenance, and installer builds.</li><li>Feature Control stores profiles, configured states, effective states, revisions, dependency reasons, and configuration hashes.</li><li>Service collectors compare systemd state, PIDs, processes, tmux sessions, listening ports, and state files.</li></ul></section>
-<section><h2>Data plane</h2><ul><li>JiraClient handles search, assignment, transitions, and live-state validation.</li><li>SiemClient retrieves evidence and performs alert-lifecycle actions.</li><li>PrivacyManager performs sanitization and produces the privacy decision.</li><li>TicketProcessor orchestrates enrichment, AI, policy, Jira, SIEM, Telegram, and audit.</li><li>Auto-FP and the manual reconciler are separate action engines with independent modes and guardrails.</li></ul></section>
-<section><h2>Persistent state</h2><ul><li>shared/control contains feature flags and modes.</li><li>shared/logs contains runtime and service output.</li><li>shared/audit_logs contains immutable decision and maintenance records.</li><li>SQLite and ticket locks store attempts, processing, completion, failure, and notification deduplication.</li><li>releases/<version> and the current symlink provide versioned runtime activation and atomic switching.</version></li></ul></section>
+## Main components
+
+### Control plane
+
+- **Manager/TUI**: selection-first operations for runtime, services, features, updates, backup, rollback, diagnostics, viewers, maintenance, and installer builds.
+- **SocMaster**: active/standby slot and worker lifecycle management.
+- **Feature Control**: configured/effective state, profiles, revisions, dependency reasons, and configuration hashes.
+- **Health collectors**: correlate state files, PIDs, processes, tmux, ports, systemd, heartbeats, and databases.
+
+### Data plane
+
+- **JiraClient**: search, assignment, transitions, comments, and live-state verification.
+- **SiemClient**: evidence retrieval, alert identity binding, and lifecycle action.
+- **TicketProcessor**: orchestration, privacy, AI, policy, notification, and result state.
+- **PrivacyManager**: deterministic sanitization, residual validation, and privacy decisions.
+- **Auto-FP / manual reconciler**: separate action engines with scopes and guardrails.
+
+## Persistent state
+
+```text
+<root>/
+├── current -> releases/5.27.0
+├── releases/5.27.0/
+├── manager/
+├── shared/
+│   ├── control/
+│   ├── logs/
+│   ├── audit_logs/
+│   ├── workers/
+│   └── backups/
+├── .venv/
+└── .installation-root
+```
+
+`current` is switched atomically. `.installation-root` helps the launcher resolve the actual root. Persistent state must not be included in public installers.
+
+## Trust boundaries
+
+1. Raw SIEM evidence remains local.
+2. Deterministic sanitization runs before external AI.
+3. Local AI detects residuals.
+4. The privacy gate blocks unsafe payloads.
+5. Gemini receives only approved sanitized payloads.
+6. The action gate verifies candidates and live state before Jira/SIEM changes.

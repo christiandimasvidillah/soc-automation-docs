@@ -1,10 +1,36 @@
----
-title: "Configuration"
----
+# Configuration
 
-<span class="eyebrow">SOC Automation Documentation</span>
-<p class="lead">How to configure local secrets, runtime settings, profiles, feature flags, action modes, and AI providers.</p>
-<section><h2>Configuration categories</h2><div class="cards"><article><h3>Secrets</h3><p>Jira, SIEM, Telegram, Gemini, and VirusTotal credentials. Store them locally only.</p></article><article><h3>Runtime</h3><p>Polling intervals, worker limits, JQL, status names, timeouts, retries, and paths.</p></article><article><h3>Feature control</h3><p>Profiles, configured flags, effective states, revisions, and configuration hashes.</p></article><article><h3>Action modes</h3><p>Manual False-Incident and Background Auto-FP modes.</p></article><article><h3>AI</h3><p>Providers, endpoints, models, allowed-model lists, timeouts, and availability.</p></article><article><h3>Policy</h3><p>Allowlists, rule scope, blockers, evidence requirements, TTLs, and rate limits.</p></article></div></section>
-<section><h2>Operating profiles</h2><ul><li>FULL_AUTOMATION — the complete pipeline and actions permitted by the selected mode.</li><li>JIRA_INTAKE_ONLY — no SIEM retrieval and no AI call; Jira Waiting and Telegram remain active.</li><li>PRIVACY_LOCAL_AI_ONLY — local evidence and privacy processing without Gemini.</li><li>AI_ANALYSIS_NO_AUTO_ACTION — analysis is enabled, while automatic action is blocked or kept in SHADOW.</li><li>MAINTENANCE_SAFE_MODE — intake and actions are restricted during maintenance.</li><li>CUSTOM — individual feature combinations that still pass dependency validation.</li></ul></section>
-<section><h2>Configured versus Effective</h2><p>Configured is the operator-selected state. Effective is the actual state after the profile, dependencies, provider availability, and policy are applied.</p><div class="callout info"><strong>Example</strong><br/>Gemini may be configured ON but effectively BLOCKED when SIEM retrieval or privacy sanitization is OFF.</div></section>
-<section><h2>Changing configuration</h2><ol><li>Open Feature Control Center.</li><li>Select a profile or an individual feature.</li><li>Review dependencies and the effective-state preview.</li><li>Apply the change.</li><li>Record the revision and audit event.</li><li>Verify the Dashboard, Web Viewer, and one polling cycle.</li></ol></section>
+## Configuration categories
+
+### Secrets
+
+Jira, SIEM, Telegram, Gemini, VirusTotal, and other credentials remain local. Dashboards may show only `CONFIGURED` or `MISSING`.
+
+### Runtime
+
+Polling intervals, JQL, timeouts, retries, worker counts, status names, paths, retention, and thresholds.
+
+### Feature control
+
+Profiles, configured flags, effective state, revisions, dependency reasons, and configuration hashes.
+
+### Action policy
+
+Auto-FP/manual modes, allowlists, rule scopes, evidence requirements, TTLs, rate limits, and circuit breakers.
+
+## Operating profiles
+
+- `FULL_AUTOMATION`
+- `JIRA_INTAKE_ONLY`
+- `PRIVACY_LOCAL_AI_ONLY`
+- `AI_ANALYSIS_NO_AUTO_ACTION`
+- `MAINTENANCE_SAFE_MODE`
+- `CUSTOM`
+
+## Configured versus effective
+
+Configured is the operator choice. Effective is the result after profiles, dependencies, provider availability, and policy. A running service does not prove that a feature is effective.
+
+## Safe change procedure
+
+Check in-flight tickets, choose a profile/feature through TUI, review the effective preview, apply, record revision/hash, verify Dashboard and Viewer, test one polling cycle, and roll back configuration if required.

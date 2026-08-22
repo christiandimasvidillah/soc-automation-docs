@@ -1,10 +1,39 @@
----
-title: "SOC Automation Platform"
----
+# Beranda
 
-<span class="eyebrow">Dokumentasi SOC Automation</span>
-<p class="lead">Dokumentasi operasional lengkap untuk memahami, memasang, mengonfigurasi, menjalankan, memantau, mengamankan, memperbarui, dan memulihkan SOC Automation.</p>
-<section><h2>Mulai dari mana?</h2><ol><li>Jika belum pernah menggunakan proyek ini, baca Ikhtisar Portofolio lalu Arsitektur.</li><li>Untuk instalasi baru, ikuti halaman Instalasi dari verifikasi checksum sampai commissioning.</li><li>Setelah instalasi, isi konfigurasi lokal kemudian jalankan preflight dan privacy regression.</li><li>Pelajari Referensi TUI sebelum memulai service atau mengaktifkan tindakan otomatis.</li><li>Gunakan Operasi Harian untuk startup, monitoring, perubahan mode, dan shutdown.</li><li>Gunakan Runbook dan Troubleshooting saat terjadi gangguan.</li></ol></section>
-<section><h2>Apa yang dilakukan automation?</h2><div class="cards"><article><h3>Ticket orchestration</h3><p>Mencari tiket Jira, memastikan assignee, menormalisasi status, mengunci tiket, dan mencegah pemrosesan ganda.</p></article><article><h3>SIEM evidence</h3><p>Mengambil evidence hanya ketika fitur efektif mengizinkan dan mengikat evidence ke alert identity yang benar.</p></article><article><h3>Privacy before AI</h3><p>Sanitasi deterministik berjalan lebih dulu, Local AI mencari residual, lalu privacy gate memutuskan apakah Gemini boleh dipanggil.</p></article><article><h3>Controlled response</h3><p>Policy, allowlist, risk, candidate binding, rate limit, dan circuit breaker diperiksa sebelum action.</p></article><article><h3>Operational control</h3><p>TUI, viewer, health, logs, audit, history, backup, update, rollback, dan diagnostics tersedia pada control plane.</p></article><article><h3>Secure release</h3><p>Installer dibangun dari allowlist file aktif dan diuji dengan secret scan, compile, manifest, checksum, serta ZIP integrity.</p></article></div></section>
-<section><h2>Empat jalur penggunaan</h2><ul><li>Instalasi baru: Full Installer → konfigurasi lokal → commissioning → SHADOW.</li><li>Upgrade existing: incremental patch → readiness → dry-run → transactional apply → verification.</li><li>JIRA_INTAKE_ONLY: Jira Waiting + Telegram; raw SIEM dan AI tidak dipanggil.</li><li>FULL_AUTOMATION: Jira → SIEM → privacy pipeline → AI → policy → Jira/SIEM/Telegram.</li></ul></section>
-<div class="callout info"><strong>Prinsip penting</strong><br/>Automation membantu analis, bukan menghilangkan tanggung jawab analis. Ketidakpastian harus berakhir pada manual review, bukan auto-close.</div>
+Dokumentasi ini menjelaskan SOC Automation dari sudut pandang pengguna baru, operator, reviewer portofolio, dan maintainer.
+
+## Status rilis saat ini
+
+- Runtime: **v5.27.0**
+- Manager/TUI: **v1.27.11**
+- Full Installer: **v5.27.0-r2**
+- Channel: **Stable**
+- Acceptance root default: **PASS**
+- Acceptance custom root: **PASS**
+
+## Jalur membaca yang disarankan
+
+1. Baca **Ikhtisar** untuk memahami masalah yang diselesaikan.
+2. Baca **Arsitektur** untuk memahami control plane, data plane, state, dan integrasi.
+3. Ikuti **Instalasi** untuk verifikasi package, instalasi default/custom root, konfigurasi, dan commissioning.
+4. Pelajari **Referensi TUI** sebelum menjalankan service atau action engine.
+5. Gunakan **Operasi Harian**, **Runbook**, dan **Troubleshooting** selama penggunaan.
+6. Baca **Keamanan**, **Validasi**, **Known Issues**, dan **Riwayat Versi** sebelum upgrade atau publikasi release.
+
+## Alur utama
+
+```text
+Jira intake
+→ assignment dan persistent lock
+→ feature snapshot
+→ SIEM evidence (jika effective ON)
+→ sanitasi deterministik
+→ Local AI residual detection
+→ privacy gate
+→ Gemini analysis (jika diizinkan)
+→ policy decision
+→ Jira / SIEM / Telegram
+→ audit, history, dan health
+```
+
+> Ketidakpastian, identity mismatch, privacy failure, atau partial state harus berakhir pada manual review, bukan automatic close.

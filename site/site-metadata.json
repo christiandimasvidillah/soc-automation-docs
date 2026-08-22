@@ -1,11 +1,20 @@
 {
   "site_title": "SOC Automation Platform",
+  "site_description": "A privacy-first cybersecurity automation portfolio project for Security Operations Center workflows.",
   "owner": "Dimas Vidillah Christian",
   "runtime_version": "5.27.0",
-  "manager_tui_version": "1.27.9",
-  "latest_full_installer": "v5.27.0",
-  "latest_manager_release": "manager-v1.27.9",
-  "status": "LATEST",
-  "channel": "Stable",
-  "release_url": "https://github.com/christiandimasvidillah/soc-automation-releases/releases/latest"
+  "manager_tui_version": "1.27.11",
+  "latest_full_installer": "v5.27.0-r2",
+  "latest_manager_release": "manager-v1.27.11",
+  "channel": "stable",
+  "status": "latest",
+  "default_language": "id",
+  "secondary_language": "en",
+  "documentation_url": "https://christiandimasvidillah.github.io/soc-automation-docs/",
+  "release_url": "https://github.com/christiandimasvidillah/soc-automation-releases/releases/latest",
+  "manager_release_url": "https://github.com/christiandimasvidillah/soc-automation-releases/releases/tag/manager-v1.27.11",
+  "repository_url": "https://github.com/christiandimasvidillah/soc-automation-docs",
+  "full_installer_acceptance": "PASS",
+  "default_root_acceptance": "PASS",
+  "custom_root_acceptance": "PASS"
 }

@@ -1,16 +1,27 @@
-## Final Full Installer acceptance — PASS
+# Testing & Acceptance
+
+## Functional gates
+
+Ticket intake, workflow, lock, retry, SIEM retrieval, privacy pipeline, AI schema, Telegram, viewers, manual reconciliation, and Auto-FP.
+
+## Safety gates
+
+No actions in SHADOW, no SIEM/AI in intake-only, privacy blockers, wrong UUID/hash, candidate expiry, circuit breakers, rate limits, and partial recovery.
+
+## Distribution gates
+
+Active source scan, installer scan, zero secrets, generated installer compile, installed TUI compile, custom-root simulation, extracted installer compile, internal checksums, and ZIP integrity.
+
+## Fresh-install acceptance
 
 ```text
-Default-root installation       : PASS
-Default-root autodetection      : PASS
-Default-root explicit --root    : PASS
-Custom-root installation        : PASS
-Custom-root autodetection       : PASS
-Interactive TUI startup         : PASS
-Generated installer compile     : PASS
-Extracted installer compile     : PASS
-Internal checksums              : PASS
-Package scan                    : PASS
+WSL Ubuntu 26.04 LTS
+Default-root installation  : PASS
+Default-root autodetection : PASS
+Explicit --root            : PASS
+Custom-root installation   : PASS
+Custom-root autodetection  : PASS
+Interactive TUI startup    : PASS
 ```
 
-Full Installer revision 2 may be promoted after the final filename, final SHA-256, `SHA256SUMS`, and `release.json` are generated from the same artifact.
+Full Installer v5.27.0-r2 must be published using the same final artifact and final SHA-256.

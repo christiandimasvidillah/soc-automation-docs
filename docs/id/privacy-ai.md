@@ -1,11 +1,27 @@
----
-title: "Privasi, Local AI & Gemini"
----
+# Privasi, Local AI & Gemini
 
-<span class="eyebrow">Dokumentasi SOC Automation</span>
-<p class="lead">Boundary data dan tanggung jawab setiap lapisan privacy-first AI.</p>
-<section><h2>Sanitasi deterministik</h2><p>Python membersihkan atau memseudonimkan field/path sensitif secara reproducible: credential, token, secret blob, identifier, internal URL, hostname, IP, dan nilai lain sesuai policy.</p></section>
-<section><h2>Local AI</h2><p>Local AI adalah detector tambahan untuk menemukan residual yang tidak tertangkap rule deterministik. Local AI tidak menggantikan sanitizer dan tidak menentukan send/no-send sendirian.</p></section>
-<section><h2>Privacy gate</h2><ul><li>Memastikan residual count sesuai policy.</li><li>Memastikan schema dan struktur valid.</li><li>Memastikan tidak ada secret pattern terlarang.</li><li>Mencatat reason bila diblokir.</li><li>Mencegah payload unsafe dikirim ke Gemini.</li></ul></section>
-<section><h2>Gemini</h2><p>Gemini menerima hanya payload yang telah lolos sanitasi dan privacy gate. Dashboard menampilkan provider, model, mode, availability, dan credential configured tanpa menampilkan API key.</p></section>
-<section><h2>Failure behavior</h2><ul><li>Sanitizer gagal → stop dan manual review.</li><li>Local AI unavailable → ikuti profile/policy; jangan otomatis menganggap aman.</li><li>Privacy gate blocked → tidak ada Gemini call.</li><li>Gemini gagal → tiket tetap Waiting dan Telegram menjelaskan failure.</li><li>Output schema invalid → manual review.</li></ul></section>
+## Lapisan privacy pipeline
+
+### 1. Sanitasi deterministik
+
+Python membersihkan credential, token, secret blob, hostname, internal URL, IP, identity, dan path sensitif sesuai schema/policy.
+
+### 2. Local AI residual detection
+
+Local AI mencari residual yang tidak tertangkap rule. Local AI tidak melakukan sanitasi utama dan tidak menentukan izin external sharing sendirian.
+
+### 3. Privacy gate
+
+Memeriksa residual, schema, secret pattern, allowed paths, model output, dan policy. Gate gagal berarti tidak ada Gemini call.
+
+### 4. Gemini
+
+Menerima hanya payload sanitized yang lolos gate. Model, provider, availability, dan configured state dapat ditampilkan; API key tidak boleh ditampilkan.
+
+## Failure behavior
+
+- Sanitizer gagal → stop dan manual review.
+- Local AI unavailable → ikuti profile/policy; jangan anggap aman.
+- Privacy gate blocked → no external AI call.
+- Gemini gagal/schema invalid → tiket tetap aman dan manual review.
+- Audit mencatat reason tanpa raw secret.
