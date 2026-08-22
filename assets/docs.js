@@ -1,0 +1,1 @@
+document.querySelectorAll('pre').forEach(x=>x.title='Code block');

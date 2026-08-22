@@ -1,109 +1,32 @@
-name: Deploy documentation to GitHub Pages
-
+name: Build and deploy documentation
 on:
   push:
-    branches:
-      - main
+    branches: [main]
   workflow_dispatch:
-
 permissions:
   contents: read
   pages: write
   id-token: write
-
 concurrency:
   group: github-pages
   cancel-in-progress: true
-
 jobs:
-  deploy:
-    name: Validate and deploy documentation
-
+  build-deploy:
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
-
     runs-on: ubuntu-latest
-
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Verify site directory
-        shell: bash
-        run: |
-          set -euo pipefail
-
-          if [ ! -d "site" ]; then
-            echo "::error::Folder site/ tidak ditemukan."
-            echo "Buat minimal file site/index.html."
-            exit 1
-          fi
-
-          if [ ! -f "site/index.html" ]; then
-            echo "::error::File site/index.html tidak ditemukan."
-            exit 1
-          fi
-
-          echo "Site directory ditemukan:"
-          find site -maxdepth 3 -type f -print
-
-      - name: Block prohibited files
-        shell: bash
-        run: |
-          set -euo pipefail
-
-          prohibited="$(
-            find site -type f \
-              \( \
-                -name '.env' \
-                -o -name '.env.*' \
-                -o -name '*.key' \
-                -o -name '*.pem' \
-                -o -name '*.p12' \
-                -o -name '*.sqlite' \
-                -o -name '*.sqlite3' \
-                -o -name '*.db' \
-                -o -name '*.jsonl' \
-                -o -name '*.log' \
-                -o -name '*.zip' \
-              \) \
-              -print
-          )"
-
-          if [ -n "$prohibited" ]; then
-            echo "::error::Prohibited file detected."
-            printf '%s\n' "$prohibited"
-            exit 1
-          fi
-
-          echo "Tidak ada prohibited file."
-
-      - name: Scan common secret patterns
-        shell: bash
-        run: |
-          set -euo pipefail
-
-          if grep -RInE \
-            --exclude-dir=.git \
-            --exclude='*.min.js' \
-            '(BEGIN [A-Z ]*PRIVATE KEY|AIza[0-9A-Za-z_-]{20,}|bot[0-9]{8,}:[A-Za-z0-9_-]{20,})' \
-            site
-          then
-            echo "::error::Potential secret pattern detected."
-            exit 1
-          fi
-
-          echo "Tidak ada common secret pattern."
-
-      - name: Configure GitHub Pages
-        uses: actions/configure-pages@v5
-
-      - name: Upload GitHub Pages artifact
-        uses: actions/upload-pages-artifact@v3
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements-docs.txt
+      - run: python tools/validate_site.py
+      - run: python tools/build_site.py
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
         with:
           path: site
-
-      - name: Deploy GitHub Pages
-        id: deployment
+      - id: deployment
         uses: actions/deploy-pages@v4

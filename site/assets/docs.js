@@ -1,1 +1,1 @@
-(()=>{const q=document.querySelector('#search');const l=[...document.querySelectorAll('.nav a')];if(q)q.addEventListener('input',()=>{const v=q.value.toLowerCase();l.forEach(a=>a.style.display=a.textContent.toLowerCase().includes(v)?'block':'none')});})();
+document.querySelectorAll('pre').forEach(x=>x.title='Code block');

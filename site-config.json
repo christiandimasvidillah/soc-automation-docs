@@ -1,0 +1,11 @@
+{
+  "site_title": "SOC Automation Platform",
+  "owner": "Dimas Vidillah Christian",
+  "runtime_version": "5.27.0",
+  "manager_tui_version": "1.27.9",
+  "latest_full_installer": "v5.27.0",
+  "latest_manager_release": "manager-v1.27.9",
+  "status": "LATEST",
+  "channel": "Stable",
+  "release_url": "https://github.com/christiandimasvidillah/soc-automation-releases/releases/latest"
+}
