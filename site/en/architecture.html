@@ -1,28 +1,13 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="SOC Automation Architecture"><title>Architecture · SOC Automation</title><link rel="stylesheet" href="../assets/docs.css"></head><body><header class="topbar"><a class="brand" href="../index.html" title="Portfolio Home">SOC Automation Platform</a><div class="top-actions"><span class="pill">LATEST · v5.27.0</span><a class="navbtn" href="../index.html">Portfolio Home</a><a class="navbtn" href="https://github.com/christiandimasvidillah/soc-automation-releases/releases/latest" target="_blank" rel="noopener">Download</a><a class="navbtn active" href="../id/architecture.html">Indonesia</a></div></header><div class="layout"><aside class="sidebar"><input id="search" class="search" placeholder="Search pages…"><nav class="nav"><a class="" href="index.html">Home</a><a class="" href="overview.html">Portfolio Overview</a><a class="active" href="architecture.html">Architecture</a><a class="" href="installation.html">Installation</a><a class="" href="configuration.html">Configuration</a><a class="" href="tui-reference.html">TUI Reference</a><a class="" href="feature-ai.html">Feature &amp; AI Control</a><a class="" href="privacy-ai.html">Privacy, Local AI &amp; Gemini</a><a class="" href="jira-siem.html">Jira &amp; SIEM Integration</a><a class="" href="autofp.html">Auto-FP &amp; Reconciliation</a><a class="" href="notifications-viewers.html">Notifications &amp; Viewers</a><a class="" href="operations.html">Daily Operations</a><a class="" href="update-backup-rollback.html">Update, Backup &amp; Rollback</a><a class="" href="runbooks.html">Operational Runbooks</a><a class="" href="troubleshooting.html">Troubleshooting</a><a class="" href="security.html">Security &amp; Hardening</a><a class="" href="validation.html">Testing &amp; Acceptance</a><a class="" href="known-issues.html">Known Issues</a><a class="" href="version-history.html">Version History</a></nav></aside><main class="content"><span class="eyebrow">SOC Automation Documentation</span><h1>Architecture</h1><p class="lead">A public-safe architecture without endpoints, credentials, tenants, rule UUIDs, or production data.</p><pre>Jira Ticket Intake
-        |
-        v
-Assignment + Persistent Locking
-        |
-        v
-Feature & AI Control Center
-  |                     |
-  | Jira Intake Only    | Full Analysis
-  v                     v
-Waiting + Telegram   SIEM Evidence
-                           |
-                           v
-                 Deterministic Sanitization
-                           |
-                           v
-                 Local AI Residual Detection
-                           |
-                           v
-                      Privacy Gate
-                           |
-                           v
-                    Gemini Analysis
-                           |
-                           v
-                   Policy Decision
-                    /      |      \
-                  Jira    SIEM   Telegram</pre><h2>Components</h2><ul><li>SocMaster dan active/standby worker.</li><li>Feature control dan per-ticket snapshot.</li><li>Privacy pipeline sebelum external AI.</li><li>Background Auto-FP dan Manual False-Incident.</li><li>TUI, Status Viewer, Documentation Viewer, audit, dan logs.</li></ul></main></div><footer class="footer">Designed, built, and maintained by <strong>Dimas Vidillah Christian</strong><br>Documentation v5.27.0 · LATEST · English</footer><script src="../assets/docs.js"></script></body></html>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Architecture · SOC Automation</title><link rel="stylesheet" href="../assets/docs.css"></head><body><header class="topbar"><a class="brand" href="../index.html">SOC Automation Platform</a><div class="top-actions"><span class="pill">LATEST · v5.27.0</span><a class="navbtn" href="../index.html">Portfolio Home</a><a class="navbtn" href="https://github.com/christiandimasvidillah/soc-automation-releases/releases/latest" target="_blank" rel="noopener">Download</a><a class="navbtn active" href="../id/architecture.html">Indonesia</a></div></header><div class="layout"><aside class="sidebar"><input id="search" class="search" placeholder="Search pages…"><nav class="nav"><a class="" href="index.html">Home</a><a class="" href="overview.html">Portfolio Overview</a><a class="active" href="architecture.html">Architecture</a><a class="" href="installation.html">Installation</a><a class="" href="configuration.html">Configuration</a><a class="" href="tui-reference.html">TUI Reference</a><a class="" href="feature-ai.html">Feature &amp; AI Control</a><a class="" href="privacy-ai.html">Privacy, Local AI &amp; Gemini</a><a class="" href="jira-siem.html">Jira &amp; SIEM Integration</a><a class="" href="autofp.html">Auto-FP &amp; Reconciliation</a><a class="" href="notifications-viewers.html">Notifications &amp; Viewers</a><a class="" href="operations.html">Daily Operations</a><a class="" href="update-backup-rollback.html">Update, Backup &amp; Rollback</a><a class="" href="runbooks.html">Operational Runbooks</a><a class="" href="troubleshooting.html">Troubleshooting</a><a class="" href="security.html">Security &amp; Hardening</a><a class="" href="validation.html">Testing &amp; Acceptance</a><a class="" href="known-issues.html">Known Issues</a><a class="" href="version-history.html">Version History</a></nav></aside><main class="content"><span class="eyebrow">SOC Automation Documentation</span><h1>Architecture</h1><p class="lead">The relationship between the control plane, data plane, persistent state, and external integrations.</p><section><h2>Main flow</h2><pre>Jira polling
+  -&gt; eligibility + assignment
+  -&gt; persistent ticket lock
+  -&gt; feature snapshot
+     -&gt; JIRA_INTAKE_ONLY: Waiting + Telegram
+     -&gt; FULL: SIEM evidence
+              -&gt; deterministic sanitization
+              -&gt; Local AI residual detection
+              -&gt; privacy gate
+              -&gt; Gemini analysis
+              -&gt; policy decision
+              -&gt; Jira / SIEM / Telegram
+  -&gt; audit + history + health</pre></section><section><h2>Control plane</h2><ul><li>SocMaster mengelola active slot, standby slot, dan worker lifecycle.</li><li>Manager/TUI menjalankan start, stop, update, rollback, diagnostics, viewer, maintenance, dan installer build.</li><li>Feature Control menyimpan profile, configured state, effective state, revision, dependency reason, dan config hash.</li><li>Service collectors membandingkan systemd, PID, process, tmux, port, dan state file.</li></ul></section><section><h2>Data plane</h2><ul><li>JiraClient: search, assignment, transitions, dan live-state validation.</li><li>SiemClient: evidence retrieval dan alert lifecycle action.</li><li>PrivacyManager: sanitization dan privacy decision.</li><li>TicketProcessor: orchestration enrichment, AI, policy, Jira, SIEM, Telegram, dan audit.</li><li>Auto-FP dan manual reconciler: action engines terpisah dengan mode dan guardrail.</li></ul></section><section><h2>Persistent state</h2><ul><li>shared/control: feature flags dan modes.</li><li>shared/logs: runtime dan service outputs.</li><li>shared/audit_logs: immutable decision dan maintenance records.</li><li>SQLite/ticket locks: attempts, processing, completion, failure, notification dedupe.</li><li>releases/<version> dan current symlink: versioned runtime dan atomic switch.</li></ul></section></main></div><footer class="footer">Designed, built, and maintained by <strong>Dimas Vidillah Christian</strong><br>Documentation v5.27.0 · LATEST · English</footer><script src="../assets/docs.js"></script></body></html>
