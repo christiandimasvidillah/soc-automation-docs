@@ -18,7 +18,7 @@ Periksa profile, SIEM effective state, privacy gate, Local AI/Gemini availabilit
 
 ## Gemini `401` / `429` / `503` atau rotasi key
 
-Jalankan `python3 manager/socctl.py gemini status` dan `python3 manager/socctl.py gemini probe --generate` (atau buka **`[6] Diagnostics` → `Gemini API key & live model probe`**) untuk memeriksa `key_fingerprint`, izin `0600` pada `shared/.env`, ketersediaan model akun, serta status per model (`READY`, `QUOTA_LIMITED`, `OVERLOADED`, `UNAVAILABLE`, `AUTH_INVALID`) tanpa membaca atau mencetak API key. Rotasi kredensial kedaluwarsa secara aman melalui `socctl.py gemini set-key --verify --restart-workers`.
+Jalankan `python3 manager/socctl.py gemini status` dan `python3 manager/socctl.py gemini probe --generate` (atau buka **`[6] Diagnostics` → `Gemini API key & live model probe`**) untuk memeriksa `key_fingerprint`, izin `0600` pada `shared/.env`, ketersediaan model akun, serta status per model (`READY`, `QUOTA_LIMITED`, `OVERLOADED`, `UNAVAILABLE`, `AUTH_INVALID`) tanpa membaca atau mencetak API key. Mulai v5.33.1, probe mengalokasikan `max_output_tokens=1024` dan `thinking_config` minimal bagi model reasoning sehingga model sehat terbaca `READY` dan tidak terjebak `EMPTY_RESPONSE`. Rotasi kredensial kedaluwarsa secara aman melalui `socctl.py gemini set-key --verify --restart-workers`.
 
 ## Package ditolak
 

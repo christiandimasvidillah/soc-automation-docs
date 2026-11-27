@@ -11,15 +11,15 @@
 Unduh paket Full Installer dan file checksum dari rilis resmi:
 
 ```text
-SOC-Automation-v5.33.0-FULL-INSTALL.zip
-SOC-Automation-v5.33.0-FULL-INSTALL.zip.sha256
+SOC-Automation-v5.33.1-FULL-INSTALL.zip
+SOC-Automation-v5.33.1-FULL-INSTALL.zip.sha256
 ```
 
 Verifikasi integritas sebelum ekstraksi:
 
 ```bash
-sha256sum -c SOC-Automation-v5.33.0-FULL-INSTALL.zip.sha256
-unzip -t SOC-Automation-v5.33.0-FULL-INSTALL.zip
+sha256sum -c SOC-Automation-v5.33.1-FULL-INSTALL.zip.sha256
+unzip -t SOC-Automation-v5.33.1-FULL-INSTALL.zip
 ```
 
 Jika checksum atau integritas ZIP gagal, hentikan proses instalasi.
@@ -27,8 +27,8 @@ Jika checksum atau integritas ZIP gagal, hentikan proses instalasi.
 ## 2. Instalasi root default
 
 ```bash
-unzip SOC-Automation-v5.33.0-FULL-INSTALL.zip
-cd SOC-Automation-v5.33.0-FULL-INSTALL
+unzip SOC-Automation-v5.33.1-FULL-INSTALL.zip
+cd SOC-Automation-v5.33.1-FULL-INSTALL
 python3 install.py
 ~/SOC-Automation/manager/soc-tui
 ```
@@ -45,8 +45,8 @@ Launcher menentukan root secara berurutan: argumen eksplisit `--root`, `SOC_AUTO
 ## 4. Apa yang dilakukan installer
 
 1. Membuat direktori `releases`, `manager`, `shared`, dan subdirektori operasional.
-2. Menyalin kode runtime ke direktori rilis berversi (`releases/v5.33.0`).
-3. Menyalin Manager/TUI v1.32.0 ke control plane `manager/`.
+2. Menyalin kode runtime ke direktori rilis berversi (`releases/v5.33.1`).
+3. Menyalin Manager/TUI v1.32.1 ke control plane `manager/`.
 4. Membuat symlink `current` secara atomik.
 5. Menulis `.installation-root` dengan izin `0600`.
 6. Membuat virtual environment `.venv` dan memasang dependensi `requirements.txt`.

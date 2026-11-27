@@ -2,7 +2,7 @@
 
 ## Credential
 
-Tidak disimpan di Git, docs publik, screenshot, logs, package, atau acceptance report. Gunakan permission minimum (`0600`) dan rotasi segera bila terpapar melalui input tersembunyi (`socctl.py gemini set-key` atau prompt bermasking TUI v1.32.0); argumen CLI berisi key mentah ditolak, penulisan `shared/.env` dikunci secara atomik (`fcntl.flock` + `fsync` + `os.replace`), output diagnostik disensor otomatis (`redact_secrets()`), dan audit rotasi hanya menyimpan sidik jari SHA-256 12-hex (`secrets_disclosed: false`).
+Tidak disimpan di Git, docs publik, screenshot, logs, package, atau acceptance report. Gunakan permission minimum (`0600`) dan rotasi segera bila terpapar melalui input tersembunyi (`socctl.py gemini set-key` atau prompt bermasking TUI v1.32.1); argumen CLI berisi key mentah ditolak, penulisan `shared/.env` dikunci secara atomik (`fcntl.flock` + `fsync` + `os.replace`), output diagnostik disensor otomatis (`redact_secrets()`), dan audit rotasi hanya menyimpan sidik jari SHA-256 12-hex (`secrets_disclosed: false`).
 
 ## Data handling
 

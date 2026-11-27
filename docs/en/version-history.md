@@ -1,5 +1,10 @@
 # Version History
 
+## v5.33.1 | Manager/TUI v1.32.1 — Gemini · Antigravity Patch
+
+- Fixes the **Live Gemini Readiness Probe (`socctl.py gemini probe --generate`)** in `gemini_key_manager.py` so reasoning-class models (`gemini-4-hydrogen`, `gemini-4-carbon`, `gemini-4-neon`, `gemini-4-argon`, `gemini-3.1-pro-preview`, `gemini-pro-latest`) receive `max_output_tokens=1024` (`256` for Flash), a `60s` timeout, and minimal `thinking_config` (`LOW` / `MINIMAL` when supported by `google-genai`), preventing internal thinking tokens from exhausting the output cap so healthy models report `READY` rather than `EMPTY_RESPONSE`.
+- Adds single-pass safe fallbacks when `thinking_config` is rejected or `finish_reason=MAX_TOKENS` occurs while never retrying `429`/`503`/`404`/`401` states, and aligns Manager/TUI to **v1.32.1 (`Gemini · Antigravity`)**.
+
 ## v5.33.0 | Manager/TUI v1.32.0 — Gemini · Antigravity Upgrade
 
 - Adds **Safe Hidden-Input `GEMINI_API_KEY` Rotation** (`gemini_key_manager.py`, `socctl.py gemini set-key`) with `getpass`/`--stdin` hidden input, strict format validation & optional fail-closed live `--verify` prior to disk mutation, atomic `0600` `shared/.env` persistence (`fcntl.flock` + `fsync` + `os.replace`), immediate `resolve_live_gemini_api_key()` hot-reload, and 12-hex SHA-256 fingerprint-only audit trails (`secrets_disclosed: false`).

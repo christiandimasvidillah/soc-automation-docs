@@ -1,5 +1,10 @@
 # Riwayat Versi
 
+## v5.33.1 | Manager/TUI v1.32.1 — Gemini · Antigravity Patch
+
+- Memperbaiki **Live Gemini Readiness Probe (`socctl.py gemini probe --generate`)** pada `gemini_key_manager.py` agar model kelas reasoning (`gemini-4-hydrogen`, `gemini-4-carbon`, `gemini-4-neon`, `gemini-4-argon`, `gemini-3.1-pro-preview`, `gemini-pro-latest`) menerima alokasi `max_output_tokens=1024` (Flash `256`), timeout `60s`, serta `thinking_config` minimal (`LOW` / `MINIMAL` bila didukung SDK `google-genai`), sehingga internal thinking token tidak lagi menghabiskan kuota output dan model aktif terbaca akurat sebagai `READY` (bukan `EMPTY_RESPONSE`).
+- Menambahkan fallback aman satu kali bila bentuk `thinking_config` ditolak endpoint atau terpotong `MAX_TOKENS`, tanpa pernah mengulang error kuota/autentikasi/overload (`429`/`503`/`404`/`401`), serta menyelaraskan Manager/TUI ke **v1.32.1 (`Gemini · Antigravity`)**.
+
 ## v5.33.0 | Manager/TUI v1.32.0 — Gemini · Antigravity Upgrade
 
 - Menambahkan **Safe Hidden-Input `GEMINI_API_KEY` Rotation** (`gemini_key_manager.py`, `socctl.py gemini set-key`) dengan prompt tersembunyi `getpass`/`--stdin`, validasi format ketat & verifikasi live opsional (`--verify`) sebelum mutasi disk, penulisan atomik `0600` ke `shared/.env` (`fcntl.flock` + `fsync` + `os.replace`), hot-reload `resolve_live_gemini_api_key()` seketika, serta audit sidik jari SHA-256 12-hex (`secrets_disclosed: false`).

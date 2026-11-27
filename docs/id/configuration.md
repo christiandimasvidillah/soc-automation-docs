@@ -10,7 +10,7 @@ File `shared/.env` dimuat secara **otoritatif** (`override=True`) di atas enviro
 
 ### Rotasi `GEMINI_API_KEY` Aman (Hidden Input & Atomic `0600`)
 
-Pada v5.33.0 / TUI v1.32.0, pembaruan `GEMINI_API_KEY` dilakukan melalui **`[F] Feature Control Center`** atau **`[6] Diagnostics` → `Gemini API & Model Center`** maupun CLI `python3 manager/socctl.py gemini set-key [--verify] [--restart-workers]` (`getpass` atau `--stdin`; argumen CLI mentah ditolak). Sistem memvalidasi format key secara ketat, menjalankan uji live opsional (`--verify`) secara fail-closed sebelum mengubah disk, menulis `shared/.env` secara atomik (`fcntl.flock` + `chmod 0600` + `fsync` + `os.replace`) tanpa menghapus komentar/variabel lain, memicu hot-reload `resolve_live_gemini_api_key()`, serta mencatat audit append-only berizin `0600` yang hanya menyimpan sidik jari SHA-256 12-hex (`secrets_disclosed: false`).
+Pada v5.33.1 / TUI v1.32.1, pembaruan `GEMINI_API_KEY` dilakukan melalui **`[F] Feature Control Center`** atau **`[6] Diagnostics` → `Gemini API & Model Center`** maupun CLI `python3 manager/socctl.py gemini set-key [--verify] [--restart-workers]` (`getpass` atau `--stdin`; argumen CLI mentah ditolak). Sistem memvalidasi format key secara ketat, menjalankan uji live opsional (`--verify`) secara fail-closed sebelum mengubah disk, menulis `shared/.env` secara atomik (`fcntl.flock` + `chmod 0600` + `fsync` + `os.replace`) tanpa menghapus komentar/variabel lain, memicu hot-reload `resolve_live_gemini_api_key()`, serta mencatat audit append-only berizin `0600` yang hanya menyimpan sidik jari SHA-256 12-hex (`secrets_disclosed: false`).
 
 ### Runtime & Rotasi Model AI
 

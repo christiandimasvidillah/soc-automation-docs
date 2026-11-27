@@ -2,9 +2,9 @@
 
 ## Full Installer versus patch packages
 
-- **Full Installer (`SOC-Automation-v5.33.0-FULL-INSTALL.zip`)**: designed for fresh installations on default or custom roots.
-- **Incremental Runtime Patch (`soc-automation-patch-v5.33.0.zip`)**: upgrades existing runtime installations transactionally via TUI or `deploy_manager.py`.
-- **Manager/TUI Update (`soc-automation-manager-tui-v1.32.0.zip`)**: atomically updates `soc_control_tui.py`, `socctl.py`, `soc_master.py`, and `standby_worker.py` with automatic backup creation.
+- **Full Installer (`SOC-Automation-v5.33.1-FULL-INSTALL.zip`)**: designed for fresh installations on default or custom roots.
+- **Incremental Runtime Patch (`soc-automation-patch-v5.33.1.zip`)**: upgrades existing runtime installations transactionally via TUI or `deploy_manager.py`.
+- **Manager/TUI Update (`soc-automation-manager-tui-v1.32.1.zip`)**: atomically updates `soc_control_tui.py`, `socctl.py`, `soc_master.py`, and `standby_worker.py` with automatic backup creation.
 
 ## Transactional runtime upgrade flow
 

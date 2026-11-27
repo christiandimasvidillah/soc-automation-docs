@@ -18,7 +18,7 @@ Check profile, SIEM effective state, privacy gate, Local AI/Gemini availability,
 
 ## Gemini `401` / `429` / `503` or key rotation
 
-Run `python3 manager/socctl.py gemini status` and `python3 manager/socctl.py gemini probe --generate` (or open **`[6] Diagnostics` → `Gemini API key & live model probe`**) to inspect the active 12-hex `key_fingerprint`, `shared/.env` `0600` permissions, live `models.list()` availability, and per-model readiness (`READY`, `QUOTA_LIMITED`, `OVERLOADED`, `UNAVAILABLE`, `AUTH_INVALID`) without reading or printing the API key. Rotate expired or rate-limited keys safely with `socctl.py gemini set-key --verify --restart-workers`.
+Run `python3 manager/socctl.py gemini status` and `python3 manager/socctl.py gemini probe --generate` (or open **`[6] Diagnostics` → `Gemini API key & live model probe`**) to inspect the active 12-hex `key_fingerprint`, `shared/.env` `0600` permissions, live `models.list()` availability, and per-model readiness (`READY`, `QUOTA_LIMITED`, `OVERLOADED`, `UNAVAILABLE`, `AUTH_INVALID`) without reading or printing the API key. Starting in v5.33.1, the probe allocates `max_output_tokens=1024` and minimal `thinking_config` for reasoning models so healthy endpoints report `READY` rather than `EMPTY_RESPONSE`. Rotate expired or rate-limited keys safely with `socctl.py gemini set-key --verify --restart-workers`.
 
 ## Package rejected
 
