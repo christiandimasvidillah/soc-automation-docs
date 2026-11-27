@@ -1,27 +1,16 @@
 # Testing & Acceptance
 
-## Functional gates
+## Functional & safety gates
 
-Ticket intake, workflow, lock, retry, SIEM retrieval, privacy pipeline, AI schema, Telegram, viewers, manual reconciliation, and Auto-FP.
+Covers ticket intake, cross-process locking, SIEM alert extraction and closure, deterministic privacy sanitization, Local AI residual checks, tiered Gemini rotation and `shared/.env` hot-reload, *blockers-first* Playbook Engine evaluation, `MANUAL REVIEW REQUIRED` Jira field-skip enforcement, and `FULL_AUTOMATION` auto-closure of `False Incident` tickets with empty Analysis Result fields.
 
-## Safety gates
+## Release qualification & distribution gates (v5.32.0 | TUI v1.31.0)
 
-No actions in SHADOW, no SIEM/AI in intake-only, privacy blockers, wrong UUID/hash, candidate expiry, circuit breakers, rate limits, and partial recovery.
-
-## Distribution gates
-
-Active source scan, installer scan, zero secrets, generated installer compile, installed TUI compile, custom-root simulation, extracted installer compile, internal checksums, and ZIP integrity.
-
-## Fresh-install acceptance
-
-```text
-WSL Ubuntu 26.04 LTS
-Default-root installation  : PASS
-Default-root autodetection : PASS
-Explicit --root            : PASS
-Custom-root installation   : PASS
-Custom-root autodetection  : PASS
-Interactive TUI startup    : PASS
-```
-
-Full Installer v5.27.0-r2 must be published using the same final artifact and final SHA-256.
+- `python3 -m py_compile` across all active modules: **PASS**
+- `release_qualification_gate.py` (`22/22` core checks): **PASS**
+- Active-source secret scan (`292` files): **PASS (`0` findings)**
+- Installer package secret scan (`SOC-Automation-v5.32.0-FULL-INSTALL.zip`): **PASS (`0` findings)**
+- Generated & extracted `install.py` compile gates: **PASS**
+- Installed Manager/TUI v1.31.0 compile gate: **PASS**
+- Custom-root installation simulation & isolated `soc-tui` launcher gate: **PASS**
+- Internal `SHA256SUMS` & ZIP integrity verification: **PASS**

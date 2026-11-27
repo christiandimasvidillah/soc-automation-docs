@@ -4,28 +4,30 @@
 
 ### Control plane
 
-- **Manager/TUI**: operasi selection-first untuk runtime, service, feature, update, backup, rollback, diagnostics, viewer, maintenance, dan build installer.
-- **SocMaster**: mengelola active/standby slot dan worker lifecycle.
-- **Feature Control**: menyimpan configured/effective state, profile, revision, dependency reason, dan config hash.
-- **Health collectors**: membandingkan state file, PID, process, tmux, port, systemd, heartbeat, dan database.
+- **Manager/TUI (v1.31.0 · Gemini · Antigravity)**: operasi berbasis pilihan untuk runtime, service, feature flags, Playbook Engine Center (`[P]`), update transaksional, backup, rollback, diagnostics, viewer, maintenance, dan pembuatan Full Installer.
+- **SocMaster & StandbyWorker**: manajemen active/standby slot Blue/Green, pemuatan kredensial otoritatif dari `shared/.env` saat spawn worker, heartbeat, dan restart budget.
+- **Feature Control**: memisahkan configured state, effective state, dependency cascade, profil operasi, nomor revisi, dan hash konfigurasi.
+- **Health collectors**: mengkorelasikan state file, PID, proses, tmux, port, systemd user unit, heartbeat, dan integritas SQLite.
 
 ### Data plane
 
-- **JiraClient**: search, assignment, transition, comment, dan live-state verification.
-- **SiemClient**: evidence retrieval, alert identity binding, dan lifecycle action.
-- **TicketProcessor**: orchestration, privacy, AI, policy, notification, dan result state.
-- **PrivacyManager**: sanitasi deterministik, residual validation, dan privacy decision.
-- **Auto-FP / Manual reconciler**: action engines terpisah dengan scope dan guardrail.
+- **JiraClient**: pencarian JQL, assignment, transisi status, pembaruan field analisis untuk False Positive terverifikasi, dan verifikasi live state.
+- **SiemClient**: pengambilan bukti alert, ekstraksi Alert ID multi-format, penutupan alert, dan verifikasi status penutupan.
+- **TicketProcessor**: orkestrasi pipeline, privasi, evaluasi Sharing Allowlist, evaluasi deterministik **Automated Playbook Engine**, rotasi model **Gemini** berjenjang, output privacy gate, dan notifikasi.
+- **PlaybookEngine & PlaybookStore**: evaluasi aturan deterministik *blockers-first* secara eksklusif pada `safe_payload` dengan penyimpanan atomik (`fcntl.flock` + `os.replace`) serta generator kandidat `CANDIDATE` dari audit tersanitasi.
+- **PrivacyManager**: sanitasi deterministik, deteksi residual Local AI, dan keputusan privacy gate fail-closed.
+- **Human Disposition Auto-Reconcile & Auto-FP**: mesin rekonsiliasi penutupan otomatis tiket Jira (`False Incident → Done`) dan alert SIEM yang terintegrasi penuh pada profil `FULL_AUTOMATION`, termasuk ketika field Analysis Result kosong.
 
 ## Persistent state
 
 ```text
 <root>/
-├── current -> releases/5.27.0
-├── releases/5.27.0/
+├── current -> releases/v5.32.0
+├── releases/v5.32.0/
 ├── manager/
 ├── shared/
 │   ├── control/
+│   ├── playbooks/
 │   ├── logs/
 │   ├── audit_logs/
 │   ├── workers/
@@ -34,13 +36,13 @@
 └── .installation-root
 ```
 
-`current` dipindahkan atomik saat release switch. `.installation-root` membantu launcher menemukan root aktual. Persistent state tidak boleh dimasukkan ke public installer.
+`current` dipindahkan secara atomik. `.installation-root` memastikan launcher menemukan root instalasi aktual. Persistent state tidak pernah disertakan ke dalam paket installer publik.
 
-## Trust boundaries
+## Batas kepercayaan (trust boundaries)
 
-1. Raw SIEM evidence tetap pada boundary lokal.
-2. Sanitizer deterministik memproses data sebelum external AI.
-3. Local AI mendeteksi residual.
-4. Privacy gate memblokir payload unsafe.
-5. Gemini hanya menerima payload yang lolos gate.
-6. Action gate memverifikasi candidate dan live state sebelum perubahan Jira/SIEM.
+1. Bukti mentah SIEM tetap berada di penyimpanan lokal terbatas.
+2. Sanitasi deterministik berjalan sebelum evaluasi Playbook maupun pemanggilan AI eksternal.
+3. Local AI mendeteksi residual sensitif tambahan secara lokal.
+4. Privacy gate memblokir payload bila masih terdapat residual sensitif.
+5. Playbook Engine dan Gemini hanya menerima `safe_payload` yang telah lulus privacy gate.
+6. Seluruh output melewati `sanitize_ai_output()` dan `_classify_fp_decision()` sebelum mutasi Jira/SIEM atau pengiriman Telegram.

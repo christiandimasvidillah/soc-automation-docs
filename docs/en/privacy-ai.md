@@ -1,23 +1,21 @@
-# Privacy, Local AI & Gemini
+# Privacy, Playbooks & AI
 
 ## Privacy pipeline layers
 
 ### 1. Deterministic sanitization
 
-Python removes or pseudonymizes credentials, tokens, secret blobs, hostnames, internal URLs, IP addresses, identities, and sensitive paths according to schema and policy.
+Python deterministic sanitizers redact credentials, tokens, private key blobs, internal hostnames, internal URLs, IP addresses, user identities, and sensitive paths using consistent pseudonyms.
 
 ### 2. Local AI residual detection
 
-Local AI searches for residuals missed by deterministic rules. Local AI does not replace the sanitizer or independently authorize external sharing.
+Local AI inspects structured payloads locally to catch residual sensitive strings without replacing deterministic sanitization.
 
-### 3. Privacy gate
+### 3. Fail-closed privacy gate
 
-The gate checks residuals, schemas, secret patterns, allowed paths, model outputs, and policy. Gate failure means no Gemini call.
+Validates zero residual exposure before downstream evaluation. If the privacy gate blocks a payload, both Playbook auto-closure and external Gemini calls are halted immediately.
 
-### 4. Gemini
+### 4. Automated Playbook Engine & Gemini
 
-Gemini receives only sanitized payloads that pass the gate. Provider/model/availability may be shown; API keys must not be displayed.
-
-## Failure behavior
-
-Sanitizer failure stops processing; unavailable Local AI follows profile/policy; blocked privacy gates prevent external calls; Gemini/schema failures lead to safe manual review; audit records reasons without raw secrets.
+- **Playbook Engine**: Evaluates strictly sanitized `safe_payload` structures; candidate mining (`generate-candidates`) reads exclusively `*_sanitized.json` files and rejects `*_raw.json`, `.env`, and database files.
+- **Tiered Gemini Rotation**: Selects verified text `generateContent` models (excluding non-text audio/image/TTS modalities), prioritizing Pro / Gemini 4 reasoning models first and latest Flash models as fallbacks, with automatic `shared/.env` API key hot-reload.
+- **Output Privacy Gate**: Every outgoing summary passes through `sanitize_ai_output()` prior to Jira updates or Telegram notifications.

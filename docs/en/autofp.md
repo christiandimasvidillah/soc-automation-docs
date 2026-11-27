@@ -1,17 +1,17 @@
-# Auto-FP & Reconciliation
+# Playbooks, Auto-FP & Reconciliation
 
-## Background Auto-FP modes
+## Automated Playbook Engine (v5.32.0)
 
-`DISABLED`, `SHADOW`, `APPROVAL`, `LIMITED`, and `GLOBAL` progressively increase action capability.
+Deterministic token-saving engine for recurring, verified False Positive alert patterns:
 
-## Candidate binding
+- **Fail-closed evaluation order**: Evaluates `blockers` first, requires every `all_of` technical condition to match, and scores `supporting` conditions against `min_confidence` (default `0.90`).
+- **Candidate lifecycle**: Rules mined from sanitized audits are stored as inactive `CANDIDATE` entries (`enabled=false`) in `shared/playbooks/playbooks.json` until explicitly approved by an operator.
+- **Execution audit trail**: Every definition change and runtime evaluation is logged with non-reversible payload SHA-256 fingerprints.
 
-Ticket key, alert UUID, raw-evidence SHA-256, rule identity, timestamps, TTL, configuration revision, verdict, blockers, attempts, and idempotency state.
+## Background Auto-FP
 
-## Action gate
+Supports progressive `DISABLED`, `SHADOW`, `APPROVAL`, `LIMITED`, and `GLOBAL` modes with per-ticket identity binding, hourly/daily caps, and fail-closed circuit breakers.
 
-Verify expiry, UUID/hash, Jira live state, allowlists, rule scope, risk, evidence, circuit breaker, and rate limit; execute and verify Jira; execute and verify SIEM; write immutable audit.
+## Human Disposition Auto-Reconcile
 
-## Manual reconciliation
-
-Processes manually marked False Incident tickets. Partial failures are stored so recovery repeats only the failed component.
+Reconciles analyst disposition statuses (`False Incident`, `False Positive`, `Valid Threat`, `Valid Incident`) by closing the SIEM alert first, verifying SIEM closure with bounded retry backoff, and transitioning Jira to `Done`—fully supporting tickets with an empty Analysis Result field under `FULL_AUTOMATION`.

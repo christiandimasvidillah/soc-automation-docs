@@ -1,30 +1,19 @@
 # Feature & AI Control Center
 
-## Mengapa control center diperlukan
+## Mengapa Control Center diperlukan
 
-Service hidup tidak sama dengan fitur efektif aktif. Control Center memisahkan pilihan operator, dependency, provider availability, policy, dan effective state.
+Layanan yang berjalan belum tentu mengaktifkan seluruh fitur pipeline. Feature & AI Control Center memisahkan pilihan operator, dependency antar-komponen, ketersediaan provider AI, dan status efektif per tiket.
 
-## Fitur utama
+## Daftar fitur terkelola
 
-`jira_polling`, `siem_retrieval`, `privacy_sanitization`, `local_ai_detection`, `gemini_analysis`, `virustotal_enrichment`, `sharing_allowlist`, `telegram_notification`, `status_web_viewer`, dan `documentation_viewer`.
+`jira_polling`, `siem_retrieval`, `privacy_sanitization`, `local_ai_detection`, `playbook_engine`, `gemini_analysis`, `virustotal_enrichment`, `sharing_allowlist`, `human_analysis_reconcile`, `soc_learning_observer`, `telegram_notification`, `status_web_viewer`, dan `documentation_viewer`.
+
+## Resolusi Hybrid Hemat Token & Kebijakan Manual Review (v5.32.0)
+
+1. **Playbook First → Gemini Fallback**: Bila `playbook_engine` bernilai efektif `ON`, aturan Playbook berstatus `ACTIVE` dievaluasi terlebih dahulu pada `safe_payload`. Hanya bila cocok penuh (`confidence_score >= min_confidence` bawaan `0.90`, tanpa blocker, dan lulus `_classify_fp_decision()`), pemanggilan Gemini dilewati (`TOKEN_SAVING_PLAYBOOK_MATCH`), verdict `FALSE POSITIVE:` ditulis ke Jira, dan tiket ditutup otomatis (`False Incident → Done` beserta penutupan alert SIEM).
+2. **Dependency Cascade**: Penonaktifan `jira_polling`, `siem_retrieval`, atau `privacy_sanitization` secara otomatis memblokir `playbook_engine` dan `gemini_analysis` secara fail-closed dengan pencatatan alasan sumber yang presisi.
+3. **Kebijakan `MANUAL REVIEW REQUIRED`**: Ketika keputusan akhir adalah `MANUAL REVIEW REQUIRED`, sistem **tidak menulis atau memperbarui** custom field Analysis Result di Jira, membiarkan tiket pada status `Waiting for User Confirmation`, dan mengirimkan ringkasan analisis tersanitasi melalui notifikasi Telegram saja.
 
 ## Snapshot per tiket
 
-Saat tiket mulai diproses, feature revision dan config hash disimpan. Perubahan profile berikutnya berlaku pada tiket baru; tiket in-flight mempertahankan snapshot awal untuk konsistensi audit.
-
-## AI OFF flow
-
-```text
-Ticket found
-→ assign
-→ normalize Jira status
-→ snapshot feature config
-→ skip SIEM
-→ skip privacy / Local AI / Gemini
-→ send Telegram
-→ mark intake-only result
-```
-
-## Safe switching
-
-Periksa tiket in-flight, ubah profile, tinjau effective state, apply, uji satu tiket, dan periksa audit/config revision.
+Saat tiket mulai diproses, revisi fitur dan hash konfigurasi dikunci pada konteks tiket sehingga perubahan profil berikutnya hanya berlaku pada siklus polling dan tiket baru.

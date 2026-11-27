@@ -1,28 +1,17 @@
-# Auto-FP & Rekonsiliasi
+# Playbook, Auto-FP & Rekonsiliasi
 
-## Mode Background Auto-FP
+## Automated Playbook Engine (v5.32.0)
 
-- `DISABLED`: tidak melakukan evaluasi/action.
-- `SHADOW`: evaluasi dan audit tanpa perubahan.
-- `APPROVAL`: membutuhkan persetujuan operator.
-- `LIMITED`: action pada scope dan rate limit terbatas.
-- `GLOBAL`: seluruh candidate eligible dalam configured scope.
+Mesin deterministik hemat token untuk menyelesaikan pola False Positive berulang tanpa memanggil cloud AI:
 
-## Candidate binding
+- **Urutan evaluasi fail-closed**: Memeriksa `blockers` terlebih dahulu, memvalidasi seluruh kondisi wajib `all_of`, lalu menghitung bobot `supporting` terhadap ambang `min_confidence` (bawaan `0.90`).
+- **Siklus hidup kandidat**: Kandidat aturan yang ditambang dari audit tersanitasi disimpan sebagai `CANDIDATE` (`enabled=false`) di `shared/playbooks/playbooks.json` hingga disetujui secara eksplisit oleh analis.
+- **Audit penuh**: Setiap perubahan definisi dan setiap evaluasi tiket dicatat pada log audit terpisah dengan fingerprint SHA-256 payload.
 
-Ticket key, alert UUID, raw evidence SHA-256, rule identity, timestamps, TTL, config revision, verdict, blockers, attempts, dan idempotency state.
+## Background Auto-FP
 
-## Action gate
+Mendukung mode bertahap `DISABLED`, `SHADOW`, `APPROVAL`, `LIMITED`, dan `GLOBAL` dengan pengikatan identitas tiket, batas laju per jam/hari, dan circuit breaker otomatis.
 
-1. Candidate belum expired.
-2. Alert UUID dan raw hash cocok.
-3. Jira assignee/status sesuai.
-4. Allowlist, rule scope, risk, dan evidence lengkap.
-5. Circuit breaker/rate limit mengizinkan.
-6. Jalankan dan verifikasi Jira action.
-7. Jalankan dan verifikasi SIEM action.
-8. Tulis immutable audit.
+## Human Disposition Auto-Reconcile
 
-## Manual reconciliation
-
-Memproses tiket yang ditandai False Incident secara manual. Partial failure disimpan agar recovery hanya mengulang komponen gagal.
+Menyelaraskan disposisi tiket (`False Incident`, `False Positive`, `Valid Threat`, `Valid Incident`) dengan penutupan alert SIEM dan transisi akhir Jira `Done` menggunakan lock per tiket, jadwal retry eksponensial bila verifikasi SIEM tertunda, serta dukungan penuh untuk tiket dengan field Analysis Result kosong pada mode `FULL_AUTOMATION`.

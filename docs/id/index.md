@@ -4,9 +4,9 @@ Dokumentasi ini menjelaskan SOC Automation dari sudut pandang pengguna baru, ope
 
 ## Status rilis saat ini
 
-- Runtime: **v5.27.0**
-- Manager/TUI: **v1.27.11**
-- Full Installer: **v5.27.0-r2**
+- Runtime: **v5.32.0** (*Gemini · Antigravity Upgrade*)
+- Manager/TUI: **v1.31.0** (*Gemini · Antigravity*)
+- Full Installer: **v5.32.0**
 - Channel: **Stable**
 - Acceptance root default: **PASS**
 - Acceptance custom root: **PASS**
@@ -30,10 +30,11 @@ Jira intake
 → sanitasi deterministik
 → Local AI residual detection
 → privacy gate
-→ Gemini analysis (jika diizinkan)
-→ policy decision
+→ sharing allowlist / Automated Playbook Engine (hemat token)
+→ Gemini tiered reasoning/Flash analysis (jika diizinkan dan belum cocok Playbook)
+→ output privacy dan fail-closed decision gate
 → Jira / SIEM / Telegram
 → audit, history, dan health
 ```
 
-> Ketidakpastian, identity mismatch, privacy failure, atau partial state harus berakhir pada manual review, bukan automatic close.
+> Ketidakpastian, identity mismatch, privacy failure, Playbook blocker, atau partial state selalu berakhir pada manual review, bukan automatic close.

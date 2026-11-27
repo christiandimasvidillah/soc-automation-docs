@@ -1,31 +1,23 @@
 # Update, Backup & Rollback
 
-## Full Installer vs incremental patch
+## Full Installer vs paket patch
 
-- Full Installer: instalasi baru.
-- Incremental patch: upgrade instalasi existing melalui TUI.
-- Manager/TUI patch: update control plane tanpa reinstall runtime.
+- **Full Installer (`SOC-Automation-v5.32.0-FULL-INSTALL.zip`)**: digunakan untuk instalasi baru pada root default maupun custom root.
+- **Incremental Runtime Patch (`soc-automation-patch-v5.32.0.zip`)**: memperbarui rilis runtime yang sudah terpasang secara transaksional melalui TUI / `deploy_manager.py`.
+- **Manager/TUI Update (`soc-automation-manager-tui-v1.31.0.zip`)**: memperbarui control plane TUI, `socctl.py`, `soc_master.py`, dan `standby_worker.py` secara atomik dengan backup otomatis.
 
-## Upgrade Manager/TUI
-
-v1.27.11 cumulative mendukung direct upgrade dari v1.27.8, v1.27.9, atau v1.27.10.
-
-## Incremental runtime update
+## Alur upgrade runtime transaksional
 
 ```text
-checksum
-→ readiness
-→ inspect manifest/minimum version
-→ dry-run
-→ transactional apply
-→ post-update verification
-→ rollback jika gagal
+verifikasi SHA-256
+→ pemeriksaan maintenance readiness (in_flight = 0)
+→ backup arsip terverifikasi
+→ dry-run validasi manifest dan kompilasi
+→ penerapan atomik dan pengalihan symlink current
+→ verifikasi kesehatan worker pasca-update
+→ rollback otomatis bila validasi gagal
 ```
 
-## Backup
+## Backup dan rollback
 
-Backup persistent shared state sebelum perubahan besar. Verifikasi readability, checksum, timestamp, version, encryption, dan retention. Jangan masukkan backup ke public release.
-
-## Rollback
-
-Pause action bila perlu, pilih previous/target release, switch `current` atomik, restart, verifikasi runtime/schema/config, lalu audit reason/outcome.
+Selalu buat dan verifikasi backup state sebelum perubahan versi. Arsip backup disimpan dengan izin terbatas (`0600`) di luar jalur distribusi publik dan mendukung pengembalian symlink `current` secara atomik kapan saja diperlukan.

@@ -1,24 +1,23 @@
-<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Installation"><title>Installation - SOC Automation Platform</title><link rel="stylesheet" href="../assets/docs.css"></head><body><header class="site-header"><button class="mobile-menu" data-menu-toggle aria-label="Toggle navigation">Menu</button><a class="brand" href="../index.html"><span class="brand-mark">SO</span><span>SOC Automation Platform</span></a><div class="header-actions"><span class="status-badge">latest - Runtime v5.27.0 - TUI v1.27.11</span><a class="header-link" href="../en/installation.html">English</a><a class="header-link portfolio-link" href="../index.html">Portofolio</a><a class="header-link" href="https://github.com/christiandimasvidillah/soc-automation-releases/releases/latest">Download</a></div></header><div class="docs-shell"><aside class="sidebar"><p class="sidebar-title">Dokumentasi operasional</p><a href="index.html">Beranda</a><a href="overview.html">Ikhtisar</a><a href="architecture.html">Arsitektur</a><a href="installation.html">Instalasi</a><a href="configuration.html">Konfigurasi</a><a href="tui-reference.html">Referensi TUI</a><a href="feature-ai.html">Feature dan AI</a><a href="privacy-ai.html">Privacy dan AI</a><a href="jira-siem.html">Jira dan SIEM</a><a href="autofp.html">Auto-FP</a><a href="notifications-viewers.html">Notifikasi dan Viewer</a><a href="operations.html">Operasi Harian</a><a href="update-backup-rollback.html">Update dan Rollback</a><a href="runbooks.html">Runbook</a><a href="troubleshooting.html">Troubleshooting</a><a href="security.html">Keamanan</a><a href="validation.html">Validasi</a><a href="known-issues.html">Known Issues</a><a href="version-history.html">Riwayat Versi</a></aside><div class="content-wrap"><article class="article"><div class="article-header"><h1>Installation</h1><div class="article-meta"><span class="meta-chip">Runtime v5.27.0</span><span class="meta-chip">Manager/TUI v1.27.11</span><span class="meta-chip">Bahasa Indonesia</span></div></div><h1 id="instalasi-lengkap">Instalasi Lengkap</h1>
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Installation"><title>Installation - SOC Automation Platform</title><link rel="stylesheet" href="../assets/docs.css"></head><body><header class="site-header"><button class="mobile-menu" data-menu-toggle aria-label="Toggle navigation">Menu</button><a class="brand" href="../index.html"><span class="brand-mark">SO</span><span>SOC Automation Platform</span></a><div class="header-actions"><span class="status-badge">latest - Runtime v5.32.0 - TUI v1.31.0</span><a class="header-link" href="../en/installation.html">English</a><a class="header-link portfolio-link" href="../index.html">Portofolio</a><a class="header-link" href="https://github.com/christiandimasvidillah/soc-automation-releases/releases/latest">Download</a></div></header><div class="docs-shell"><aside class="sidebar"><p class="sidebar-title">Dokumentasi operasional</p><a href="index.html">Beranda</a><a href="overview.html">Ikhtisar</a><a href="architecture.html">Arsitektur</a><a href="installation.html">Instalasi</a><a href="configuration.html">Konfigurasi</a><a href="tui-reference.html">Referensi TUI</a><a href="feature-ai.html">Feature dan AI</a><a href="privacy-ai.html">Privacy dan AI</a><a href="jira-siem.html">Jira dan SIEM</a><a href="autofp.html">Auto-FP</a><a href="notifications-viewers.html">Notifikasi dan Viewer</a><a href="operations.html">Operasi Harian</a><a href="update-backup-rollback.html">Update dan Rollback</a><a href="runbooks.html">Runbook</a><a href="troubleshooting.html">Troubleshooting</a><a href="security.html">Keamanan</a><a href="validation.html">Validasi</a><a href="known-issues.html">Known Issues</a><a href="version-history.html">Riwayat Versi</a></aside><div class="content-wrap"><article class="article"><div class="article-header"><h1>Installation</h1><div class="article-meta"><span class="meta-chip">Runtime v5.32.0</span><span class="meta-chip">Manager/TUI v1.31.0</span><span class="meta-chip">Bahasa Indonesia</span></div></div><h1 id="instalasi-lengkap">Instalasi Lengkap</h1>
 <h2 id="platform-yang-diuji">Platform yang diuji</h2>
 <ul>
-<li>WSL 2</li>
-<li>Ubuntu 26.04 LTS</li>
-<li>Python 3 dengan <code>venv</code></li>
-<li>User non-root</li>
+<li>Linux / WSL 2 (Ubuntu LTS)</li>
+<li>Python 3 dengan dukungan <code>venv</code></li>
+<li>Akun pengguna non-root</li>
 </ul>
 <h2 id="1-unduh-dan-verifikasi">1. Unduh dan verifikasi</h2>
-<p>Unduh ZIP dan checksum dari release resmi. Nama yang direkomendasikan:</p>
-<pre><code class="language-text">SOC-Automation-v5.27.0-FULL-INSTALL-r2.zip
-SOC-Automation-v5.27.0-FULL-INSTALL-r2.zip.sha256
+<p>Unduh paket Full Installer dan file checksum dari rilis resmi:</p>
+<pre><code class="language-text">SOC-Automation-v5.32.0-FULL-INSTALL.zip
+SOC-Automation-v5.32.0-FULL-INSTALL.zip.sha256
 </code></pre>
-<p>Verifikasi:</p>
-<pre><code class="language-bash">sha256sum -c SOC-Automation-v5.27.0-FULL-INSTALL-r2.zip.sha256
-unzip -t SOC-Automation-v5.27.0-FULL-INSTALL-r2.zip
+<p>Verifikasi integritas sebelum ekstraksi:</p>
+<pre><code class="language-bash">sha256sum -c SOC-Automation-v5.32.0-FULL-INSTALL.zip.sha256
+unzip -t SOC-Automation-v5.32.0-FULL-INSTALL.zip
 </code></pre>
-<p>Jika checksum atau ZIP integrity gagal, jangan lanjutkan.</p>
+<p>Jika checksum atau integritas ZIP gagal, hentikan proses instalasi.</p>
 <h2 id="2-instalasi-root-default">2. Instalasi root default</h2>
-<pre><code class="language-bash">unzip SOC-Automation-v5.27.0-FULL-INSTALL-r2.zip
-cd SOC-Automation-v5.27.0-FULL-INSTALL-r2
+<pre><code class="language-bash">unzip SOC-Automation-v5.32.0-FULL-INSTALL.zip
+cd SOC-Automation-v5.32.0-FULL-INSTALL
 python3 install.py
 ~/SOC-Automation/manager/soc-tui
 </code></pre>
@@ -26,26 +25,24 @@ python3 install.py
 <pre><code class="language-bash">python3 install.py --root &quot;$HOME/SOC-Automation-Custom-Test&quot;
 ~/SOC-Automation-Custom-Test/manager/soc-tui
 </code></pre>
-<p>Launcher menentukan root dalam urutan: explicit <code>--root</code>, <code>SOC_AUTOMATION_ROOT</code>, <code>.installation-root</code>, lalu lokasi launcher.</p>
+<p>Launcher menentukan root secara berurutan: argumen eksplisit <code>--root</code>, <code>SOC_AUTOMATION_ROOT</code>, metadata <code>.installation-root</code>, lalu lokasi launcher.</p>
 <h2 id="4-apa-yang-dilakukan-installer">4. Apa yang dilakukan installer</h2>
 <ol>
-<li>Membuat <code>releases</code>, <code>manager</code>, <code>shared</code>, dan subdirectory operasional.</li>
-<li>Menyalin runtime ke release versioned.</li>
-<li>Menyalin Manager/TUI ke control plane.</li>
-<li>Membuat <code>current</code> symlink secara atomik.</li>
-<li>Menulis <code>.installation-root</code> dengan permission terbatas.</li>
-<li>Membuat virtual environment.</li>
-<li>Memasang requirements.</li>
-<li>Menampilkan root dan launcher final.</li>
+<li>Membuat direktori <code>releases</code>, <code>manager</code>, <code>shared</code>, dan subdirektori operasional.</li>
+<li>Menyalin kode runtime ke direktori rilis berversi (<code>releases/v5.32.0</code>).</li>
+<li>Menyalin Manager/TUI v1.31.0 ke control plane <code>manager/</code>.</li>
+<li>Membuat symlink <code>current</code> secara atomik.</li>
+<li>Menulis <code>.installation-root</code> dengan izin <code>0600</code>.</li>
+<li>Membuat virtual environment <code>.venv</code> dan memasang dependensi <code>requirements.txt</code>.</li>
+<li>Menampilkan lokasi root efektif dan perintah peluncuran TUI.</li>
 </ol>
 <h2 id="5-konfigurasi-dan-commissioning">5. Konfigurasi dan commissioning</h2>
 <ul>
-<li>Buat konfigurasi lokal dari <code>env.example</code>.</li>
-<li>Jangan menyalin credential produksi ke repository atau screenshot.</li>
-<li>Jalankan configuration preflight.</li>
-<li>Verifikasi Local AI, Gemini, Telegram, Jira, dan SIEM sesuai sandbox.</li>
-<li>Mulai action engine pada <code>SHADOW</code> atau <code>DISABLED</code>.</li>
-<li>Uji benign case, blocker case, privacy failure, dan partial-state recovery.</li>
+<li>Buat <code>shared/.env</code> lokal dari template <code>config/env.example</code> dengan izin <code>0600</code>.</li>
+<li>Jangan menyalin kredensial produksi ke repositori atau tangkapan layar.</li>
+<li>Jalankan <em>Configuration Preflight</em> melalui TUI Diagnostics.</li>
+<li>Verifikasi konektivitas Local AI, Gemini, Telegram, Jira, dan SIEM sesuai lingkungan uji.</li>
+<li>Flag <code>playbook_engine</code> secara bawaan bernilai <code>OFF</code> hingga aturan Playbook ditinjau dan disetujui operator.</li>
 </ul>
-<h2 id="catatan-curses">Catatan curses</h2>
-<p>Jalankan TUI langsung pada terminal interaktif. Pipe atau redirect dapat menghasilkan <code>cbreak()</code>/<code>nocbreak()</code> error walaupun instalasi valid.</p></article></div></div><footer class="site-footer">Designed, built, and maintained by Dimas Vidillah Christian</footer><script src="../assets/docs.js"></script></body></html>
+<h2 id="catatan-terminal-interaktif">Catatan terminal interaktif</h2>
+<p>Jalankan <code>soc-tui</code> langsung pada terminal interaktif (TTY). Penggunaan pipe atau redirect dapat memicu error <code>cbreak()</code>/<code>nocbreak()</code> meskipun instalasi valid.</p></article></div></div><footer class="site-footer">Designed, built, and maintained by Dimas Vidillah Christian</footer><script src="../assets/docs.js"></script></body></html>

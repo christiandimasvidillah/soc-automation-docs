@@ -2,34 +2,33 @@
 
 ## Platform yang diuji
 
-- WSL 2
-- Ubuntu 26.04 LTS
-- Python 3 dengan `venv`
-- User non-root
+- Linux / WSL 2 (Ubuntu LTS)
+- Python 3 dengan dukungan `venv`
+- Akun pengguna non-root
 
 ## 1. Unduh dan verifikasi
 
-Unduh ZIP dan checksum dari release resmi. Nama yang direkomendasikan:
+Unduh paket Full Installer dan file checksum dari rilis resmi:
 
 ```text
-SOC-Automation-v5.27.0-FULL-INSTALL-r2.zip
-SOC-Automation-v5.27.0-FULL-INSTALL-r2.zip.sha256
+SOC-Automation-v5.32.0-FULL-INSTALL.zip
+SOC-Automation-v5.32.0-FULL-INSTALL.zip.sha256
 ```
 
-Verifikasi:
+Verifikasi integritas sebelum ekstraksi:
 
 ```bash
-sha256sum -c SOC-Automation-v5.27.0-FULL-INSTALL-r2.zip.sha256
-unzip -t SOC-Automation-v5.27.0-FULL-INSTALL-r2.zip
+sha256sum -c SOC-Automation-v5.32.0-FULL-INSTALL.zip.sha256
+unzip -t SOC-Automation-v5.32.0-FULL-INSTALL.zip
 ```
 
-Jika checksum atau ZIP integrity gagal, jangan lanjutkan.
+Jika checksum atau integritas ZIP gagal, hentikan proses instalasi.
 
 ## 2. Instalasi root default
 
 ```bash
-unzip SOC-Automation-v5.27.0-FULL-INSTALL-r2.zip
-cd SOC-Automation-v5.27.0-FULL-INSTALL-r2
+unzip SOC-Automation-v5.32.0-FULL-INSTALL.zip
+cd SOC-Automation-v5.32.0-FULL-INSTALL
 python3 install.py
 ~/SOC-Automation/manager/soc-tui
 ```
@@ -41,28 +40,26 @@ python3 install.py --root "$HOME/SOC-Automation-Custom-Test"
 ~/SOC-Automation-Custom-Test/manager/soc-tui
 ```
 
-Launcher menentukan root dalam urutan: explicit `--root`, `SOC_AUTOMATION_ROOT`, `.installation-root`, lalu lokasi launcher.
+Launcher menentukan root secara berurutan: argumen eksplisit `--root`, `SOC_AUTOMATION_ROOT`, metadata `.installation-root`, lalu lokasi launcher.
 
 ## 4. Apa yang dilakukan installer
 
-1. Membuat `releases`, `manager`, `shared`, dan subdirectory operasional.
-2. Menyalin runtime ke release versioned.
-3. Menyalin Manager/TUI ke control plane.
-4. Membuat `current` symlink secara atomik.
-5. Menulis `.installation-root` dengan permission terbatas.
-6. Membuat virtual environment.
-7. Memasang requirements.
-8. Menampilkan root dan launcher final.
+1. Membuat direktori `releases`, `manager`, `shared`, dan subdirektori operasional.
+2. Menyalin kode runtime ke direktori rilis berversi (`releases/v5.32.0`).
+3. Menyalin Manager/TUI v1.31.0 ke control plane `manager/`.
+4. Membuat symlink `current` secara atomik.
+5. Menulis `.installation-root` dengan izin `0600`.
+6. Membuat virtual environment `.venv` dan memasang dependensi `requirements.txt`.
+7. Menampilkan lokasi root efektif dan perintah peluncuran TUI.
 
 ## 5. Konfigurasi dan commissioning
 
-- Buat konfigurasi lokal dari `env.example`.
-- Jangan menyalin credential produksi ke repository atau screenshot.
-- Jalankan configuration preflight.
-- Verifikasi Local AI, Gemini, Telegram, Jira, dan SIEM sesuai sandbox.
-- Mulai action engine pada `SHADOW` atau `DISABLED`.
-- Uji benign case, blocker case, privacy failure, dan partial-state recovery.
+- Buat `shared/.env` lokal dari template `config/env.example` dengan izin `0600`.
+- Jangan menyalin kredensial produksi ke repositori atau tangkapan layar.
+- Jalankan *Configuration Preflight* melalui TUI Diagnostics.
+- Verifikasi konektivitas Local AI, Gemini, Telegram, Jira, dan SIEM sesuai lingkungan uji.
+- Flag `playbook_engine` secara bawaan bernilai `OFF` hingga aturan Playbook ditinjau dan disetujui operator.
 
-## Catatan curses
+## Catatan terminal interaktif
 
-Jalankan TUI langsung pada terminal interaktif. Pipe atau redirect dapat menghasilkan `cbreak()`/`nocbreak()` error walaupun instalasi valid.
+Jalankan `soc-tui` langsung pada terminal interaktif (TTY). Penggunaan pipe atau redirect dapat memicu error `cbreak()`/`nocbreak()` meskipun instalasi valid.

@@ -1,27 +1,29 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Architecture"><title>Architecture - SOC Automation Platform</title><link rel="stylesheet" href="../assets/docs.css"></head><body><header class="site-header"><button class="mobile-menu" data-menu-toggle aria-label="Toggle navigation">Menu</button><a class="brand" href="../index.html"><span class="brand-mark">SO</span><span>SOC Automation Platform</span></a><div class="header-actions"><span class="status-badge">latest - Runtime v5.27.0 - TUI v1.27.11</span><a class="header-link" href="../id/architecture.html">Indonesia</a><a class="header-link portfolio-link" href="../index.html">Portfolio Home</a><a class="header-link" href="https://github.com/christiandimasvidillah/soc-automation-releases/releases/latest">Download</a></div></header><div class="docs-shell"><aside class="sidebar"><p class="sidebar-title">Operational documentation</p><a href="index.html">Home</a><a href="overview.html">Overview</a><a href="architecture.html">Architecture</a><a href="installation.html">Installation</a><a href="configuration.html">Configuration</a><a href="tui-reference.html">TUI Reference</a><a href="feature-ai.html">Feature and AI</a><a href="privacy-ai.html">Privacy and AI</a><a href="jira-siem.html">Jira and SIEM</a><a href="autofp.html">Auto-FP</a><a href="notifications-viewers.html">Notifications and Viewers</a><a href="operations.html">Daily Operations</a><a href="update-backup-rollback.html">Update and Rollback</a><a href="runbooks.html">Runbooks</a><a href="troubleshooting.html">Troubleshooting</a><a href="security.html">Security</a><a href="validation.html">Validation</a><a href="known-issues.html">Known Issues</a><a href="version-history.html">Version History</a></aside><div class="content-wrap"><article class="article"><div class="article-header"><h1>Architecture</h1><div class="article-meta"><span class="meta-chip">Runtime v5.27.0</span><span class="meta-chip">Manager/TUI v1.27.11</span><span class="meta-chip">English</span></div></div><h1 id="architecture">Architecture</h1>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Architecture"><title>Architecture - SOC Automation Platform</title><link rel="stylesheet" href="../assets/docs.css"></head><body><header class="site-header"><button class="mobile-menu" data-menu-toggle aria-label="Toggle navigation">Menu</button><a class="brand" href="../index.html"><span class="brand-mark">SO</span><span>SOC Automation Platform</span></a><div class="header-actions"><span class="status-badge">latest - Runtime v5.32.0 - TUI v1.31.0</span><a class="header-link" href="../id/architecture.html">Indonesia</a><a class="header-link portfolio-link" href="../index.html">Portfolio Home</a><a class="header-link" href="https://github.com/christiandimasvidillah/soc-automation-releases/releases/latest">Download</a></div></header><div class="docs-shell"><aside class="sidebar"><p class="sidebar-title">Operational documentation</p><a href="index.html">Home</a><a href="overview.html">Overview</a><a href="architecture.html">Architecture</a><a href="installation.html">Installation</a><a href="configuration.html">Configuration</a><a href="tui-reference.html">TUI Reference</a><a href="feature-ai.html">Feature and AI</a><a href="privacy-ai.html">Privacy and AI</a><a href="jira-siem.html">Jira and SIEM</a><a href="autofp.html">Auto-FP</a><a href="notifications-viewers.html">Notifications and Viewers</a><a href="operations.html">Daily Operations</a><a href="update-backup-rollback.html">Update and Rollback</a><a href="runbooks.html">Runbooks</a><a href="troubleshooting.html">Troubleshooting</a><a href="security.html">Security</a><a href="validation.html">Validation</a><a href="known-issues.html">Known Issues</a><a href="version-history.html">Version History</a></aside><div class="content-wrap"><article class="article"><div class="article-header"><h1>Architecture</h1><div class="article-meta"><span class="meta-chip">Runtime v5.32.0</span><span class="meta-chip">Manager/TUI v1.31.0</span><span class="meta-chip">English</span></div></div><h1 id="architecture">Architecture</h1>
 <h2 id="main-components">Main components</h2>
 <h3 id="control-plane">Control plane</h3>
 <ul>
-<li><strong>Manager/TUI</strong>: selection-first operations for runtime, services, features, updates, backup, rollback, diagnostics, viewers, maintenance, and installer builds.</li>
-<li><strong>SocMaster</strong>: active/standby slot and worker lifecycle management.</li>
-<li><strong>Feature Control</strong>: configured/effective state, profiles, revisions, dependency reasons, and configuration hashes.</li>
-<li><strong>Health collectors</strong>: correlate state files, PIDs, processes, tmux, ports, systemd, heartbeats, and databases.</li>
+<li><strong>Manager/TUI (v1.31.0 · Gemini · Antigravity)</strong>: selection-first operations for runtime, services, feature flags, Playbook Engine Center (<code>[P]</code>), transactional updates, backup, rollback, diagnostics, viewers, maintenance, and Full Installer builds.</li>
+<li><strong>SocMaster &amp; StandbyWorker</strong>: Blue/Green active/standby slot supervision, authoritative <code>shared/.env</code> credential loading on worker spawn, heartbeats, and restart budgets.</li>
+<li><strong>Feature Control</strong>: separates configured choices, effective states, dependency cascades, operating profiles, revisions, and configuration hashes.</li>
+<li><strong>Health collectors</strong>: correlate state files, PIDs, processes, tmux sessions, ports, systemd user units, heartbeats, and SQLite integrity.</li>
 </ul>
 <h3 id="data-plane">Data plane</h3>
 <ul>
-<li><strong>JiraClient</strong>: search, assignment, transitions, comments, and live-state verification.</li>
-<li><strong>SiemClient</strong>: evidence retrieval, alert identity binding, and lifecycle action.</li>
-<li><strong>TicketProcessor</strong>: orchestration, privacy, AI, policy, notification, and result state.</li>
-<li><strong>PrivacyManager</strong>: deterministic sanitization, residual validation, and privacy decisions.</li>
-<li><strong>Auto-FP / manual reconciler</strong>: separate action engines with scopes and guardrails.</li>
+<li><strong>JiraClient</strong>: JQL search, assignment, workflow transitions, verified False Positive field updates, and live-state verification.</li>
+<li><strong>SiemClient</strong>: evidence retrieval, multi-format Alert ID extraction, alert closure, and post-close verification.</li>
+<li><strong>TicketProcessor</strong>: pipeline orchestration, privacy enforcement, Sharing Allowlist evaluation, deterministic <strong>Automated Playbook Engine</strong> evaluation, tiered <strong>Gemini</strong> model rotation, output privacy filtering, and notifications.</li>
+<li><strong>PlaybookEngine &amp; PlaybookStore</strong>: deterministic <em>blockers-first</em> rule evaluation strictly over <code>safe_payload</code>, backed by an atomic <code>fcntl.flock</code> + <code>os.replace</code> store and inactive <code>CANDIDATE</code> mining from sanitized audits.</li>
+<li><strong>PrivacyManager</strong>: deterministic sanitization, Local AI residual detection, and fail-closed privacy gate decisions.</li>
+<li><strong>Human Disposition Auto-Reconcile &amp; Auto-FP</strong>: automated Jira (<code>False Incident → Done</code>) and SIEM closure engine integrated into <code>FULL_AUTOMATION</code>, supporting tickets whose Jira Analysis Result field is empty.</li>
 </ul>
 <h2 id="persistent-state">Persistent state</h2>
 <pre><code class="language-text">&lt;root&gt;/
-├── current -&gt; releases/5.27.0
-├── releases/5.27.0/
+├── current -&gt; releases/v5.32.0
+├── releases/v5.32.0/
 ├── manager/
 ├── shared/
 │   ├── control/
+│   ├── playbooks/
 │   ├── logs/
 │   ├── audit_logs/
 │   ├── workers/
@@ -29,13 +31,13 @@
 ├── .venv/
 └── .installation-root
 </code></pre>
-<p><code>current</code> is switched atomically. <code>.installation-root</code> helps the launcher resolve the actual root. Persistent state must not be included in public installers.</p>
+<p><code>current</code> is switched atomically. <code>.installation-root</code> allows the launcher to resolve custom installation roots reliably. Persistent state is never included in public installer packages.</p>
 <h2 id="trust-boundaries">Trust boundaries</h2>
 <ol>
-<li>Raw SIEM evidence remains local.</li>
-<li>Deterministic sanitization runs before external AI.</li>
-<li>Local AI detects residuals.</li>
-<li>The privacy gate blocks unsafe payloads.</li>
-<li>Gemini receives only approved sanitized payloads.</li>
-<li>The action gate verifies candidates and live state before Jira/SIEM changes.</li>
+<li>Raw SIEM evidence remains strictly within local storage boundaries.</li>
+<li>Deterministic sanitization runs prior to Playbook evaluation or external AI calls.</li>
+<li>Local AI detects residual sensitive values locally.</li>
+<li>The privacy gate blocks any payload with remaining sensitive residuals.</li>
+<li>Both the Playbook Engine and Gemini receive only approved <code>safe_payload</code> data.</li>
+<li>Every verdict passes through <code>sanitize_ai_output()</code> and <code>_classify_fp_decision()</code> before Jira/SIEM actions or Telegram delivery.</li>
 </ol></article></div></div><footer class="site-footer">Designed, built, and maintained by Dimas Vidillah Christian</footer><script src="../assets/docs.js"></script></body></html>

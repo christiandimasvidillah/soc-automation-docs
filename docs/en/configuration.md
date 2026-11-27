@@ -2,35 +2,30 @@
 
 ## Configuration categories
 
-### Secrets
+### Credentials (`shared/.env`)
 
-Jira, SIEM, Telegram, Gemini, VirusTotal, and other credentials remain local. Dashboards may show only `CONFIGURED` or `MISSING`.
+Jira, SIEM, Telegram, Gemini, and VirusTotal credentials stay local in `shared/.env` (`0600` permissions). Dashboards display only `CONFIGURED` or `MISSING` without exposing secret values.
 
-### Runtime
+`shared/.env` is loaded **authoritatively** (`override=True`) over inherited shell, `tmux`, or `systemd --user` environment variables. Runtime `GEMINI_API_KEY` updates are hot-reloaded automatically, refreshing the Gemini client and resetting model rotation caches without stale-credential shadowing.
 
-Polling intervals, JQL, timeouts, retries, worker counts, status names, paths, retention, and thresholds.
+### Runtime & AI model rotation
 
-### Feature control
+Polling intervals, JQL scopes, timeouts, worker concurrency, Jira workflow state names, retention bounds, and tiered Gemini text-model rotation (prioritizing high-precision Pro / Gemini 4 reasoning models as primary and Gemini 3.x Flash / Flash-Lite models as automatic rate-limit or overload fallbacks).
 
-Profiles, configured flags, effective state, revisions, dependency reasons, and configuration hashes.
+### Feature control (`shared/control/feature_flags.json`)
 
-### Action policy
-
-Auto-FP/manual modes, allowlists, rule scopes, evidence requirements, TTLs, rate limits, and circuit breakers.
+Operating profiles, configured versus effective states, dependency cascades, revision numbers, configuration hashes, and append-only audit trails protected by atomic file locks.
 
 ## Operating profiles
 
-- `FULL_AUTOMATION`
-- `JIRA_INTAKE_ONLY`
-- `PRIVACY_LOCAL_AI_ONLY`
-- `AI_ANALYSIS_NO_AUTO_ACTION`
-- `MAINTENANCE_SAFE_MODE`
-- `CUSTOM`
+- `FULL_AUTOMATION`: enables the full analysis pipeline plus `human_analysis_reconcile` automatic disposition closure (`playbook_engine` and `soc_learning_observer` remain opt-in `OFF` by default).
+- `HUMAN_DISPOSITION_AUTO_RECONCILE`: reconciles analyst disposition statuses (`False Incident → Done` + SIEM closure) without invoking new AI analysis.
+- `JIRA_INTAKE_ONLY`: runs Jira polling, assignment, status normalization, and Telegram intake alerts only.
+- `PRIVACY_LOCAL_AI_ONLY`: executes SIEM retrieval, deterministic sanitization, Local AI residual checks, and the privacy gate with cloud AI disabled.
+- `AI_ANALYSIS_NO_AUTO_ACTION`: runs AI analysis to assist analysts while keeping automatic closure disabled.
+- `MAINTENANCE_SAFE_MODE`: disables all pipeline features during maintenance windows.
+- `CUSTOM`: reflects individual feature toggles with automatic dependency enforcement.
 
 ## Configured versus effective
 
-Configured is the operator choice. Effective is the result after profiles, dependencies, provider availability, and policy. A running service does not prove that a feature is effective.
-
-## Safe change procedure
-
-Check in-flight tickets, choose a profile/feature through TUI, review the effective preview, apply, record revision/hash, verify Dashboard and Viewer, test one polling cycle, and roll back configuration if required.
+Configured represents the operator selection; Effective represents the active runtime state after dependency rules and safety policies are evaluated. Always review effective dependency reasons in the Feature & AI Dashboard after changing profiles or flags.

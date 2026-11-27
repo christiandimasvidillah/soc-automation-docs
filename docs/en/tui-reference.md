@@ -1,29 +1,35 @@
-# TUI Reference
+# TUI Reference (v1.31.0 · Gemini · Antigravity)
 
 ## General navigation
 
-Use arrow keys, Enter, and the footer-defined back action. The TUI must run directly in an interactive terminal.
+Use arrow keys or direct shortcuts (`1–9`, `P`, `F`, `H`, `0/Q`) inside an interactive terminal to operate the platform.
 
-## Dashboard
+## Dashboard (`[1]`)
 
-Runtime/TUI versions, active slot, master, workers, health, services, feature profile, AI provider/model, viewers, database, and live tickets.
+Displays Runtime (`5.32.0`) and TUI (`1.31.0 · Gemini · Antigravity`) versions, active Blue/Green slot, SocMaster health, workers, background services, feature profile, and Local AI / Gemini status.
 
-## Runtime Control
+## Playbook Engine Center (`[P]`)
 
-Live processing, ghost reconciliation, observability/history, worker restart, Start ALL, Graceful Stop runtime, and Graceful Stop ALL.
+Dedicated control surface for the token-saving **Automated Playbook Engine**:
 
-## Update Manager
+- Engine status and effective `playbook_engine` flag state.
+- Full playbook list and inactive `CANDIDATE` list.
+- Rule definition inspector (`all_of`, `supporting`, `blockers`, `min_confidence`, `rationale`).
+- Dry-run evaluation against the built-in synthetic probe alert (`--synthetic`) or a `*_sanitized.json` payload.
+- Candidate generation from sanitized audit logs and token-saving metrics (`gemini_calls_avoided`, `runtime_manual_review_jira_skips`).
+- Audited `approve`, `enable`, and `disable` lifecycle actions.
 
-Package inspection, checksum, readiness, dry-run, transactional runtime apply, Manager/TUI update, deployment status, and rollback.
+## `socctl.py playbook` CLI
 
-## Diagnostics
+```bash
+python3 manager/socctl.py --root ~/SOC-Automation playbook status
+python3 manager/socctl.py --root ~/SOC-Automation playbook list
+python3 manager/socctl.py --root ~/SOC-Automation playbook candidates
+python3 manager/socctl.py --root ~/SOC-Automation playbook test --synthetic
+python3 manager/socctl.py --root ~/SOC-Automation playbook generate-candidates --source-dir ~/SOC-Automation/shared/audit_logs --tickets TICKET-1,TICKET-2 --dry-run
+python3 manager/socctl.py --root ~/SOC-Automation playbook metrics
+```
 
-Configuration preflight, privacy regression, Local AI schema/model, runtime health, backup verification, release qualification, action-engine diagnostics, and filesystem checks.
+## Runtime Control, Update Manager, Diagnostics, Maintenance & Feature Control (`[F]`)
 
-## Maintenance
-
-Retention, cleanup, allowlists, ticket reprocessing, live reconciliation, secret scan, Safe Full Installer build, installer ZIP scan, compilation, and tests.
-
-## Status interpretation
-
-`HEALTHY/RUNNING/ACTIVE` is proven healthy; `READY/STANDBY/SHADOW` is available but not full action; `FAILED/DEAD/STOPPED` requires action; `UNKNOWN` is insufficient evidence.
+Provides worker restart, Blue/Green cutover, Start ALL, Graceful Stop ALL, transactional patch deployment, atomic Manager/TUI updates, release qualification, secret scanning, Safe Full Installer generation, and feature profile management.

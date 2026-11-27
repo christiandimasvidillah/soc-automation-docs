@@ -1,25 +1,23 @@
 # Update, Backup & Rollback
 
-## Full Installer versus patches
+## Full Installer versus patch packages
 
-Full Installer is for new installations; incremental patches upgrade existing runtime through TUI; Manager/TUI patches update the control plane without reinstalling runtime.
+- **Full Installer (`SOC-Automation-v5.32.0-FULL-INSTALL.zip`)**: designed for fresh installations on default or custom roots.
+- **Incremental Runtime Patch (`soc-automation-patch-v5.32.0.zip`)**: upgrades existing runtime installations transactionally via TUI or `deploy_manager.py`.
+- **Manager/TUI Update (`soc-automation-manager-tui-v1.31.0.zip`)**: atomically updates `soc_control_tui.py`, `socctl.py`, `soc_master.py`, and `standby_worker.py` with automatic backup creation.
 
-## Manager/TUI upgrade
-
-v1.27.11 is cumulative from v1.27.8, v1.27.9, and v1.27.10.
-
-## Incremental runtime update
+## Transactional runtime upgrade flow
 
 ```text
-checksum
-→ readiness
-→ inspect manifest/minimum version
-→ dry-run
-→ transactional apply
-→ post-update verification
-→ rollback on failure
+SHA-256 verification
+→ maintenance readiness check (in_flight = 0)
+→ verified pre-update backup archive
+→ manifest and compilation dry-run
+→ atomic release staging and current symlink switch
+→ post-update worker health verification
+→ automatic rollback on failure
 ```
 
 ## Backup and rollback
 
-Back up persistent shared state, verify readability/checksum/version/encryption/retention, never publish backups, and use atomic `current` switching with post-rollback verification and audit.
+Always create and verify state backups prior to upgrades. Backups are stored locally with restricted `0600` permissions outside public distribution artifacts and support atomic `current` symlink rollback whenever needed.

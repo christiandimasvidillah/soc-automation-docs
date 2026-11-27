@@ -4,9 +4,9 @@ This documentation explains SOC Automation for new users, operators, portfolio r
 
 ## Current release status
 
-- Runtime: **v5.27.0**
-- Manager/TUI: **v1.27.11**
-- Full Installer: **v5.27.0-r2**
+- Runtime: **v5.32.0** (*Gemini · Antigravity Upgrade*)
+- Manager/TUI: **v1.31.0** (*Gemini · Antigravity*)
+- Full Installer: **v5.32.0**
 - Channel: **Stable**
 - Default-root acceptance: **PASS**
 - Custom-root acceptance: **PASS**
@@ -30,10 +30,11 @@ Jira intake
 → deterministic sanitization
 → Local AI residual detection
 → privacy gate
-→ Gemini analysis (when allowed)
-→ policy decision
+→ sharing allowlist / Automated Playbook Engine (token-saving)
+→ Gemini tiered reasoning/Flash analysis (when allowed and unmatched by Playbook)
+→ output privacy and fail-closed decision gate
 → Jira / SIEM / Telegram
 → audit, history, and health
 ```
 
-> Uncertainty, identity mismatch, privacy failure, or partial state must end in manual review rather than automatic closure.
+> Uncertainty, identity mismatch, privacy failure, Playbook blockers, or partial state always end in manual review rather than automatic closure.

@@ -1,23 +1,17 @@
 # Integrasi Jira & SIEM
 
-## Jira intake
+## Intake Jira
 
-1. Jalankan search menggunakan configured JQL.
-2. Ekstrak ticket key, status, assignee, summary, dan alert context.
-3. Assign ke automation account bila perlu.
-4. Validasi status Open/L1/Waiting.
-5. Acquire persistent lock.
-6. Simpan feature snapshot.
-7. Transisikan workflow sesuai jalur.
+1. Menjalankan pencarian tiket aktif sesuai konfigurasi JQL.
+2. Mengekstrak ticket key, status, assignee, ringkasan, dan referensi alert.
+3. Menetapkan tiket Open/L1/Waiting ke akun otomasi bila diperlukan dan mengunci lease persisten.
+4. Menormalisasi alur status menuju `Waiting for User Confirmation` sebelum analisis berjalan.
 
-## SIEM evidence
+## Kebijakan penulisan Analysis Result Jira (v5.32.0)
 
-1. Ambil alert identifier dari ticket context.
-2. Query evidence hanya jika effective ON.
-3. Validasi result count dan identity.
-4. Simpan raw evidence dalam boundary lokal.
-5. Kirim evidence ke privacy pipeline.
+- **Keputusan `FALSE POSITIVE:` terverifikasi**: Ditulis ke custom field Analysis Result Jira sebelum menjalankan transisi `False Incident → Done` dan penutupan alert SIEM. Apabila field Analysis Result tidak tersedia pada layar Jira, sistem tetap melanjutkan penutupan otomatis selama seluruh safety gate telah terpenuhi.
+- **Keputusan `MANUAL REVIEW REQUIRED:`**: Sistem **melewati penulisan** ke custom field Analysis Result di Jira agar kolom tetap bersih bagi analis, mempertahankan status `Waiting for User Confirmation`, dan mengirimkan penjelasan tersanitasi melalui Telegram saja.
 
-## Action dan partial state
+## Auto-close pada `FULL_AUTOMATION` saat Analysis Result kosong
 
-Action Jira dan SIEM diverifikasi setelah dijalankan. Jika Jira berhasil tetapi SIEM gagal, simpan partial outcome dan retry hanya komponen SIEM. Idempotency mencegah action yang sudah sukses diulang.
+Ketika analis meninjau tiket `Waiting for User Confirmation` (dengan field Analysis Result kosong) lalu memindahkannya ke `False Incident`, poller `FULL_AUTOMATION` dan layanan `Human Disposition Auto-Reconcile` secara otomatis memvalidasi kepemilikan assignee (`STATUS_ASSIGNEE_CONFIRMED`) serta identitas alert, menutup alert di SIEM, memverifikasi status SIEM `closed`, lalu mentransisikan tiket Jira ke `Done`.

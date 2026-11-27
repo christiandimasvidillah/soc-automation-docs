@@ -1,36 +1,30 @@
 # Version History
 
+## v5.32.0 | Manager/TUI v1.31.0 — Gemini · Antigravity Upgrade
+
+- Introduces the **Automated Playbook Engine** (`playbook_engine.py`, `playbook_manager.py`) over `safe_payload` (*blockers-first* evaluation, `confidence_score >= min_confidence`, atomic `fcntl.flock` store, execution audit trail, and inactive `CANDIDATE` mining from `*_sanitized.json`).
+- Updates **`MANUAL REVIEW REQUIRED`** handling so the Jira Analysis Result custom field is never written or updated, keeping tickets in `Waiting for User Confirmation` and delivering sanitized summaries via Telegram only.
+- Enables seamless `FULL_AUTOMATION` auto-closure (`False Incident → Done` plus SIEM alert closure) even when the Jira Analysis Result field is empty, while preserving `STATUS_ASSIGNEE_CONFIRMED` and all fail-closed safety gates.
+- Hardens authoritative `shared/.env` credential loading (`override=True`), runtime `GEMINI_API_KEY` hot-reload, and tiered Gemini reasoning-to-Flash model rotation.
+- Upgrades Manager/TUI to **v1.31.0 (`Gemini · Antigravity`)** with `[P] Playbook Engine Center` and `socctl.py playbook` CLI commands.
+
+## v5.31.0–v5.31.6
+
+Human Disposition Auto-Reconcile refinements, parallel worker bounds, *retry latest only* policy, string-based SIEM status parsing, and terminal-stage observability filtering.
+
+## v5.29.0–v5.30.1
+
+SOC Learning Store phases 1 & 2 and read-only Jira changelog analyst decision synchronization.
+
 ## v5.27.0-r2 — Portable Full Installation Release
 
-- Runtime v5.27.0.
-- Manager/TUI v1.27.11.
-- Root-aware launcher and `.installation-root`.
-- Default/custom-root fresh-install acceptance: PASS.
-- Generated/extracted installer compilation.
-- Isolated launcher validation and internal checksum verification.
+- Runtime v5.27.0 and Manager/TUI v1.27.11.
+- Root-aware launcher, `.installation-root` metadata, custom-root simulation, and internal checksum verification.
 
-## Manager/TUI v1.27.11
+## v5.26.x–v5.27.0
 
-Cumulative from v1.27.8/v1.27.9/v1.27.10. Fixes inherited environment during launcher simulation without runtime Jira/SIEM/privacy/AI changes.
+Bilingual operations manual foundation, GitHub Pages portfolio edition, and builder/scanner hardening.
 
-## v5.27.0
+## v5.17–v5.25.x
 
-Complete Automation Operations Manual, GitHub Pages portfolio edition, verified initial Full Installer, and builder/scanner hardening.
-
-## v5.26.x
-
-Bilingual documentation foundation, installation, runbooks, known issues, and acceptance pages.
-
-## v5.25.x
-
-Unified Feature & AI Control Center, `JIRA_INTAKE_ONLY`, and model/status in TUI and Web Viewer.
-
-## v5.24.x
-
-External sharing, guest identity handling, service health/viewer/PID, and runtime-control hardening.
-
-## v5.17–v5.23
-
-SMB evidence, observed-success policy, controlled/background Auto-FP, manual reconciliation, Start ALL, and Graceful Stop ALL.
-
-> Every update must revise ID/EN documentation, version history, installation, upgrade, rollback, troubleshooting, validation, compatibility, and known issues.
+Unified Feature & AI Control Center, external sharing allowlists, SMB evidence correlation, Controlled/Background Auto-FP, Start ALL, and Graceful Stop ALL.

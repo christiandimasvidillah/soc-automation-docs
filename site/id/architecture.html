@@ -1,27 +1,29 @@
-<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Architecture"><title>Architecture - SOC Automation Platform</title><link rel="stylesheet" href="../assets/docs.css"></head><body><header class="site-header"><button class="mobile-menu" data-menu-toggle aria-label="Toggle navigation">Menu</button><a class="brand" href="../index.html"><span class="brand-mark">SO</span><span>SOC Automation Platform</span></a><div class="header-actions"><span class="status-badge">latest - Runtime v5.27.0 - TUI v1.27.11</span><a class="header-link" href="../en/architecture.html">English</a><a class="header-link portfolio-link" href="../index.html">Portofolio</a><a class="header-link" href="https://github.com/christiandimasvidillah/soc-automation-releases/releases/latest">Download</a></div></header><div class="docs-shell"><aside class="sidebar"><p class="sidebar-title">Dokumentasi operasional</p><a href="index.html">Beranda</a><a href="overview.html">Ikhtisar</a><a href="architecture.html">Arsitektur</a><a href="installation.html">Instalasi</a><a href="configuration.html">Konfigurasi</a><a href="tui-reference.html">Referensi TUI</a><a href="feature-ai.html">Feature dan AI</a><a href="privacy-ai.html">Privacy dan AI</a><a href="jira-siem.html">Jira dan SIEM</a><a href="autofp.html">Auto-FP</a><a href="notifications-viewers.html">Notifikasi dan Viewer</a><a href="operations.html">Operasi Harian</a><a href="update-backup-rollback.html">Update dan Rollback</a><a href="runbooks.html">Runbook</a><a href="troubleshooting.html">Troubleshooting</a><a href="security.html">Keamanan</a><a href="validation.html">Validasi</a><a href="known-issues.html">Known Issues</a><a href="version-history.html">Riwayat Versi</a></aside><div class="content-wrap"><article class="article"><div class="article-header"><h1>Architecture</h1><div class="article-meta"><span class="meta-chip">Runtime v5.27.0</span><span class="meta-chip">Manager/TUI v1.27.11</span><span class="meta-chip">Bahasa Indonesia</span></div></div><h1 id="arsitektur">Arsitektur</h1>
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Architecture"><title>Architecture - SOC Automation Platform</title><link rel="stylesheet" href="../assets/docs.css"></head><body><header class="site-header"><button class="mobile-menu" data-menu-toggle aria-label="Toggle navigation">Menu</button><a class="brand" href="../index.html"><span class="brand-mark">SO</span><span>SOC Automation Platform</span></a><div class="header-actions"><span class="status-badge">latest - Runtime v5.32.0 - TUI v1.31.0</span><a class="header-link" href="../en/architecture.html">English</a><a class="header-link portfolio-link" href="../index.html">Portofolio</a><a class="header-link" href="https://github.com/christiandimasvidillah/soc-automation-releases/releases/latest">Download</a></div></header><div class="docs-shell"><aside class="sidebar"><p class="sidebar-title">Dokumentasi operasional</p><a href="index.html">Beranda</a><a href="overview.html">Ikhtisar</a><a href="architecture.html">Arsitektur</a><a href="installation.html">Instalasi</a><a href="configuration.html">Konfigurasi</a><a href="tui-reference.html">Referensi TUI</a><a href="feature-ai.html">Feature dan AI</a><a href="privacy-ai.html">Privacy dan AI</a><a href="jira-siem.html">Jira dan SIEM</a><a href="autofp.html">Auto-FP</a><a href="notifications-viewers.html">Notifikasi dan Viewer</a><a href="operations.html">Operasi Harian</a><a href="update-backup-rollback.html">Update dan Rollback</a><a href="runbooks.html">Runbook</a><a href="troubleshooting.html">Troubleshooting</a><a href="security.html">Keamanan</a><a href="validation.html">Validasi</a><a href="known-issues.html">Known Issues</a><a href="version-history.html">Riwayat Versi</a></aside><div class="content-wrap"><article class="article"><div class="article-header"><h1>Architecture</h1><div class="article-meta"><span class="meta-chip">Runtime v5.32.0</span><span class="meta-chip">Manager/TUI v1.31.0</span><span class="meta-chip">Bahasa Indonesia</span></div></div><h1 id="arsitektur">Arsitektur</h1>
 <h2 id="komponen-utama">Komponen utama</h2>
 <h3 id="control-plane">Control plane</h3>
 <ul>
-<li><strong>Manager/TUI</strong>: operasi selection-first untuk runtime, service, feature, update, backup, rollback, diagnostics, viewer, maintenance, dan build installer.</li>
-<li><strong>SocMaster</strong>: mengelola active/standby slot dan worker lifecycle.</li>
-<li><strong>Feature Control</strong>: menyimpan configured/effective state, profile, revision, dependency reason, dan config hash.</li>
-<li><strong>Health collectors</strong>: membandingkan state file, PID, process, tmux, port, systemd, heartbeat, dan database.</li>
+<li><strong>Manager/TUI (v1.31.0 · Gemini · Antigravity)</strong>: operasi berbasis pilihan untuk runtime, service, feature flags, Playbook Engine Center (<code>[P]</code>), update transaksional, backup, rollback, diagnostics, viewer, maintenance, dan pembuatan Full Installer.</li>
+<li><strong>SocMaster &amp; StandbyWorker</strong>: manajemen active/standby slot Blue/Green, pemuatan kredensial otoritatif dari <code>shared/.env</code> saat spawn worker, heartbeat, dan restart budget.</li>
+<li><strong>Feature Control</strong>: memisahkan configured state, effective state, dependency cascade, profil operasi, nomor revisi, dan hash konfigurasi.</li>
+<li><strong>Health collectors</strong>: mengkorelasikan state file, PID, proses, tmux, port, systemd user unit, heartbeat, dan integritas SQLite.</li>
 </ul>
 <h3 id="data-plane">Data plane</h3>
 <ul>
-<li><strong>JiraClient</strong>: search, assignment, transition, comment, dan live-state verification.</li>
-<li><strong>SiemClient</strong>: evidence retrieval, alert identity binding, dan lifecycle action.</li>
-<li><strong>TicketProcessor</strong>: orchestration, privacy, AI, policy, notification, dan result state.</li>
-<li><strong>PrivacyManager</strong>: sanitasi deterministik, residual validation, dan privacy decision.</li>
-<li><strong>Auto-FP / Manual reconciler</strong>: action engines terpisah dengan scope dan guardrail.</li>
+<li><strong>JiraClient</strong>: pencarian JQL, assignment, transisi status, pembaruan field analisis untuk False Positive terverifikasi, dan verifikasi live state.</li>
+<li><strong>SiemClient</strong>: pengambilan bukti alert, ekstraksi Alert ID multi-format, penutupan alert, dan verifikasi status penutupan.</li>
+<li><strong>TicketProcessor</strong>: orkestrasi pipeline, privasi, evaluasi Sharing Allowlist, evaluasi deterministik <strong>Automated Playbook Engine</strong>, rotasi model <strong>Gemini</strong> berjenjang, output privacy gate, dan notifikasi.</li>
+<li><strong>PlaybookEngine &amp; PlaybookStore</strong>: evaluasi aturan deterministik <em>blockers-first</em> secara eksklusif pada <code>safe_payload</code> dengan penyimpanan atomik (<code>fcntl.flock</code> + <code>os.replace</code>) serta generator kandidat <code>CANDIDATE</code> dari audit tersanitasi.</li>
+<li><strong>PrivacyManager</strong>: sanitasi deterministik, deteksi residual Local AI, dan keputusan privacy gate fail-closed.</li>
+<li><strong>Human Disposition Auto-Reconcile &amp; Auto-FP</strong>: mesin rekonsiliasi penutupan otomatis tiket Jira (<code>False Incident → Done</code>) dan alert SIEM yang terintegrasi penuh pada profil <code>FULL_AUTOMATION</code>, termasuk ketika field Analysis Result kosong.</li>
 </ul>
 <h2 id="persistent-state">Persistent state</h2>
 <pre><code class="language-text">&lt;root&gt;/
-├── current -&gt; releases/5.27.0
-├── releases/5.27.0/
+├── current -&gt; releases/v5.32.0
+├── releases/v5.32.0/
 ├── manager/
 ├── shared/
 │   ├── control/
+│   ├── playbooks/
 │   ├── logs/
 │   ├── audit_logs/
 │   ├── workers/
@@ -29,13 +31,13 @@
 ├── .venv/
 └── .installation-root
 </code></pre>
-<p><code>current</code> dipindahkan atomik saat release switch. <code>.installation-root</code> membantu launcher menemukan root aktual. Persistent state tidak boleh dimasukkan ke public installer.</p>
-<h2 id="trust-boundaries">Trust boundaries</h2>
+<p><code>current</code> dipindahkan secara atomik. <code>.installation-root</code> memastikan launcher menemukan root instalasi aktual. Persistent state tidak pernah disertakan ke dalam paket installer publik.</p>
+<h2 id="batas-kepercayaan-trust-boundaries">Batas kepercayaan (trust boundaries)</h2>
 <ol>
-<li>Raw SIEM evidence tetap pada boundary lokal.</li>
-<li>Sanitizer deterministik memproses data sebelum external AI.</li>
-<li>Local AI mendeteksi residual.</li>
-<li>Privacy gate memblokir payload unsafe.</li>
-<li>Gemini hanya menerima payload yang lolos gate.</li>
-<li>Action gate memverifikasi candidate dan live state sebelum perubahan Jira/SIEM.</li>
+<li>Bukti mentah SIEM tetap berada di penyimpanan lokal terbatas.</li>
+<li>Sanitasi deterministik berjalan sebelum evaluasi Playbook maupun pemanggilan AI eksternal.</li>
+<li>Local AI mendeteksi residual sensitif tambahan secara lokal.</li>
+<li>Privacy gate memblokir payload bila masih terdapat residual sensitif.</li>
+<li>Playbook Engine dan Gemini hanya menerima <code>safe_payload</code> yang telah lulus privacy gate.</li>
+<li>Seluruh output melewati <code>sanitize_ai_output()</code> dan <code>_classify_fp_decision()</code> sebelum mutasi Jira/SIEM atau pengiriman Telegram.</li>
 </ol></article></div></div><footer class="site-footer">Designed, built, and maintained by Dimas Vidillah Christian</footer><script src="../assets/docs.js"></script></body></html>

@@ -2,41 +2,30 @@
 
 ## Kategori konfigurasi
 
-### Secrets
+### Kredensial (`shared/.env`)
 
-Jira, SIEM, Telegram, Gemini, VirusTotal, dan credential lain hanya disimpan lokal. Dashboard hanya boleh menunjukkan `CONFIGURED` atau `MISSING`.
+Kredensial Jira, SIEM, Telegram, Gemini, dan VirusTotal disimpan secara lokal pada `shared/.env` (izin `0600`). Dashboard hanya menampilkan status `CONFIGURED` atau `MISSING` tanpa pernah menampilkan nilai rahasia.
 
-### Runtime
+File `shared/.env` dimuat secara **otoritatif** (`override=True`) di atas environment proses warisan (`shell`, `tmux`, maupun `systemd --user`). Pembaruan `GEMINI_API_KEY` dipantau secara dinamis sehingga client Gemini dimuat ulang otomatis dan cache rotasi model direset tanpa risiko *stale credential*.
 
-Polling interval, JQL, timeout, retry, worker count, status names, paths, retention, dan thresholds.
+### Runtime & Rotasi Model AI
 
-### Feature control
+Interval polling, JQL, batas waktu, jumlah worker, pemetaan status Jira, retensi audit, serta rotasi model Gemini berjenjang (model kelas Pro/Gemini 4 reasoning sebagai prioritas utama dan seri Gemini 3.x Flash/Flash-Lite sebagai fallback otomatis saat kuota/beban tinggi).
 
-Profile, configured flags, effective state, revision, dependency reason, dan config hash.
+### Feature Control (`shared/control/feature_flags.json`)
 
-### Action policy
+Profil operasi, status configured vs effective, dependency cascade, nomor revisi, hash konfigurasi, dan log audit append-only berbasis lock atomik.
 
-Mode Auto-FP/manual reconciliation, allowlist, rule scope, evidence requirement, TTL, rate limit, dan circuit breaker.
+## Profil operasi
 
-## Operating profiles
+- `FULL_AUTOMATION`: mengaktifkan pipeline analisis penuh dan rekonsiliasi penutupan otomatis `human_analysis_reconcile` (`playbook_engine` dan `soc_learning_observer` tetap opt-in `OFF` secara bawaan).
+- `HUMAN_DISPOSITION_AUTO_RECONCILE`: fokus pada sinkronisasi penutupan tiket/alert berdasarkan disposisi analis tanpa pemanggilan AI baru.
+- `JIRA_INTAKE_ONLY`: hanya polling Jira, assignment, normalisasi status, dan notifikasi Telegram.
+- `PRIVACY_LOCAL_AI_ONLY`: menjalankan pengambilan SIEM, sanitasi deterministik, Local AI, dan privacy gate tanpa memanggil cloud AI.
+- `AI_ANALYSIS_NO_AUTO_ACTION`: menjalankan analisis AI untuk membantu analis tanpa tindakan penutupan otomatis.
+- `MAINTENANCE_SAFE_MODE`: menonaktifkan seluruh fitur selama jendela pemeliharaan.
+- `CUSTOM`: kombinasi fitur individual dengan perhitungan dependency otomatis.
 
-- `FULL_AUTOMATION`: pipeline penuh sesuai action mode.
-- `JIRA_INTAKE_ONLY`: Jira Waiting + Telegram; SIEM/AI dilewati.
-- `PRIVACY_LOCAL_AI_ONLY`: privacy processing lokal tanpa Gemini.
-- `AI_ANALYSIS_NO_AUTO_ACTION`: analysis aktif, action diblokir atau SHADOW.
-- `MAINTENANCE_SAFE_MODE`: intake/action dibatasi selama maintenance.
-- `CUSTOM`: konfigurasi individual yang tetap melalui dependency validation.
+## Configured versus effective
 
-## Configured vs effective
-
-Configured adalah pilihan operator. Effective adalah hasil setelah profile, dependencies, provider availability, dan policy. Jangan menyimpulkan fitur aktif hanya karena service berjalan.
-
-## Prosedur perubahan aman
-
-1. Periksa ticket in-flight.
-2. Pilih profile atau feature melalui TUI.
-3. Tinjau effective preview dan blocker.
-4. Apply lalu catat revision/config hash.
-5. Verifikasi Dashboard dan Viewer.
-6. Uji satu polling cycle.
-7. Rollback konfigurasi bila hasil tidak sesuai.
+Configured mencerminkan pilihan operator, sedangkan Effective adalah status aktual setelah evaluasi dependency dan kebijakan keselamatan. Pastikan memeriksa alasan pemblokiran pada Feature & AI Dashboard setiap kali mengubah profil atau flag individual.
