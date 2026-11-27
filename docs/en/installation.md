@@ -11,15 +11,15 @@
 Download the Full Installer archive and checksum from the official release:
 
 ```text
-SOC-Automation-v5.32.0-FULL-INSTALL.zip
-SOC-Automation-v5.32.0-FULL-INSTALL.zip.sha256
+SOC-Automation-v5.33.0-FULL-INSTALL.zip
+SOC-Automation-v5.33.0-FULL-INSTALL.zip.sha256
 ```
 
 Verify integrity before extraction:
 
 ```bash
-sha256sum -c SOC-Automation-v5.32.0-FULL-INSTALL.zip.sha256
-unzip -t SOC-Automation-v5.32.0-FULL-INSTALL.zip
+sha256sum -c SOC-Automation-v5.33.0-FULL-INSTALL.zip.sha256
+unzip -t SOC-Automation-v5.33.0-FULL-INSTALL.zip
 ```
 
 Do not continue if checksum verification or ZIP integrity fails.
@@ -27,8 +27,8 @@ Do not continue if checksum verification or ZIP integrity fails.
 ## 2. Default-root installation
 
 ```bash
-unzip SOC-Automation-v5.32.0-FULL-INSTALL.zip
-cd SOC-Automation-v5.32.0-FULL-INSTALL
+unzip SOC-Automation-v5.33.0-FULL-INSTALL.zip
+cd SOC-Automation-v5.33.0-FULL-INSTALL
 python3 install.py
 ~/SOC-Automation/manager/soc-tui
 ```
@@ -45,8 +45,8 @@ The root-aware launcher resolves the installation root in order: explicit `--roo
 ## 4. What the installer performs
 
 1. Creates `releases`, `manager`, `shared`, and operational subdirectories.
-2. Copies runtime files into the versioned directory (`releases/v5.32.0`).
-3. Copies Manager/TUI v1.31.0 into `manager/`.
+2. Copies runtime files into the versioned directory (`releases/v5.33.0`).
+3. Copies Manager/TUI v1.32.0 into `manager/`.
 4. Atomically points the `current` symlink at the installed release.
 5. Writes `.installation-root` with `0600` permissions.
 6. Creates `.venv` and installs `requirements.txt` dependencies.

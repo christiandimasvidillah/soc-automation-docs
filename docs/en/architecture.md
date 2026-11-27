@@ -4,7 +4,7 @@
 
 ### Control plane
 
-- **Manager/TUI (v1.31.0 · Gemini · Antigravity)**: selection-first operations for runtime, services, feature flags, Playbook Engine Center (`[P]`), transactional updates, backup, rollback, diagnostics, viewers, maintenance, and Full Installer builds.
+- **Manager/TUI (v1.32.0 · Gemini · Antigravity)**: selection-first operations for runtime, services, feature flags, Gemini API & Model Center (hidden-input key rotation & live readiness probes), Playbook Engine Center (`[P]`), transactional updates, backup, rollback, diagnostics, viewers, maintenance, and Full Installer builds.
 - **SocMaster & StandbyWorker**: Blue/Green active/standby slot supervision, authoritative `shared/.env` credential loading on worker spawn, heartbeats, and restart budgets.
 - **Feature Control**: separates configured choices, effective states, dependency cascades, operating profiles, revisions, and configuration hashes.
 - **Health collectors**: correlate state files, PIDs, processes, tmux sessions, ports, systemd user units, heartbeats, and SQLite integrity.
@@ -22,8 +22,8 @@
 
 ```text
 <root>/
-├── current -> releases/v5.32.0
-├── releases/v5.32.0/
+├── current -> releases/v5.33.0
+├── releases/v5.33.0/
 ├── manager/
 ├── shared/
 │   ├── control/

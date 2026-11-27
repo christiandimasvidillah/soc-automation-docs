@@ -1,5 +1,11 @@
 # Version History
 
+## v5.33.0 | Manager/TUI v1.32.0 — Gemini · Antigravity Upgrade
+
+- Adds **Safe Hidden-Input `GEMINI_API_KEY` Rotation** (`gemini_key_manager.py`, `socctl.py gemini set-key`) with `getpass`/`--stdin` hidden input, strict format validation & optional fail-closed live `--verify` prior to disk mutation, atomic `0600` `shared/.env` persistence (`fcntl.flock` + `fsync` + `os.replace`), immediate `resolve_live_gemini_api_key()` hot-reload, and 12-hex SHA-256 fingerprint-only audit trails (`secrets_disclosed: false`).
+- Adds **Live Gemini Model & Quota Readiness Probes** (`socctl.py gemini status` / `probe [--generate]`) for zero-token `models.list()` discovery and minimal 4-token readiness classification (`READY`, `QUOTA_LIMITED`, `OVERLOADED`, `UNAVAILABLE`, `AUTH_INVALID`) hardened by `redact_secrets()`.
+- Upgrades Manager/TUI to **v1.32.0 (`Gemini · Antigravity`)** with **Gemini API & Model Center** under both `[F] Feature Control Center` and `[6] Diagnostics`, plus non-secret `key_fingerprint` reporting in `ai_health.py`.
+
 ## v5.32.0 | Manager/TUI v1.31.0 — Gemini · Antigravity Upgrade
 
 - Introduces the **Automated Playbook Engine** (`playbook_engine.py`, `playbook_manager.py`) over `safe_payload` (*blockers-first* evaluation, `confidence_score >= min_confidence`, atomic `fcntl.flock` store, execution audit trail, and inactive `CANDIDATE` mining from `*_sanitized.json`).

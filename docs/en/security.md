@@ -2,7 +2,7 @@
 
 ## Credentials
 
-Never store credentials in Git, public docs, screenshots, logs, packages, or acceptance reports. Use least permissions and rotate immediately after exposure.
+Never store credentials in Git, public docs, screenshots, logs, packages, or acceptance reports. Enforce `0600` permissions and rotate keys via hidden input (`socctl.py gemini set-key` or masked TUI v1.32.0 prompts); raw CLI key arguments are rejected, `shared/.env` updates use atomic `fcntl.flock` + `fsync` + `os.replace`, diagnostic error strings pass through `redact_secrets()`, and rotation audit entries record only 12-hex SHA-256 fingerprints (`secrets_disclosed: false`).
 
 ## Data handling
 

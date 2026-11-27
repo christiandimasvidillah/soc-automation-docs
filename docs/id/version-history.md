@@ -1,5 +1,11 @@
 # Riwayat Versi
 
+## v5.33.0 | Manager/TUI v1.32.0 — Gemini · Antigravity Upgrade
+
+- Menambahkan **Safe Hidden-Input `GEMINI_API_KEY` Rotation** (`gemini_key_manager.py`, `socctl.py gemini set-key`) dengan prompt tersembunyi `getpass`/`--stdin`, validasi format ketat & verifikasi live opsional (`--verify`) sebelum mutasi disk, penulisan atomik `0600` ke `shared/.env` (`fcntl.flock` + `fsync` + `os.replace`), hot-reload `resolve_live_gemini_api_key()` seketika, serta audit sidik jari SHA-256 12-hex (`secrets_disclosed: false`).
+- Menambahkan **Live Gemini Model & Quota Readiness Probe** (`socctl.py gemini status` / `probe [--generate]`) untuk pemetaan model aktif nol-token (`models.list()`) dan uji kesiapan hemat token (`READY`, `QUOTA_LIMITED`, `OVERLOADED`, `UNAVAILABLE`, `AUTH_INVALID`) dengan penyensoran rahasia otomatis (`redact_secrets()`).
+- Menaikkan Manager/TUI ke **v1.32.0 (`Gemini · Antigravity`)** dengan menu **Gemini API & Model Center** pada `[F] Feature Control Center` dan `[6] Diagnostics`, serta menampilkan `key_fingerprint` non-rahasia pada `ai_health.py`.
+
 ## v5.32.0 | Manager/TUI v1.31.0 — Gemini · Antigravity Upgrade
 
 - Menambahkan **Automated Playbook Engine** (`playbook_engine.py`, `playbook_manager.py`) di atas `safe_payload` (*blockers-first*, `confidence_score >= min_confidence`, penyimpanan atomik `fcntl.flock`, log audit eksekusi, dan penambang kandidat `CANDIDATE` dari `*_sanitized.json`).

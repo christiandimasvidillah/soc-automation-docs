@@ -4,7 +4,7 @@
 
 ### Control plane
 
-- **Manager/TUI (v1.31.0 · Gemini · Antigravity)**: operasi berbasis pilihan untuk runtime, service, feature flags, Playbook Engine Center (`[P]`), update transaksional, backup, rollback, diagnostics, viewer, maintenance, dan pembuatan Full Installer.
+- **Manager/TUI (v1.32.0 · Gemini · Antigravity)**: operasi berbasis pilihan untuk runtime, service, feature flags, Gemini API & Model Center (rotasi key tersembunyi & live probe), Playbook Engine Center (`[P]`), update transaksional, backup, rollback, diagnostics, viewer, maintenance, dan pembuatan Full Installer.
 - **SocMaster & StandbyWorker**: manajemen active/standby slot Blue/Green, pemuatan kredensial otoritatif dari `shared/.env` saat spawn worker, heartbeat, dan restart budget.
 - **Feature Control**: memisahkan configured state, effective state, dependency cascade, profil operasi, nomor revisi, dan hash konfigurasi.
 - **Health collectors**: mengkorelasikan state file, PID, proses, tmux, port, systemd user unit, heartbeat, dan integritas SQLite.
@@ -22,8 +22,8 @@
 
 ```text
 <root>/
-├── current -> releases/v5.32.0
-├── releases/v5.32.0/
+├── current -> releases/v5.33.0
+├── releases/v5.33.0/
 ├── manager/
 ├── shared/
 │   ├── control/

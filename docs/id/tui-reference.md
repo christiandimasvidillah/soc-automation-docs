@@ -1,4 +1,4 @@
-# Referensi TUI (v1.31.0 · Gemini · Antigravity)
+# Referensi TUI (v1.32.0 · Gemini · Antigravity)
 
 ## Navigasi umum
 
@@ -6,7 +6,23 @@ Gunakan tombol panah atau pintasan papan ketik (`1–9`, `P`, `F`, `H`, `0/Q`) p
 
 ## Dashboard (`[1]`)
 
-Menampilkan versi Runtime (`5.32.0`) dan TUI (`1.31.0 · Gemini · Antigravity`), slot aktif Blue/Green, kesehatan SocMaster, worker, layanan pendukung, profil fitur, serta status Local AI dan Gemini.
+Menampilkan versi Runtime (`5.33.0`) dan TUI (`1.32.0 · Gemini · Antigravity`), slot aktif Blue/Green, kesehatan SocMaster, worker, layanan pendukung, profil fitur, serta status Local AI dan Gemini (termasuk `key_fingerprint` non-rahasia).
+
+## Gemini API & Model Center (`[F]` / `[6] Diagnostics`)
+
+Pusat pengelolaan kredensial dan kesiapan model Gemini tanpa pernah mengekspos isi `shared/.env`:
+
+- **Gemini credential & rotation status**: menampilkan status kredensial, `key_fingerprint` SHA-256 12-hex, izin `shared/.env` (`0600`), serta urutan rotasi model berjenjang.
+- **Live Gemini model discovery**: menjalankan `models.list()` nol-token untuk memverifikasi ketersediaan model pada akun.
+- **Live Gemini quota/readiness probe (`--generate`)**: menjalankan uji kesiapan hemat token (`READY`, `QUOTA_LIMITED`, `OVERLOADED`, `UNAVAILABLE`, `AUTH_INVALID`).
+- **Update/rotate `GEMINI_API_KEY` (hidden input)** & **Audit history**: merotasi key melalui prompt bermasking (`0600` atomik + hot-reload) serta memeriksa riwayat sidik jari rotasi.
+
+```bash
+python3 manager/socctl.py --root ~/SOC-Automation gemini status
+python3 manager/socctl.py --root ~/SOC-Automation gemini probe --generate --max-models 4
+python3 manager/socctl.py --root ~/SOC-Automation gemini set-key --verify --restart-workers
+python3 manager/socctl.py --root ~/SOC-Automation gemini audit
+```
 
 ## Playbook Engine Center (`[P]`)
 

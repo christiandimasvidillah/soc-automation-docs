@@ -16,6 +16,10 @@ Periksa JQL, effective `jira_polling`, worker role, lock, Jira status, circuit b
 
 Periksa profile, SIEM effective state, privacy gate, Local AI/Gemini availability, dan manual-review reason.
 
+## Gemini `401` / `429` / `503` atau rotasi key
+
+Jalankan `python3 manager/socctl.py gemini status` dan `python3 manager/socctl.py gemini probe --generate` (atau buka **`[6] Diagnostics` → `Gemini API key & live model probe`**) untuk memeriksa `key_fingerprint`, izin `0600` pada `shared/.env`, ketersediaan model akun, serta status per model (`READY`, `QUOTA_LIMITED`, `OVERLOADED`, `UNAVAILABLE`, `AUTH_INVALID`) tanpa membaca atau mencetak API key. Rotasi kredensial kedaluwarsa secara aman melalui `socctl.py gemini set-key --verify --restart-workers`.
+
 ## Package ditolak
 
 Periksa application identity, package type, version, minimum version, manifest file list, checksum, dan compile gates.

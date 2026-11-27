@@ -2,9 +2,9 @@
 
 ## Full Installer vs paket patch
 
-- **Full Installer (`SOC-Automation-v5.32.0-FULL-INSTALL.zip`)**: digunakan untuk instalasi baru pada root default maupun custom root.
-- **Incremental Runtime Patch (`soc-automation-patch-v5.32.0.zip`)**: memperbarui rilis runtime yang sudah terpasang secara transaksional melalui TUI / `deploy_manager.py`.
-- **Manager/TUI Update (`soc-automation-manager-tui-v1.31.0.zip`)**: memperbarui control plane TUI, `socctl.py`, `soc_master.py`, dan `standby_worker.py` secara atomik dengan backup otomatis.
+- **Full Installer (`SOC-Automation-v5.33.0-FULL-INSTALL.zip`)**: digunakan untuk instalasi baru pada root default maupun custom root.
+- **Incremental Runtime Patch (`soc-automation-patch-v5.33.0.zip`)**: memperbarui rilis runtime yang sudah terpasang secara transaksional melalui TUI / `deploy_manager.py`.
+- **Manager/TUI Update (`soc-automation-manager-tui-v1.32.0.zip`)**: memperbarui control plane TUI, `socctl.py`, `soc_master.py`, dan `standby_worker.py` secara atomik dengan backup otomatis.
 
 ## Alur upgrade runtime transaksional
 
