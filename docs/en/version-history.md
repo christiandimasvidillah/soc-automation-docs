@@ -1,5 +1,10 @@
 # Version History
 
+## v5.33.2 | Manager/TUI v1.32.2 — Gemini · Antigravity Patch
+
+- Adds **Offline / Stopped-Safe Deploy Mode** (`deploy_manager.py`, `maintenance_readiness.py`, `socctl.py deploy` / `restart --if-running`) so runtime and Manager/TUI upgrades execute atomically (`0600` pre-deploy backup + `py_compile` + atomic `current` switch + offline auto-rollback) while services are stopped, while preserving `in_flight == 0` safety and supervised graceful restarts when services are running.
+- Upgrades `Apply Manager/TUI update` in TUI **v1.32.2 (`Gemini · Antigravity`)** to stage, `py_compile`, back up (`0600` `.before-*`), and atomically replace all allowlisted manager scripts in `manifest.json`.
+
 ## v5.33.1 | Manager/TUI v1.32.1 — Gemini · Antigravity Patch
 
 - Fixes the **Live Gemini Readiness Probe (`socctl.py gemini probe --generate`)** in `gemini_key_manager.py` so reasoning-class models (`gemini-4-hydrogen`, `gemini-4-carbon`, `gemini-4-neon`, `gemini-4-argon`, `gemini-3.1-pro-preview`, `gemini-pro-latest`) receive `max_output_tokens=1024` (`256` for Flash), a `60s` timeout, and minimal `thinking_config` (`LOW` / `MINIMAL` when supported by `google-genai`), preventing internal thinking tokens from exhausting the output cap so healthy models report `READY` rather than `EMPTY_RESPONSE`.

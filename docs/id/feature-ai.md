@@ -8,7 +8,7 @@ Layanan yang berjalan belum tentu mengaktifkan seluruh fitur pipeline. Feature &
 
 `jira_polling`, `siem_retrieval`, `privacy_sanitization`, `local_ai_detection`, `playbook_engine`, `gemini_analysis`, `virustotal_enrichment`, `sharing_allowlist`, `human_analysis_reconcile`, `soc_learning_observer`, `telegram_notification`, `status_web_viewer`, dan `documentation_viewer`.
 
-## Resolusi Hybrid Hemat Token & Kebijakan Manual Review (v5.33.1)
+## Resolusi Hybrid Hemat Token & Kebijakan Manual Review (v5.33.2)
 
 1. **Playbook First → Gemini Fallback**: Bila `playbook_engine` bernilai efektif `ON`, aturan Playbook berstatus `ACTIVE` dievaluasi terlebih dahulu pada `safe_payload`. Hanya bila cocok penuh (`confidence_score >= min_confidence` bawaan `0.90`, tanpa blocker, dan lulus `_classify_fp_decision()`), pemanggilan Gemini dilewati (`TOKEN_SAVING_PLAYBOOK_MATCH`), verdict `FALSE POSITIVE:` ditulis ke Jira, dan tiket ditutup otomatis (`False Incident → Done` beserta penutupan alert SIEM).
 2. **Dependency Cascade**: Penonaktifan `jira_polling`, `siem_retrieval`, atau `privacy_sanitization` secara otomatis memblokir `playbook_engine` dan `gemini_analysis` secara fail-closed dengan pencatatan alasan sumber yang presisi.

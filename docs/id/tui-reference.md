@@ -1,4 +1,4 @@
-# Referensi TUI (v1.32.1 · Gemini · Antigravity)
+# Referensi TUI (v1.32.2 · Gemini · Antigravity)
 
 ## Navigasi umum
 
@@ -6,7 +6,7 @@ Gunakan tombol panah atau pintasan papan ketik (`1–9`, `P`, `F`, `H`, `0/Q`) p
 
 ## Dashboard (`[1]`)
 
-Menampilkan versi Runtime (`5.33.1`) dan TUI (`1.32.1 · Gemini · Antigravity`), slot aktif Blue/Green, kesehatan SocMaster, worker, layanan pendukung, profil fitur, serta status Local AI dan Gemini (termasuk `key_fingerprint` non-rahasia).
+Menampilkan versi Runtime (`5.33.2`) dan TUI (`1.32.2 · Gemini · Antigravity`), slot aktif Blue/Green, kesehatan SocMaster, worker, layanan pendukung, profil fitur, serta status Local AI dan Gemini (termasuk `key_fingerprint` non-rahasia).
 
 ## Gemini API & Model Center (`[F]` / `[6] Diagnostics`)
 

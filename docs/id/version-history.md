@@ -1,5 +1,10 @@
 # Riwayat Versi
 
+## v5.33.2 | Manager/TUI v1.32.2 — Gemini · Antigravity Patch
+
+- Menambahkan **Offline / Stopped-Safe Deploy Mode** (`deploy_manager.py`, `maintenance_readiness.py`, `socctl.py deploy` / `restart --if-running`) agar pembaruan paket runtime maupun Manager/TUI tetap berjalan secara transaksional (backup `0600` + `py_compile` + peralihan atomik `current` + rollback offline otomatis) saat layanan sedang berhenti (*stopped*), sambil tetap menjaga keamanan `in_flight == 0` dan graceful restart saat layanan sedang menyala (*online*).
+- Memperbarui `Apply Manager/TUI update` pada TUI **v1.32.2 (`Gemini · Antigravity`)** agar memperbarui seluruh skrip manager dalam `manifest.json` secara atomik dengan backup `.before-*` berizin `0600`.
+
 ## v5.33.1 | Manager/TUI v1.32.1 — Gemini · Antigravity Patch
 
 - Memperbaiki **Live Gemini Readiness Probe (`socctl.py gemini probe --generate`)** pada `gemini_key_manager.py` agar model kelas reasoning (`gemini-4-hydrogen`, `gemini-4-carbon`, `gemini-4-neon`, `gemini-4-argon`, `gemini-3.1-pro-preview`, `gemini-pro-latest`) menerima alokasi `max_output_tokens=1024` (Flash `256`), timeout `60s`, serta `thinking_config` minimal (`LOW` / `MINIMAL` bila didukung SDK `google-genai`), sehingga internal thinking token tidak lagi menghabiskan kuota output dan model aktif terbaca akurat sebagai `READY` (bukan `EMPTY_RESPONSE`).

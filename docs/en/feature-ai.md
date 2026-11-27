@@ -8,7 +8,7 @@ A running worker process does not imply every pipeline stage is active. The Feat
 
 `jira_polling`, `siem_retrieval`, `privacy_sanitization`, `local_ai_detection`, `playbook_engine`, `gemini_analysis`, `virustotal_enrichment`, `sharing_allowlist`, `human_analysis_reconcile`, `soc_learning_observer`, `telegram_notification`, `status_web_viewer`, and `documentation_viewer`.
 
-## Token-Saving Hybrid Resolution & Manual Review Policy (v5.33.1)
+## Token-Saving Hybrid Resolution & Manual Review Policy (v5.33.2)
 
 1. **Playbook First → Gemini Fallback**: When `playbook_engine` is effective (`ON`), `ACTIVE` playbooks are evaluated over `safe_payload` first. Only on a full match (`confidence_score >= min_confidence` default `0.90`, zero blockers, and approved by `_classify_fp_decision()`), Gemini is bypassed (`TOKEN_SAVING_PLAYBOOK_MATCH`), `FALSE POSITIVE:` is written to Jira, and the ticket closes automatically (`False Incident → Done` + SIEM alert closure).
 2. **Dependency Cascade**: Turning off `jira_polling`, `siem_retrieval`, or `privacy_sanitization` automatically blocks `playbook_engine` and `gemini_analysis` fail-closed while preserving the root-cause reason.
