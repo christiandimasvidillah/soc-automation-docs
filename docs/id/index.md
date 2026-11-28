@@ -4,9 +4,9 @@ Dokumentasi ini menjelaskan SOC Automation dari sudut pandang pengguna baru, ope
 
 ## Status rilis saat ini
 
-- Runtime: **v5.33.2** (*Gemini · Antigravity Upgrade*)
-- Manager/TUI: **v1.32.2** (*Gemini · Antigravity*)
-- Full Installer: **v5.33.2**
+- Runtime: **v5.33.3** (*Gemini · Antigravity Upgrade*)
+- Manager/TUI: **v1.32.3** (*Gemini · Antigravity*)
+- Full Installer: **v5.33.3**
 - Channel: **Stable**
 - Acceptance root default: **PASS**
 - Acceptance custom root: **PASS**

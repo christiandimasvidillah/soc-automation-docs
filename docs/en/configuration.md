@@ -10,7 +10,7 @@ Jira, SIEM, Telegram, Gemini, and VirusTotal credentials stay local in `shared/.
 
 ### Safe `GEMINI_API_KEY` rotation (hidden input & atomic `0600`)
 
-In v5.33.2 / TUI v1.32.2, operators rotate `GEMINI_API_KEY` via **`[F] Feature Control Center`** or **`[6] Diagnostics` → `Gemini API & Model Center`** or CLI `python3 manager/socctl.py gemini set-key [--verify] [--restart-workers]` (`getpass` or `--stdin`; raw CLI key arguments are rejected). The manager enforces strict format checks, optionally verifies live API access (`--verify`) fail-closed prior to disk changes, writes `shared/.env` atomically (`fcntl.flock` + `chmod 0600` + `fsync` + `os.replace`) while preserving comments and other keys, triggers `resolve_live_gemini_api_key()` hot-reload, and appends `0600` audit entries storing only non-reversible 12-hex SHA-256 fingerprints (`secrets_disclosed: false`).
+In v5.33.3 / TUI v1.32.3, operators rotate `GEMINI_API_KEY` via **`[F] Feature Control Center`** or **`[6] Diagnostics` → `Gemini API & Model Center`** or CLI `python3 manager/socctl.py gemini set-key [--verify] [--restart-workers]` (`getpass` or `--stdin`; raw CLI key arguments are rejected). The manager enforces strict format checks, optionally verifies live API access (`--verify`) fail-closed prior to disk changes, writes `shared/.env` atomically (`fcntl.flock` + `chmod 0600` + `fsync` + `os.replace`) while preserving comments and other keys, triggers `resolve_live_gemini_api_key()` hot-reload, and appends `0600` audit entries storing only non-reversible 12-hex SHA-256 fingerprints (`secrets_disclosed: false`).
 
 ### Runtime & AI model rotation
 
@@ -27,6 +27,7 @@ Operating profiles, configured versus effective states, dependency cascades, rev
 - `JIRA_INTAKE_ONLY`: runs Jira polling, assignment, status normalization, and Telegram intake alerts only.
 - `PRIVACY_LOCAL_AI_ONLY`: executes SIEM retrieval, deterministic sanitization, Local AI residual checks, and the privacy gate with cloud AI disabled.
 - `AI_ANALYSIS_NO_AUTO_ACTION`: runs AI analysis to assist analysts while keeping automatic closure disabled.
+- `IDLE_NON_MUTATING`: keeps `SocMaster`, `Blue`/`Green` workers, and local read-only viewers online (`healthy`/`ready`) for live diagnostics and hot-reload while silencing all Jira, SIEM, Telegram, `playbook_engine`, `autofp`, and `reconcile` mutations (supporting one-step `resume` back to the prior active profile).
 - `MAINTENANCE_SAFE_MODE`: disables all pipeline features during maintenance windows.
 - `CUSTOM`: reflects individual feature toggles with automatic dependency enforcement.
 

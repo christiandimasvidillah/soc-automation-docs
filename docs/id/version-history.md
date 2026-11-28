@@ -1,5 +1,10 @@
 # Riwayat Versi
 
+## v5.33.3 | Manager/TUI v1.32.3 — Gemini · Antigravity Patch
+
+- Menambahkan **Idle / Non-Mutating Mode (`IDLE_NON_MUTATING`)** pada `feature_control.py`, TUI **v1.32.3** (`[F] Feature Control Center`), dan `socctl.py mode {status,idle,resume}` agar worker tetap menyala dan `healthy`/`ready` untuk diagnostik live serta hot-reload sembari membungkam seluruh mutasi terhadap tiket Jira, alert SIEM, notifikasi Telegram, `playbook_engine`, `autofp`, dan `reconcile`.
+- Menyimpan profil aktif terakhir secara atomik (`0600` `last_active_profile.json`) sehingga operator dapat memulihkan profil sebelumnya melalui satu aksi `resume`.
+
 ## v5.33.2 | Manager/TUI v1.32.2 — Gemini · Antigravity Patch
 
 - Menambahkan **Offline / Stopped-Safe Deploy Mode** (`deploy_manager.py`, `maintenance_readiness.py`, `socctl.py deploy` / `restart --if-running`) agar pembaruan paket runtime maupun Manager/TUI tetap berjalan secara transaksional (backup `0600` + `py_compile` + peralihan atomik `current` + rollback offline otomatis) saat layanan sedang berhenti (*stopped*), sambil tetap menjaga keamanan `in_flight == 0` dan graceful restart saat layanan sedang menyala (*online*).

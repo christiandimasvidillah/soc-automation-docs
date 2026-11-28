@@ -1,4 +1,4 @@
-# TUI Reference (v1.32.2 · Gemini · Antigravity)
+# TUI Reference (v1.32.3 · Gemini · Antigravity)
 
 ## General navigation
 
@@ -6,7 +6,7 @@ Use arrow keys or direct shortcuts (`1–9`, `P`, `F`, `H`, `0/Q`) inside an int
 
 ## Dashboard (`[1]`)
 
-Displays Runtime (`5.33.2`) and TUI (`1.32.2 · Gemini · Antigravity`) versions, active Blue/Green slot, SocMaster health, workers, background services, feature profile, and Local AI / Gemini status (including non-secret `key_fingerprint`).
+Displays Runtime (`5.33.3`) and TUI (`1.32.3 · Gemini · Antigravity`) versions, active Blue/Green slot, SocMaster health, workers, background services, feature profile, and Local AI / Gemini status (including non-secret `key_fingerprint`).
 
 ## Gemini API & Model Center (`[F]` / `[6] Diagnostics`)
 
