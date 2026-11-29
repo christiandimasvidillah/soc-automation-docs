@@ -1,16 +1,13 @@
-# Testing & Acceptance
+# Testing and Acceptance
 
-## Functional & safety gates
+Minimum gates: Python compile/import, JavaScript syntax, ZIP/SHA-256, release dry-run, TUI/documentation parity, Indonesian/English parity, internal route/link check, secret scan, privacy regression, Jira/SIEM no-action, intake-only, feature dependencies, viewer read-only/loopback, and malicious-backup-member rejection. A release fails when implementation changes but documentation, notes, migration, rollback, or history are missing.
 
-Covers ticket intake, cross-process locking, SIEM alert extraction and closure, deterministic privacy sanitization, Local AI residual checks, hidden-input `GEMINI_API_KEY` rotation (`0600` atomic write + hot-reload + SHA-256 fingerprint audit), live Gemini model & quota readiness probing with secret redaction, *blockers-first* Playbook Engine evaluation, `MANUAL REVIEW REQUIRED` Jira field-skip enforcement, and `FULL_AUTOMATION` auto-closure of `False Incident` tickets with empty Analysis Result fields.
+<!-- custom-root-launcher-v1.27.9 -->
+## Custom-root acceptance
 
-## Release qualification & distribution gates (v5.33.3 | TUI v1.32.3)
+Required validation: default root, custom root, root metadata, environment override, explicit `--root`, launcher execution, and error messages that show the effective root.
 
-- `python3 -m py_compile` across all active modules (`215` files): **PASS**
-- `release_qualification_gate.py` (`22/22` core checks): **PASS**
-- Active-source secret scan (`312` files): **PASS (`0` findings)**
-- Installer package secret scan (`SOC-Automation-v5.33.3-FULL-INSTALL.zip`, patch, & Manager/TUI): **PASS (`0` findings)**
-- Generated & extracted `install.py` compile gates: **PASS**
-- Installed Manager/TUI v1.32.3 compile gate: **PASS**
-- Custom-root installation simulation & isolated `soc-tui` launcher gate: **PASS**
-- Internal `SHA256SUMS` & ZIP integrity verification: **PASS**
+<!-- cumulative-installer-generation-v1.27.10 -->
+## v1.27.10 installer gates
+
+Required PASS: generated compile, custom-root simulation, launcher execution, extracted compile, internal checksums, ZIP integrity, secret scan, and production-state exclusion.

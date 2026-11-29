@@ -17,8 +17,8 @@
   "full_installer_acceptance": "PASS",
   "default_root_acceptance": "PASS",
   "custom_root_acceptance": "PASS",
-  "prerelease_version": "0.2.0",
+  "prerelease_version": "0.4.0",
   "prerelease_epoch": 2,
-  "prerelease_edition": "Gemini · Antigravity Edition",
-  "prerelease_url": "https://github.com/christiandimasvidillah/soc-automation-releases/releases/tag/v0.2.0"
+  "prerelease_edition": "Gemini \u00b7 Antigravity Edition",
+  "prerelease_url": "https://github.com/christiandimasvidillah/soc-automation-releases/releases/tag/v0.4.0"
 }

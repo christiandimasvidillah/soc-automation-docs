@@ -1,29 +1,13 @@
 # Troubleshooting
 
-## TUI does not start
+Start All partial failures: inspect SocMaster output, PID path, active slot, imports, service state, and timeout. Feature configured ON but effective OFF: fix dependencies. Privacy blocked: inspect residual categories and run regression/retest; never bypass. Missing Gemini credential: fix secret configuration and restart as required. Empty Service Health: verify endpoint type, cache, version, and refresh. Expired/hash/UUID-mismatched candidates must be rebuilt.
 
-Check `.venv/bin/python`, `manager/soc_control_tui.py`, `current/VERSION`, `.installation-root`, launcher permissions, and interactive terminal availability.
+<!-- custom-root-launcher-v1.27.9 -->
+## Launcher looks for `.venv` under the wrong root
 
-## `cbreak()` / `nocbreak()` errors
+Use launcher v1.27.9 or newer. Verify `.installation-root`, then run `manager/soc-tui --root <root>` when an explicit override is required.
 
-Curses has no TTY. Do not use pipes, redirection, command substitution, or non-interactive subprocesses. Launch `manager/soc-tui` directly.
+<!-- cumulative-installer-generation-v1.27.10 -->
+## Generated install.py syntax error
 
-## Tickets are not processed
-
-Check JQL, effective `jira_polling`, worker role, locks, Jira status, circuit breaker, last poll, and logs.
-
-## Waiting without AI
-
-Check profile, SIEM effective state, privacy gate, Local AI/Gemini availability, and manual-review reason.
-
-## Gemini `401` / `429` / `503` or key rotation
-
-Run `python3 manager/socctl.py gemini status` and `python3 manager/socctl.py gemini probe --generate` (or open **`[6] Diagnostics` → `Gemini API key & live model probe`**) to inspect the active 12-hex `key_fingerprint`, `shared/.env` `0600` permissions, live `models.list()` availability, and per-model readiness (`READY`, `QUOTA_LIMITED`, `OVERLOADED`, `UNAVAILABLE`, `AUTH_INVALID`) without reading or printing the API key. Starting in v5.33.1, the probe allocates `max_output_tokens=1024` and minimal `thinking_config` for reasoning models so healthy endpoints report `READY` rather than `EMPTY_RESPONSE`. Rotate expired or rate-limited keys safely with `socctl.py gemini set-key --verify --restart-workers`.
-
-## Package rejected
-
-Check application identity, package type, version, minimum version, manifest file list, checksum, and compile gates.
-
-## Checksum mismatch
-
-Do not install. Confirm that ZIP and checksum are a matching pair and the file was not renamed after checksum generation.
+The nested-newline defect in v1.27.9 is resolved by v1.27.10. Builds now fail closed on compile, extraction, checksum, custom-root simulation, and launcher gates.

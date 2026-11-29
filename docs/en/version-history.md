@@ -1,5 +1,8 @@
 # Version History
 
+## 0.4.0 — Gemini · Antigravity Edition (Brand Scrub, Docs Viewer Removal & Public Hygiene Gate · Pre-release)
+Permanently retires the local **Runtime Documentation Viewer** (`soc_docs_server.py`, `docs_static/`, port `8766`, and `documentation_viewer` feature flag with automatic `feature_flags.json` migration) and directs TUI (`[7]`/`[H]`) and `socctl.py docs` documentation lookups to official GitHub Pages (`https://christiandimasvidillah.github.io/soc-automation-docs/`); removes all legacy vendor typography remnants and hardcoded organization domain/project/SIEM fallbacks (`JIRA_DOMAIN`, `JIRA_PROJECT_KEY`, and `SIEM_API_BASE_URL` strictly required fail-closed from `shared/.env`); replaces all legacy vendor cloud-tenant test fixtures with RFC 2606 synthetic domains (`corp.example.invalid`); switches the default `tmux` runtime session to **`soc-antigravity`** (with automatic legacy `soc-bot` cleanup); and modularizes cloud collaboration policy into **`cloud_collab_allowlist`** (*Google Workspace Drive* & *SharePoint/OneDrive*).
+
 ## 0.2.0 — Gemini · Antigravity Edition (Zero-Standing-Raw Security Vault · Pre-release)
 Implements **3-zone security vault isolation** (`Zone A` `shared/staging/raw_siem/` with `0700`/`0600` `O_EXCL|O_NOFOLLOW` leases wiped at `0` seconds inside `try/finally` + startup and `300s` periodic orphan crash sweeps; isolated `Zone A-Q` `0700`/`0600` `24h` TTL quarantine exclusively for *Fail-Closed Privacy Gate* blocks; `Zone B` `sanitized/` + `safe_intake_signals`; `Zone C` `events/*.jsonl`), eliminates plaintext `hash_audit_*.csv` logs, migrates Auto-FP and reconcilers to `safe_intake_signals`, and adds `socctl.py privacy` plus TUI **Zero-Standing-Raw Privacy Vault** diagnostics.
 

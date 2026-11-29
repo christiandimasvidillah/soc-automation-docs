@@ -1,23 +1,17 @@
-# Known Issues
+# Known Issues dan Batasan
 
-## Public edition
+- Source TUI dalam `current` dapat berbeda dari manager launcher; gunakan header versi dan package metadata.
+- Rollback code tidak membalik tindakan eksternal Jira/SIEM yang sudah selesai.
+- Credential hanya ditampilkan sebagai CONFIGURED/MISSING.
+- Feature changes berlaku untuk pekerjaan baru; tiket aktif memakai snapshot awal.
+- Documentation full-text search hanya mengindeks konten yang dibangun pada release aktif.
 
-Endpoint, identity, allowlist, thresholds, dan konfigurasi environment-specific tidak ditampilkan. Gunakan runbook internal untuk detail produksi.
+<!-- custom-root-launcher-v1.27.9 -->
+## Resolved in TUI v1.27.9
 
-## Full Installer
+Launcher lama meng-hardcode `~/SOC-Automation` dan gagal pada custom installation root. Masalah ini telah diperbaiki dengan root-aware launcher.
 
-Untuk instalasi baru, bukan menu incremental Update Manager.
+<!-- cumulative-installer-generation-v1.27.10 -->
+## v1.27.9 superseded
 
-## Curses
-
-TUI memerlukan terminal interaktif. Pipe/redirect dapat menghasilkan `cbreak()` error walaupun instalasi valid.
-
-## Superseded internal builds
-
-- v1.27.9: generated installer newline defect.
-- v1.27.10: non-interactive launcher validation inherited production environment.
-- v1.27.11: cumulative recommended Manager/TUI update.
-
-## AI availability
-
-Configured ON dapat menjadi effective BLOCKED. Selalu gunakan effective state dan fail-closed behavior.
+v1.27.9 adalah internal superseded build dan tidak boleh digunakan untuk menghasilkan Full Installer. Gunakan cumulative v1.27.10.

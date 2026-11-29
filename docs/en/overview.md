@@ -1,34 +1,24 @@
-# Portfolio Overview
+# System Overview
 
-SOC Automation is a cybersecurity automation portfolio project combining SOC operations, workflow engineering, privacy engineering, AI safety, observability, and secure release engineering.
+## Purpose
 
-## Objectives
+SOC Automation (**v0.4.0** · `epoch: 2` · *Gemini · Antigravity Edition* · *Architected by Dimas Vidillah Christian*) accelerates Jira ticket intake and triage, retrieves SIEM alert evidence, enforces deterministic **Zero-Standing-Raw** privacy sanitization, evaluates the **Automated Playbook Engine** and **Cloud Collaboration Allowlist** (`cloud_collab_allowlist`) for token-saving False Positive finalization, runs controlled Gemini AI fallback analysis with hidden-input `GEMINI_API_KEY` rotation and live model/quota readiness probes, dispatches privacy-safe Telegram notifications, and executes policy-bounded Auto-FP.
 
-- Reduce repetitive triage work.
-- Keep Jira and SIEM workflows consistent.
-- Prevent sensitive raw evidence from being sent directly to external AI.
-- Prevent duplicate processing through persistent locks and idempotency.
-- Provide traceable decisions through audit and history.
-- Make updates, rollback, and installer distribution reproducible.
+## Core components
 
-## Design principles
+- Jira as the ticket and workflow authority (`JIRA_DOMAIN` and `JIRA_PROJECT_KEY` strictly required from `shared/.env`).
+- Elastic/Kibana as the SIEM alert source (`SIEM_API_BASE_URL` strictly required from `shared/.env`).
+- Deterministic Python privacy sanitization & **Zero-Standing-Raw Vault** producing `safe_payload`.
+- Local AI exclusively for sensitive-path discovery (never sanitization).
+- **Automated Playbook Engine** (`playbook_engine.py`, `playbook_manager.py`) and **`cloud_collab_allowlist.py`** (*Google Workspace Drive* & *SharePoint/OneDrive*) for deterministic token-saving evaluation over `safe_payload` with *blockers-first* (fail-closed) checks and `confidence_score`.
+- Gemini cloud analysis as fallback after privacy approval, paired with `gemini_key_manager.py` for atomic `0600` key rotation and live model readiness probing.
+- SQLite for leases, retries, cooldowns, completion tracking, and idempotency.
+- SocMaster blue/green worker supervision inside the `soc-antigravity` `tmux` session.
+- SOC Control TUI **0.4.0 (`Gemini · Antigravity Edition`)** and `socctl.py` as primary control planes.
+- Status Web Viewer (`127.0.0.1:8765`) as a localhost-only read-only status plane, paired with official bilingual documentation on GitHub Pages (`https://christiandimasvidillah.github.io/soc-automation-docs/`).
 
-### Fail closed
+## Per-ticket outcomes
 
-Query failures, ambiguous identity, blocked privacy gates, expired candidates, or inconsistent live state result in manual review.
-
-### Deterministic first
-
-Python performs primary sanitization. Local AI only searches for residual sensitive data.
-
-### Operator controlled
-
-Profiles, features, action modes, updates, backups, rollback, diagnostics, and installer builds are managed through the TUI.
-
-### Observable and auditable
-
-Master, workers, services, queues, ticket stages, providers, modes, circuit breakers, logs, audit, and history are inspectable.
-
-## Demonstrated skills
-
-Python, Linux/WSL, curses TUI, REST APIs, Jira, SIEM, Local AI, Gemini, SQLite, background services, tmux, systemd user services, blue/green operations, privacy gates, secure package distribution, GitHub Pages, GitHub Releases, and bilingual documentation.
+- **Explicit, safe False Positive (Playbook, Cloud Collab Allowlist, or AI)**: Gemini is bypassed whenever an active Playbook fully matches (`confidence >= min_confidence`, default `0.90`, zero blockers) and passes `_classify_fp_decision()`. The `FALSE POSITIVE:` verdict is written to the Jira Analysis Result field, the ticket transitions `False Incident → Done`, the SIEM alert is closed, and a Telegram notification is sent.
+- **`MANUAL REVIEW REQUIRED` (from Playbook, AI, feature policy, or safety-gate rejection)**: The pipeline **does not write or update** the Jira Analysis Result custom field, leaves the ticket in `Waiting for User Confirmation`, and sends the output-sanitized explanation via Telegram notification only.
+- **AI/SIEM OFF (Intake-only)**: Intake completes, the ticket remains in `Waiting for User Confirmation`, and Telegram is notified with zero SIEM retrieval or AI calls.

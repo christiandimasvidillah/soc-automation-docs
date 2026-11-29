@@ -1,17 +1,35 @@
-# Playbook, Auto-FP & Rekonsiliasi
+# Auto-FP, Playbook Engine, dan Manual Reconciliation
 
-## Automated Playbook Engine (v5.32.0)
+## Automated Playbook Engine (Token-Saving False Positive Finalization)
 
-Mesin deterministik hemat token untuk menyelesaikan pola False Positive berulang tanpa memanggil cloud AI:
+Mulai Release **5.32.0** (*Gemini · Antigravity Upgrade*), pipeline mendukung evaluasi Playbook deterministik sebelum memanggil Gemini:
 
-- **Urutan evaluasi fail-closed**: Memeriksa `blockers` terlebih dahulu, memvalidasi seluruh kondisi wajib `all_of`, lalu menghitung bobot `supporting` terhadap ambang `min_confidence` (bawaan `0.90`).
-- **Siklus hidup kandidat**: Kandidat aturan yang ditambang dari audit tersanitasi disimpan sebagai `CANDIDATE` (`enabled=false`) di `shared/playbooks/playbooks.json` hingga disetujui secara eksplisit oleh analis.
-- **Audit penuh**: Setiap perubahan definisi dan setiap evaluasi tiket dicatat pada log audit terpisah dengan fingerprint SHA-256 payload.
+- **Input Aman**: Hanya mengevaluasi `safe_payload` yang telah lulus `PrivacyManager` (tidak pernah membaca raw SIEM JSON).
+- **Urutan Evaluasi Fail-Closed**:
+  1. Memastikan feature flag `playbook_engine` efektif (`ON`) dan Playbook berstatus `ACTIVE` (`enabled=true`, belum kedaluwarsa, lulus validasi skema).
+  2. Mencocokkan `kibana.alert.rule.name` (dengan fallback aman ke `summary` tiket bila nama rule ter-tokenisasi).
+  3. Mengevaluasi `blockers` terlebih dahulu — bila ada satu saja blocker terpicu atau error evaluasi blocker, tiket langsung ditolak dari auto-close (dan mencegah auto-close meskipun AI fallback mengembalikan `FALSE POSITIVE:`).
+  4. Memeriksa seluruh kondisi wajib `conditions.all_of` serta kondisi pendukung `supporting`, lalu menghitung `confidence_score`.
+  5. Hanya bila seluruh `all_of` terpenuhi, `confidence_score >= min_confidence` (default `0.90`, batas minimum keras `0.80`), dan verdict lulus `validate_analysis_result()`, `sanitize_ai_output()`, serta `_classify_fp_decision()`, maka pemanggilan Gemini dilewati (`TOKEN_SAVING_PLAYBOOK_MATCH`), `FALSE POSITIVE:` ditulis ke Analysis Result Jira, tiket ditransisikan `False Incident → Done`, dan alert SIEM ditutup.
+- **Tidak Memenuhi Syarat**: Bila rule tidak cocok, kondisi belum lengkap, confidence rendah, atau ada blocker, tiket tidak dipaksa ke `False Incident`/`Done` dan tetap berada di `Waiting for User Confirmation` apabila hasil akhirnya `MANUAL REVIEW REQUIRED`.
+- **Penyimpanan Atomik & Kandidat**: Disimpan di `shared/playbooks/playbooks.json` menggunakan `fcntl.flock` + atomic replace (`0600`), disertai audit di `shared/audit_logs/playbook_changes.jsonl` dan `playbook_executions.jsonl`. Generator kandidat menambang field teknis stabil dari `*_sanitized.json` dan menyimpannya sebagai `CANDIDATE` (`enabled=false`) hingga di-`approve` secara eksplisit.
+
+## SMB evidence
+
+Rule yang didukung adalah Rare SMB Connection to the Internet. Correlation harus terikat host, process entity, source, destination port, rule, dan time window. Scoped fan-out destination dianalisis sebagai satu cluster.
+
+## No-observed-success
+
+Eligible hanya jika tidak ada established, authentication, transfer, atau success evidence; VT cluster bersih; serta tidak ada high-risk host/user atau high/critical alert blocker.
+
+## Controlled Auto-FP
+
+Memerlukan kill switch, project scope, eligible policy, dan rate limit per jam/hari. Dry-run menghasilkan `WOULD_APPLY` tanpa mutasi.
 
 ## Background Auto-FP
 
-Mendukung mode bertahap `DISABLED`, `SHADOW`, `APPROVAL`, `LIMITED`, dan `GLOBAL` dengan pengikatan identitas tiket, batas laju per jam/hari, dan circuit breaker otomatis.
+Mode DISABLED, SHADOW, APPROVAL, LIMITED, GLOBAL. Candidate memiliki ticket/evidence binding, TTL, hash, alert UUID, dan idempotency key. Circuit breaker membatasi kegagalan berulang.
 
-## Human Disposition Auto-Reconcile
+## Manual False-Incident
 
-Menyelaraskan disposisi tiket (`False Incident`, `False Positive`, `Valid Threat`, `Valid Incident`) dengan penutupan alert SIEM dan transisi akhir Jira `Done` menggunakan lock per tiket, jadwal retry eksponensial bila verifikasi SIEM tertunda, serta dukungan penuh untuk tiket dengan field Analysis Result kosong pada mode `FULL_AUTOMATION`.
+Scope: project CSOC, status False Incident, current user/assignee. Validasi analysis, raw audit, identity, status, lalu Jira Done dan SIEM close. Partial failure masuk recovery flow.

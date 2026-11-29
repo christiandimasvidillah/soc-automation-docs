@@ -1,21 +1,13 @@
-# Known Issues
+# Known Issues and Limitations
 
-## Public edition
+The current TUI source may differ from the manager launcher; use displayed version and package metadata. Code rollback does not reverse completed external Jira/SIEM actions. Credentials are shown only as CONFIGURED/MISSING. Feature changes apply to new work while active tickets retain their snapshot. Full-text search indexes the active documentation build.
 
-Environment-specific endpoints, identities, allowlists, thresholds, and configuration are hidden. Use internal runbooks for production details.
+<!-- custom-root-launcher-v1.27.9 -->
+## Resolved in TUI v1.27.9
 
-## Full Installer
+The previous launcher hard-coded `~/SOC-Automation` and failed for custom installation roots. The issue is resolved by the root-aware launcher.
 
-For new installations only; do not apply it through the incremental Update Manager.
+<!-- cumulative-installer-generation-v1.27.10 -->
+## v1.27.9 superseded
 
-## Curses
-
-The TUI requires an interactive terminal. Pipes/redirection may produce `cbreak()` errors even when installation is valid.
-
-## Superseded internal builds
-
-v1.27.9 had a generated-installer newline defect; v1.27.10 inherited the production environment during non-interactive launcher validation; v1.27.11 is the recommended cumulative update.
-
-## AI availability
-
-Configured ON may become effective BLOCKED. Always use effective state and fail-closed behavior.
+v1.27.9 is a superseded internal build and must not be used for Full Installer generation. Use cumulative v1.27.10.

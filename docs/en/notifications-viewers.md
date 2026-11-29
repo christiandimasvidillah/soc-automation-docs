@@ -1,17 +1,17 @@
-# Notifications & Viewers
+# Telegram, Status Viewer, and Official Documentation Portal
 
-## Telegram events
+## Telegram notifications
 
-Intake-only completion, analysis completion, manual-review requirement, completed action, provider failures, circuit breakers, repeated failures, and operational recovery.
+Telegram receives ticket metadata (`[SOC Automation]` with dynamic `JIRA_PROJECT_KEY` resolution) and analysis summaries strictly filtered through `sanitize_ai_output()`:
 
-## Status Viewer
+- **Confirmed False Positive (Playbook / Cloud Collab Allowlist / AI)**: Delivers the auto-close summary after the Jira Analysis Result field is updated and the ticket transitions `False Incident → Done`.
+- **`MANUAL REVIEW REQUIRED`**: Serves as the sole channel delivering the analysis summary to SOC analysts, while the Jira Analysis Result custom field is intentionally left untouched and the ticket remains in `Waiting for User Confirmation`. Any IP addresses, emails, URLs, sanitizer tokens, or secret-like blobs are redacted or withheld fail-closed prior to Telegram delivery.
+- **Intake-only**: Explicitly notes that SIEM retrieval and AI analysis were disabled by the active profile.
 
-Worker, service, Feature & AI, live ticket, history, database, viewer, and operational-alert panels. `UNKNOWN` means the collector cannot prove state.
+## Status Web Viewer
 
-## Documentation Viewer
+Exposes Workers, Feature & AI Health, Service Health, live Ticket Processing, Timeline, History, and Safety on `http://127.0.0.1:8765` (strict read-only, **Gemini · Antigravity Edition** · *Architected by Dimas Vidillah Christian*) without raw SIEM payloads, prompts, tokens, or secrets.
 
-The local viewer contains the internal manual. GitHub Pages contains the public-safe portfolio edition. Both must be updated with every release.
+## Official Documentation Portal (GitHub Pages)
 
-## Access boundary
-
-Local viewers should bind to loopback. Do not expose operational viewers publicly without authentication and separate review.
+Starting in **`v0.4.0`**, the local runtime Documentation Viewer (`soc_docs_server.py` / port `8766` / `docs_static/`) was permanently retired to reduce local runtime service surface and installer size. Official bilingual documentation (Indonesian & English) is published exclusively on GitHub Pages at **https://christiandimasvidillah.github.io/soc-automation-docs/** and its URL is surfaced directly in the TUI (**`[7] Viewer & Documentation`** or **`[H]`**) and via CLI (`python3 manager/socctl.py docs`).

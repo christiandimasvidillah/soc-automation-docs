@@ -1,17 +1,35 @@
-# Playbooks, Auto-FP & Reconciliation
+# Auto-FP, Playbook Engine, and Manual Reconciliation
 
-## Automated Playbook Engine (v5.32.0)
+## Automated Playbook Engine (Token-Saving False Positive Finalization)
 
-Deterministic token-saving engine for recurring, verified False Positive alert patterns:
+Starting in Release **5.32.0** (*Gemini · Antigravity Upgrade*), the ticket pipeline evaluates deterministic Playbooks prior to invoking Gemini:
 
-- **Fail-closed evaluation order**: Evaluates `blockers` first, requires every `all_of` technical condition to match, and scores `supporting` conditions against `min_confidence` (default `0.90`).
-- **Candidate lifecycle**: Rules mined from sanitized audits are stored as inactive `CANDIDATE` entries (`enabled=false`) in `shared/playbooks/playbooks.json` until explicitly approved by an operator.
-- **Execution audit trail**: Every definition change and runtime evaluation is logged with non-reversible payload SHA-256 fingerprints.
+- **Sanitized Input Only**: Evaluates strictly against `safe_payload` after `PrivacyManager` passes (never reads raw SIEM JSON).
+- **Fail-Closed Evaluation Order**:
+  1. Verifies the `playbook_engine` feature flag is effective (`ON`) and the playbook is `ACTIVE` (`enabled=true`, non-expired, schema-valid).
+  2. Matches `kibana.alert.rule.name` (with safe fallback to the Jira ticket `summary` if sanitizer tokens appear).
+  3. Evaluates `blockers` first — if any blocker matches or errors, auto-close is immediately denied (and also blocks auto-close even if fallback AI returns `FALSE POSITIVE:`).
+  4. Evaluates all required `conditions.all_of` and optional `supporting` conditions to compute `confidence_score`.
+  5. Only when every `all_of` condition holds, `confidence_score >= min_confidence` (default `0.90`, hard floor `0.80`), and the generated verdict passes `validate_analysis_result()`, `sanitize_ai_output()`, and `_classify_fp_decision()`, Gemini is bypassed (`TOKEN_SAVING_PLAYBOOK_MATCH`), `FALSE POSITIVE:` is written to Jira Analysis Result, the ticket transitions `False Incident → Done`, and the SIEM alert is closed.
+- **Non-Qualifying Alerts**: If unmatched, low-confidence, or blocked, the ticket is never forced to `False Incident`/`Done` and stays in `Waiting for User Confirmation` whenever the final outcome is `MANUAL REVIEW REQUIRED`.
+- **Atomic Storage & Candidate Generation**: Stored in `shared/playbooks/playbooks.json` via `fcntl.flock` + atomic replace (`0600`), audited in `shared/audit_logs/playbook_changes.jsonl` and `playbook_executions.jsonl`. Candidate generation mines stable technical fields strictly from `*_sanitized.json` files and stores rules as inactive `CANDIDATE` (`enabled=false`) entries until explicitly approved.
+
+## SMB evidence
+
+SMB evidence is constrained to rule, host, process, source, destination port, and time window. Scoped fan-out destinations are evaluated as a cluster.
+
+## No-observed-success
+
+Requires no established/authentication/transfer/success evidence, clean VirusTotal fan-out, and no high-risk blockers.
+
+## Controlled Auto-FP
+
+Uses kill switches, project scoping, eligibility checks, and hourly/daily rate caps. Dry-run produces `WOULD_APPLY` without mutation.
 
 ## Background Auto-FP
 
-Supports progressive `DISABLED`, `SHADOW`, `APPROVAL`, `LIMITED`, and `GLOBAL` modes with per-ticket identity binding, hourly/daily caps, and fail-closed circuit breakers.
+Modes are DISABLED, SHADOW, APPROVAL, LIMITED, and GLOBAL with per-ticket binding, TTL, UUID/hash verification, idempotency, and a fail-closed circuit breaker.
 
-## Human Disposition Auto-Reconcile
+## Manual False-Incident
 
-Reconciles analyst disposition statuses (`False Incident`, `False Positive`, `Valid Threat`, `Valid Incident`) by closing the SIEM alert first, verifying SIEM closure with bounded retry backoff, and transitioning Jira to `Done`—fully supporting tickets with an empty Analysis Result field under `FULL_AUTOMATION`.
+Validates project scope, owner/assignee, analysis presence, raw audit, alert identity, and status before transitioning Jira to Done and closing SIEM.

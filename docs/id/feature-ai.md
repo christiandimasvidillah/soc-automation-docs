@@ -1,27 +1,63 @@
-# Feature & AI Control Center
+# Feature dan AI Control Center
 
-## Mengapa Control Center diperlukan
+## Fitur individual
 
-Layanan yang berjalan belum tentu mengaktifkan seluruh fitur pipeline. Feature & AI Control Center memisahkan pilihan operator, dependency antar-komponen, ketersediaan provider AI, dan status efektif per tiket.
+- `jira_polling`: pencarian dan intake tiket.
+- `siem_retrieval`: pengambilan raw alert ke lease `Zone A`.
+- `privacy_sanitization`: sanitasi deterministik dan privacy gate (*fail-closed*).
+- `local_ai_detection`: discovery path sensitif oleh Local AI.
+- `playbook_engine`: evaluasi deterministik **Automated Playbook Engine** di atas `safe_payload` untuk finalisasi False Positive hemat token sebelum Gemini dipanggil.
+- `gemini_analysis`: analisis AI cloud setelah privacy gate (dilewati otomatis bila Playbook aktif cocok penuh tanpa blocker).
+- `virustotal_enrichment`: reputasi destination IP publik.
+- `sharing_allowlist`: evaluasi kebijakan kolaborasi awan multi-provider (`cloud_collab_allowlist`: *Google Workspace Drive* & *SharePoint/OneDrive*) terhadap identitas/domain terverifikasi.
+- `human_analysis_reconcile`: rekonsiliasi keputusan disposisi manusia.
+- `soc_learning_observer`: pencatatan observasi pembelajaran non-mutasi.
+- `telegram_notification`: notifikasi operator via Telegram.
+- `status_web_viewer`: status viewer lokal (`127.0.0.1:8765`, strict read-only).
 
-## Daftar fitur terkelola
+> **Catatan `v0.4.0`**: Layanan lokal `documentation_viewer` (`:8766`) telah dipensiunkan permanen dan dimigrasikan keluar dari `feature_flags.json`. Seluruh dokumentasi resmi diakses melalui GitHub Pages (`https://christiandimasvidillah.github.io/soc-automation-docs/` atau `socctl.py docs`).
 
-`jira_polling`, `siem_retrieval`, `privacy_sanitization`, `local_ai_detection`, `playbook_engine`, `gemini_analysis`, `virustotal_enrichment`, `sharing_allowlist`, `human_analysis_reconcile`, `soc_learning_observer`, `telegram_notification`, `status_web_viewer`, dan `documentation_viewer`.
+## Resolusi Hybrid Hemat Token & Perilaku Manual Review (Gemini · Antigravity Edition)
 
-## Resolusi Hybrid Hemat Token & Kebijakan Manual Review (v5.33.3)
-
-1. **Playbook First → Gemini Fallback**: Bila `playbook_engine` bernilai efektif `ON`, aturan Playbook berstatus `ACTIVE` dievaluasi terlebih dahulu pada `safe_payload`. Hanya bila cocok penuh (`confidence_score >= min_confidence` bawaan `0.90`, tanpa blocker, dan lulus `_classify_fp_decision()`), pemanggilan Gemini dilewati (`TOKEN_SAVING_PLAYBOOK_MATCH`), verdict `FALSE POSITIVE:` ditulis ke Jira, dan tiket ditutup otomatis (`False Incident → Done` beserta penutupan alert SIEM).
-2. **Dependency Cascade**: Penonaktifan `jira_polling`, `siem_retrieval`, atau `privacy_sanitization` secara otomatis memblokir `playbook_engine` dan `gemini_analysis` secara fail-closed dengan pencatatan alasan sumber yang presisi.
-3. **Kebijakan `MANUAL REVIEW REQUIRED`**: Ketika keputusan akhir adalah `MANUAL REVIEW REQUIRED`, sistem **tidak menulis atau memperbarui** custom field Analysis Result di Jira, membiarkan tiket pada status `Waiting for User Confirmation`, dan mengirimkan ringkasan analisis tersanitasi melalui notifikasi Telegram saja.
+1. **Playbook First → Gemini Fallback**: Saat `playbook_engine` efektif (`ON`), sistem mengevaluasi Playbook `ACTIVE` terlebih dahulu pada `safe_payload`. Hanya jika cocok penuh (`confidence >= min_confidence`, tanpa blocker, lolos `_classify_fp_decision()`), Gemini dilewati (`TOKEN_SAVING_PLAYBOOK_MATCH`), `FALSE POSITIVE:` disimpan ke field Analysis Result Jira, dan tiket ditutup (`False Incident → Done` + SIEM close).
+2. **Dependency Cascade**: Bila `jira_polling`, `siem_retrieval`, atau `privacy_sanitization` bernilai `OFF`, maka `playbook_engine` otomatis diblokir fail-closed beserta alasan root-cause yang akurat. `playbook_engine` tetap dapat berjalan meskipun `gemini_analysis` dimatikan (mode deterministik nol-token).
+3. **Aturan `MANUAL REVIEW REQUIRED`**: Bila hasil akhir adalah `MANUAL REVIEW REQUIRED` (baik dari AI, Playbook saat Gemini `OFF`, penahanan `output_privacy`, maupun penolakan safety gate), field Analysis Result di Jira **tidak ditulis/diupdate**, tiket tetap di `Waiting for User Confirmation`, dan ringkasan yang telah disanitasi dikirim via Telegram.
 
 ## Gemini API & Model Center (Rotasi Key & Live Quota Probe)
 
-Melalui **`[F] Feature Control Center` → `Gemini API & Model Center`** maupun `socctl.py gemini {status,probe,set-key,audit}`, operator dapat memverifikasi `key_fingerprint` non-rahasia (12-hex SHA-256), memeriksa daftar model aktif `models.list()` secara nol-token, menjalankan uji kesiapan kuota hemat token (`--generate` yang mengklasifikasikan status `READY`, `QUOTA_LIMITED`, `OVERLOADED`, `UNAVAILABLE`, atau `AUTH_INVALID` dengan redaksi rahasia otomatis), serta merotasi `GEMINI_API_KEY` melalui input tersembunyi.
+Melalui **`[F] Feature Control Center` → `Gemini API & Model Center`** (atau CLI `socctl.py gemini ...`), operator dapat mengelola kredensial dan memantau kesehatan model tanpa mengekspos API key:
 
-## Idle / Non-Mutating Mode (`IDLE_NON_MUTATING` — v5.33.3)
+- **`gemini status`**: menampilkan status konfigurasi kredensial, `key_fingerprint` (12-hex SHA-256), izin file `shared/.env` (`0600`), urutan rotasi model utama/fallback, serta status circuit/cooldown runtime.
+- **`gemini probe` (Zero-Token Discovery)**: memanggil `models.list()` secara live untuk memetakan daftar model aktif pada akun yang mendukung `generateContent` terhadap rantai kandidat SOC (`AVAILABLE` vs `NOT_LISTED`).
+- **`gemini probe --generate` (Live Quota/Readiness Ping)**: menjalankan uji kesiapan hemat token pada model kandidat dan mengklasifikasikan status secara presisi menjadi `READY`, `QUOTA_LIMITED` (`429`), `OVERLOADED` (`503`), `UNAVAILABLE` (`404`), atau `AUTH_INVALID` (`401`/`403`) dengan redaksi rahasia penuh.
+- **`gemini set-key` & `gemini audit`**: merotasi `GEMINI_API_KEY` via input tersembunyi (`getpass`/`--stdin`), menulis atomik `0600` ke `shared/.env`, memicu hot-reload client, dan meninjau riwayat sidik jari rotasi.
 
-Melalui **`[F] Feature Control Center` → `Idle / Non-Mutating mode`** atau CLI `python3 manager/socctl.py mode {idle,resume,status}`, operator dapat menjaga worker tetap aktif dan sehat untuk pemeriksaan diagnostik live maupun hot-reload `shared/.env` sementara seluruh mutasi ke Jira, SIEM, Telegram, Playbook Engine, Auto-FP, dan Human Disposition Reconcile dibungkam secara menyeluruh.
+## Profile
 
-## Snapshot per tiket
+### FULL_AUTOMATION
+Seluruh pipeline utama termasuk `human_analysis_reconcile` aktif (`playbook_engine` dan `soc_learning_observer` tetap opt-in `OFF` hingga diaktifkan secara eksplisit).
 
-Saat tiket mulai diproses, revisi fitur dan hash konfigurasi dikunci pada konteks tiket sehingga perubahan profil berikutnya hanya berlaku pada siklus polling dan tiket baru.
+### JIRA_INTAKE_ONLY
+Jira polling, assignment, transition, dan Telegram aktif; SIEM, Local AI, Playbook, Gemini, VT, dan sharing policy `OFF`.
+
+### PRIVACY_LOCAL_AI_ONLY
+SIEM, sanitizer, privacy gate, dan Local AI aktif; Playbook auto-close dan Gemini `OFF`.
+
+### AI_ANALYSIS_NO_AUTO_ACTION
+Analisis AI berjalan, tetapi tindakan penutupan otomatis (`playbook_engine`) dinonaktifkan; operator menjadi decision owner.
+
+### HUMAN_DISPOSITION_AUTO_RECONCILE
+Fokus pada sinkronisasi disposisi manusia terverifikasi tanpa analisis AI baru.
+
+### IDLE_NON_MUTATING
+Menjaga `SocMaster`, worker `Blue`/`Green`, dan `status_web_viewer` tetap menyala serta sehat (`healthy`/`ready`) untuk diagnostik live maupun hot-reload, sembari membungkam seluruh aksi mutasi pada tiket Jira, alert SIEM, notifikasi Telegram (termasuk operational alerts), `playbook_engine`, `autofp`, dan `human_analysis_reconcile`. Profil aktif sebelumnya disimpan otomatis (`0600`) untuk dipulihkan lewat `resume`.
+
+### MAINTENANCE_SAFE_MODE
+Seluruh pipeline intake/AI/auto-action dinonaktifkan untuk maintenance.
+
+### CUSTOM
+Hasil toggle individual. Wajib periksa effective reason pada Feature & AI Dashboard.
+
+## AI & Playbook status
+
+Local AI menampilkan provider, model, endpoint, reachability, dan mode. Gemini menampilkan preferred model, allowed models, mode, credential configured, `key_fingerprint` non-rahasia, dan availability—tanpa pernah mencetak API key. Panel Playbook menampilkan jumlah panggilan Gemini yang dihemat (`gemini_calls_avoided`) dan jumlah skip update Jira pada manual review.

@@ -1,36 +1,36 @@
 # Konfigurasi
 
-## Kategori konfigurasi
+## `.env` Wajib (*Fail-Closed*) & Hot-Reload Otoritatif
 
-### Kredensial (`shared/.env`)
+Kelompok konfigurasi mencakup `JIRA_DOMAIN`, `JIRA_PROJECT_KEY`, `JIRA_EMAIL`, `JIRA_API_TOKEN`, `JIRA_ACCOUNT_ID`, `SIEM_API_BASE_URL`, `ELASTIC_API_KEY`, `GEMINI_API_KEY`, `HASH_SECRET_KEY`, `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`, Local AI provider/model/endpoint, polling interval, worker count, timeout, dan policy feature. Mulai **`v0.4.0`**, seluruh domain organisasi dan proyek (`JIRA_DOMAIN`, `JIRA_PROJECT_KEY`, dan `SIEM_API_BASE_URL`) bersifat **wajib (`get_required_env`) tanpa fallback ter-hardcode**, sehingga kode sumber bebas dari identitas organisasi internal. Nilai secret tidak pernah ditampilkan di dashboard; cukup `CONFIGURED` atau `MISSING`.
 
-Kredensial Jira, SIEM, Telegram, Gemini, dan VirusTotal disimpan secara lokal pada `shared/.env` (izin `0600`). Dashboard hanya menampilkan status `CONFIGURED` atau `MISSING` tanpa pernah menampilkan nilai rahasia.
+File `shared/.env` dimuat secara **otoritatif** (`override=True`) di atas environment proses warisan (`shell`, `tmux`, maupun `systemd --user`), serta dipantau secara dinamis (`resolve_live_gemini_api_key()`) sehingga pembaruan `GEMINI_API_KEY` langsung diterapkan ulang pada client Gemini dan mereset cache rotasi model tanpa risiko *stale credential*.
 
-File `shared/.env` dimuat secara **otoritatif** (`override=True`) di atas environment proses warisan (`shell`, `tmux`, maupun `systemd --user`). Pembaruan `GEMINI_API_KEY` dipantau secara dinamis sehingga client Gemini dimuat ulang otomatis dan cache rotasi model direset tanpa risiko *stale credential*.
+## Rotasi `GEMINI_API_KEY` Aman (Hidden Input & Atomic `0600`)
 
-### Rotasi `GEMINI_API_KEY` Aman (Hidden Input & Atomic `0600`)
+Pembaruan `GEMINI_API_KEY` dilakukan tanpa pernah membuka atau menampilkan isi `shared/.env` di layar maupun histori shell:
 
-Pada v5.33.3 / TUI v1.32.3, pembaruan `GEMINI_API_KEY` dilakukan melalui **`[F] Feature Control Center`** atau **`[6] Diagnostics` → `Gemini API & Model Center`** maupun CLI `python3 manager/socctl.py gemini set-key [--verify] [--restart-workers]` (`getpass` atau `--stdin`; argumen CLI mentah ditolak). Sistem memvalidasi format key secara ketat, menjalankan uji live opsional (`--verify`) secara fail-closed sebelum mengubah disk, menulis `shared/.env` secara atomik (`fcntl.flock` + `chmod 0600` + `fsync` + `os.replace`) tanpa menghapus komentar/variabel lain, memicu hot-reload `resolve_live_gemini_api_key()`, serta mencatat audit append-only berizin `0600` yang hanya menyimpan sidik jari SHA-256 12-hex (`secrets_disclosed: false`).
+- **TUI**: buka **`[F] Feature Control Center`** atau **`[6] Diagnostics` → `Gemini API & Model Center` → `Update/rotate GEMINI_API_KEY (hidden input)`**. Input dimasking (`*`) dan dikirim melalui pipa `stdin` tertutup.
+- **CLI**: jalankan `python3 manager/socctl.py gemini set-key [--verify] [--restart-workers]` (prompt tersembunyi `getpass`) atau `--stdin` untuk otomasi non-interaktif. Argumen key mentah pada baris perintah ditolak secara fail-closed agar tidak bocor di `ps`/`/proc`.
+- **Validasi & Penulisan Atomik**: format key divalidasi ketat (`20–256` karakter alfanumerik/`._-`, menolak spasi/placeholder), diuji opsional ke endpoint `models.list()` (`--verify`) sebelum menyentuh disk, ditulis secara atomik (`fcntl.flock` + `mkstemp` + `chmod 0600` + `fsync` + `os.replace`) dengan mempertahankan komentar serta variabel lain di `shared/.env`, lalu langsung memicu hot-reload `resolve_live_gemini_api_key()`.
+- **Audit Sidik Jari**: riwayat rotasi dicatat secara append-only berizin `0600` di `shared/audit_logs/gemini_key_rotation_audit.jsonl` hanya menggunakan fingerprint SHA-256 12-hex (`previous_fingerprint` → `new_fingerprint`, `secrets_disclosed: false`).
 
-### Runtime & Rotasi Model AI
+## Feature flags & Migrasi Otomatis
 
-Interval polling, JQL, batas waktu, jumlah worker, pemetaan status Jira, retensi audit, serta rotasi model Gemini berjenjang (model kelas Pro/Gemini 4 reasoning sebagai prioritas utama dan seri Gemini 3.x Flash/Flash-Lite sebagai fallback otomatis saat kuota/beban tinggi).
+File persistent: `shared/control/feature_flags.json`. Penulisan menggunakan file lock, atomic replace, permission terbatas, revision, config hash, backup, dan audit append-only. Flag usang seperti `documentation_viewer` (dipensiunkan di `v0.4.0`) dimigrasikan dan dibersihkan otomatis saat `load()` maupun `resume` tanpa mengganggu profil aktif. Pada profil `FULL_AUTOMATION`, rekonsiliasi penutupan otomatis (`human_analysis_reconcile`) aktif sehingga tiket berstatus `False Incident` tetap ditutup otomatis ke `Done` beserta penutupan alert SIEM meskipun field `Analysis Result` pada Jira kosong.
 
-### Feature Control (`shared/control/feature_flags.json`)
+## Configured vs effective
 
-Profil operasi, status configured vs effective, dependency cascade, nomor revisi, hash konfigurasi, dan log audit append-only berbasis lock atomik.
+- **Configured ON:** operator meminta fitur aktif.
+- **Effective ON:** seluruh dependency terpenuhi.
+- **Blocked:** diminta ON tetapi dependency tidak tersedia.
+- **Not applicable:** tidak relevan karena upstream OFF.
+- **Unavailable:** konfigurasi aktif tetapi provider/service gagal.
 
-## Profil operasi
+## Dependency penting
 
-- `FULL_AUTOMATION`: mengaktifkan pipeline analisis penuh dan rekonsiliasi penutupan otomatis `human_analysis_reconcile` (`playbook_engine` dan `soc_learning_observer` tetap opt-in `OFF` secara bawaan).
-- `HUMAN_DISPOSITION_AUTO_RECONCILE`: fokus pada sinkronisasi penutupan tiket/alert berdasarkan disposisi analis tanpa pemanggilan AI baru.
-- `JIRA_INTAKE_ONLY`: hanya polling Jira, assignment, normalisasi status, dan notifikasi Telegram.
-- `PRIVACY_LOCAL_AI_ONLY`: menjalankan pengambilan SIEM, sanitasi deterministik, Local AI, dan privacy gate tanpa memanggil cloud AI.
-- `AI_ANALYSIS_NO_AUTO_ACTION`: menjalankan analisis AI untuk membantu analis tanpa tindakan penutupan otomatis.
-- `IDLE_NON_MUTATING`: menjaga `SocMaster`, worker `Blue`/`Green`, dan viewer lokal tetap menyala (`healthy`/`ready`) bagi diagnostik live dan hot-reload, sambil membungkam seluruh mutasi terhadap tiket Jira, alert SIEM, notifikasi Telegram, `playbook_engine`, `autofp`, dan `reconcile` (mendukung pemulihan satu langkah `resume`).
-- `MAINTENANCE_SAFE_MODE`: menonaktifkan seluruh fitur selama jendela pemeliharaan.
-- `CUSTOM`: kombinasi fitur individual dengan perhitungan dependency otomatis.
+Gemini memerlukan SIEM retrieval dan privacy sanitization. Local AI detection memerlukan payload SIEM dan privacy pipeline. VT dan kebijakan kolaborasi awan (`sharing_allowlist` / `cloud_collab_allowlist`) menjadi tidak relevan bila SIEM retrieval OFF.
 
-## Configured versus effective
+## Permission
 
-Configured mencerminkan pilihan operator, sedangkan Effective adalah status aktual setelah evaluasi dependency dan kebijakan keselamatan. Pastikan memeriksa alasan pemblokiran pada Feature & AI Dashboard setiap kali mengubah profil atau flag individual.
+`.env`, feature flags, ticket database, dan audit sensitif harus dapat dibaca hanya oleh user service yang berwenang (`0600` untuk file, `0700` untuk direktori sensitif).

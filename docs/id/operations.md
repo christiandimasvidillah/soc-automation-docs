@@ -1,22 +1,22 @@
 # Operasi Harian
 
-## Startup
+## Startup shift
 
-1. Buka TUI dan periksa versi.
-2. Jalankan preflight/readiness.
-3. Pilih action modes aman.
-4. Start ALL.
-5. Verifikasi SocMaster, active worker, standby worker, service, AI status, dan feature profile.
-6. Periksa first poll dan operational alerts.
+1. Buka Dashboard.
+2. Periksa runtime/service/AI status.
+3. Jalankan Runtime Health dan Configuration Preflight bila ada perubahan.
+4. Periksa feature profile.
+5. Start All jika runtime berhenti.
+6. Pastikan hanya satu active worker.
 
-## Monitoring
+## Shutdown maintenance
 
-Queue, oldest ticket, lock age, last poll, circuit breaker, provider failures, disk, database integrity, logs, audit, history, dan retention.
+1. Tunggu in-flight selesai.
+2. Graceful Stop All.
+3. Verifikasi service inactive dan PID hilang.
+4. Buat/verifikasi backup.
+5. Jalankan maintenance.
 
 ## Perubahan mode
 
-Gunakan TUI. Jangan mengedit state file manual kecuali recovery darurat. Tinjau effective state dan audit setelah satu cycle.
-
-## Shutdown
-
-Graceful Stop ALL mengubah action engines ke aman, menghentikan services, drain runtime, memverifikasi PID/state, dan menulis maintenance audit.
+Gunakan TUI. Catat reason dan pastikan feature audit revision berubah. Jangan edit JSON secara manual kecuali recovery darurat.

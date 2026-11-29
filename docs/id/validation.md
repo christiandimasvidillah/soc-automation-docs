@@ -1,16 +1,30 @@
-# Pengujian & Acceptance
+# Pengujian dan Acceptance
 
-## Functional & safety gates
+## Minimum test set
 
-Mencakup intake tiket, penguncian lintas-proses, ekstraksi dan penutupan alert SIEM, pipeline sanitasi privasi, deteksi residual Local AI, rotasi `GEMINI_API_KEY` input tersembunyi (`0600` atomik + hot-reload + audit sidik jari SHA-256), live Gemini model & quota readiness probe dengan redaksi rahasia, evaluasi *blockers-first* Playbook Engine, kebijakan skip field Jira pada `MANUAL REVIEW REQUIRED`, serta auto-close tiket berstatus `False Incident` dengan field Analysis Result kosong pada mode `FULL_AUTOMATION`.
+- Python compile/import.
+- JavaScript syntax.
+- ZIP integrity dan SHA-256.
+- Release Manager dry-run.
+- TUI menu/docs parity.
+- Bahasa Indonesia/English parity.
+- Internal route/link check.
+- Secret scan.
+- Privacy regression.
+- Jira no-action dan SIEM no-action test.
+- Intake-only test.
+- Feature dependency test.
+- Viewer read-only/loopback test.
+- Backup unsafe-member test.
 
-## Release qualification & distribution gates (v5.33.3 | TUI v1.32.3)
+Release gagal jika implementasi berubah tetapi dokumentasi, release notes, migration, rollback, atau version history belum diperbarui.
 
-- `python3 -m py_compile` seluruh modul aktif (`215` file): **PASS**
-- `release_qualification_gate.py` (`22/22` pemeriksaan inti): **PASS**
-- Active-source secret scan (`312` file): **PASS (`0` temuan)**
-- Installer package secret scan (`SOC-Automation-v5.33.3-FULL-INSTALL.zip`, patch, & Manager/TUI): **PASS (`0` temuan)**
-- Generated & extracted `install.py` compile: **PASS**
-- Installed Manager/TUI v1.32.3 compile: **PASS**
-- Custom-root installation simulation & isolated `soc-tui` launcher gate: **PASS**
-- Internal `SHA256SUMS` & ZIP integrity verification: **PASS**
+<!-- custom-root-launcher-v1.27.9 -->
+## Acceptance custom root
+
+Validasi wajib: default root, custom root, metadata root, environment override, explicit `--root`, launcher execution, dan pesan error yang menunjukkan effective root.
+
+<!-- cumulative-installer-generation-v1.27.10 -->
+## Gate installer v1.27.10
+
+Wajib PASS: generated compile, custom-root simulation, launcher execution, extracted compile, internal checksum, ZIP integrity, secret scan, dan production-state exclusion.

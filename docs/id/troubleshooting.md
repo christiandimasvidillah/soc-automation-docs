@@ -1,29 +1,29 @@
 # Troubleshooting
 
-## TUI tidak terbuka
+## Start All PARTIAL_OR_FAILED
+Periksa `shared/logs/soc_master.out`, PID path, active slot, import/dependency, service state, dan startup timeout.
 
-Periksa `.venv/bin/python`, `manager/soc_control_tui.py`, `current/VERSION`, `.installation-root`, permission launcher, dan terminal interaktif.
+## Feature ON tetapi effective OFF
+Lihat reason dependency. Jangan mengubah file manual; aktifkan dependency atau pilih profile yang valid.
 
-## `cbreak()` / `nocbreak()` error
+## Privacy blocked
+Periksa residual category/path, jalankan privacy regression dan stored audit retest. Jangan bypass.
 
-Curses tidak memiliki TTY. Jangan gunakan pipe, redirect, command substitution, atau subprocess non-interaktif. Jalankan `manager/soc-tui` langsung.
+## Gemini credential missing
+Perbaiki `.env` melalui prosedur secret management, restart worker bila diperlukan, lalu cek status CONFIGURED.
 
-## Tiket tidak diproses
+## Service Health kosong
+Periksa endpoint JSON, content type, frontend cache, viewer version, dan browser hard refresh.
 
-Periksa JQL, effective `jira_polling`, worker role, lock, Jira status, circuit breaker, last poll, dan logs.
+## Candidate expired/hash mismatch/UUID mismatch
+Candidate tidak boleh dieksekusi. Bangun ulang evidence dan candidate baru.
 
-## Waiting tanpa AI
+<!-- custom-root-launcher-v1.27.9 -->
+## Launcher mencari `.venv` pada root yang salah
 
-Periksa profile, SIEM effective state, privacy gate, Local AI/Gemini availability, dan manual-review reason.
+Gunakan launcher v1.27.9 atau lebih baru. Periksa `.installation-root`, lalu jalankan `manager/soc-tui --root <root>` bila override eksplisit diperlukan.
 
-## Gemini `401` / `429` / `503` atau rotasi key
+<!-- cumulative-installer-generation-v1.27.10 -->
+## Generated install.py syntax error
 
-Jalankan `python3 manager/socctl.py gemini status` dan `python3 manager/socctl.py gemini probe --generate` (atau buka **`[6] Diagnostics` → `Gemini API key & live model probe`**) untuk memeriksa `key_fingerprint`, izin `0600` pada `shared/.env`, ketersediaan model akun, serta status per model (`READY`, `QUOTA_LIMITED`, `OVERLOADED`, `UNAVAILABLE`, `AUTH_INVALID`) tanpa membaca atau mencetak API key. Mulai v5.33.1, probe mengalokasikan `max_output_tokens=1024` dan `thinking_config` minimal bagi model reasoning sehingga model sehat terbaca `READY` dan tidak terjebak `EMPTY_RESPONSE`. Rotasi kredensial kedaluwarsa secara aman melalui `socctl.py gemini set-key --verify --restart-workers`.
-
-## Package ditolak
-
-Periksa application identity, package type, version, minimum version, manifest file list, checksum, dan compile gates.
-
-## Checksum mismatch
-
-Jangan install. Pastikan ZIP dan `.sha256` merupakan pasangan yang sama dan file tidak di-rename setelah checksum dibuat.
+Masalah newline bertingkat pada v1.27.9 diselesaikan oleh v1.27.10. Build sekarang fail-closed pada compile, extraction, checksum, custom-root simulation, dan launcher gate.

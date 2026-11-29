@@ -1,65 +1,13 @@
-# Complete Installation
+# Full Automation Installation
 
-## Tested platform
+Prepare WSL/Linux, a non-root service user, Python venv/pip, tmux, systemd user services, network access to configured providers, Local AI when enabled, and sufficient persistent disk. Create releases/current/manager/shared/.venv structure; keep persistent state under shared. Install requirements in the virtual environment, create shared/.env with 0600 permission, install optional user services, run configuration/health/privacy/readiness preflights, then Start All through the TUI in safe SHADOW modes. Accept only one active worker, healthy SQLite, passing privacy tests, and localhost-only viewers.
 
-- Linux / WSL 2 (Ubuntu LTS)
-- Python 3 with `venv`
-- Non-root user account
+<!-- custom-root-launcher-v1.27.9 -->
+## Custom root and root-aware launcher
 
-## 1. Download and verify
+Starting with Manager/TUI v1.27.9, installations created with `python3 install.py --root <path>` persist the effective root in `.installation-root`. The `manager/soc-tui` launcher resolves the root from `--root`, `SOC_AUTOMATION_ROOT`, installation metadata, or its own location.
 
-Download the Full Installer archive and checksum from the official release:
+<!-- cumulative-installer-generation-v1.27.10 -->
+## Manager/TUI v1.27.10 - Custom-root installation
 
-```text
-SOC-Automation-v5.33.3-FULL-INSTALL.zip
-SOC-Automation-v5.33.3-FULL-INSTALL.zip.sha256
-```
-
-Verify integrity before extraction:
-
-```bash
-sha256sum -c SOC-Automation-v5.33.3-FULL-INSTALL.zip.sha256
-unzip -t SOC-Automation-v5.33.3-FULL-INSTALL.zip
-```
-
-Do not continue if checksum verification or ZIP integrity fails.
-
-## 2. Default-root installation
-
-```bash
-unzip SOC-Automation-v5.33.3-FULL-INSTALL.zip
-cd SOC-Automation-v5.33.3-FULL-INSTALL
-python3 install.py
-~/SOC-Automation/manager/soc-tui
-```
-
-## 3. Custom-root installation
-
-```bash
-python3 install.py --root "$HOME/SOC-Automation-Custom-Test"
-~/SOC-Automation-Custom-Test/manager/soc-tui
-```
-
-The root-aware launcher resolves the installation root in order: explicit `--root`, `SOC_AUTOMATION_ROOT`, `.installation-root`, and launcher directory.
-
-## 4. What the installer performs
-
-1. Creates `releases`, `manager`, `shared`, and operational subdirectories.
-2. Copies runtime files into the versioned directory (`releases/v5.33.3`).
-3. Copies Manager/TUI v1.32.3 into `manager/`.
-4. Atomically points the `current` symlink at the installed release.
-5. Writes `.installation-root` with `0600` permissions.
-6. Creates `.venv` and installs `requirements.txt` dependencies.
-7. Prints the effective installation root and launcher path.
-
-## 5. Configuration and commissioning
-
-- Create a local `shared/.env` from `config/env.example` with `0600` permissions.
-- Never commit production credentials to repositories or screenshots.
-- Run *Configuration Preflight* from TUI Diagnostics.
-- Verify Local AI, Gemini, Telegram, Jira, and SIEM connectivity in your test sandbox.
-- Keep `playbook_engine` in its default `OFF` state until rules are reviewed and explicitly approved.
-
-## Interactive terminal note
-
-Launch `soc-tui` directly in an interactive TTY terminal. Pipes or output redirection can trigger `cbreak()`/`nocbreak()` errors even on a valid installation.
+Cumulative patch v1.27.10 can be installed directly from v1.27.8 or v1.27.9. The installer uses `chr(10)` for root metadata and validates generated `install.py` before distribution.

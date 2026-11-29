@@ -1,34 +1,24 @@
-# Ikhtisar Portofolio
-
-SOC Automation adalah proyek portofolio cybersecurity automation yang menggabungkan operasi SOC, workflow engineering, privacy engineering, AI safety, observability, dan secure release engineering.
+# Gambaran Sistem
 
 ## Tujuan
 
-- Mengurangi pekerjaan triage yang repetitif.
-- Menjaga konsistensi Jira dan SIEM workflow.
-- Mencegah raw evidence sensitif dikirim langsung ke external AI.
-- Mencegah duplicate processing melalui persistent lock dan idempotency.
-- Menyediakan keputusan yang dapat ditelusuri melalui audit dan history.
-- Membuat update, rollback, dan distribusi installer dapat direproduksi.
+SOC Automation (**v0.4.0** · `epoch: 2` · *Gemini · Antigravity Edition* · *Architected by Dimas Vidillah Christian*) mempercepat intake dan triage tiket Jira, menghubungkan alert SIEM, membersihkan data sensitif melalui brankas **Zero-Standing-Raw**, mengevaluasi **Automated Playbook Engine** serta **Cloud Collaboration Allowlist** (`cloud_collab_allowlist`) untuk penutupan False Positive hemat token, menjalankan analisis AI (Gemini) yang dikontrol beserta rotasi `GEMINI_API_KEY` tersembunyi & live model/quota probe, mengirim notifikasi Telegram yang aman, serta menjalankan Auto-FP berbasis policy.
 
-## Prinsip desain
+## Komponen utama
 
-### Fail closed
+- Jira sebagai sumber tiket dan workflow (`JIRA_DOMAIN` dan `JIRA_PROJECT_KEY` wajib dari `shared/.env`).
+- Elastic/Kibana sebagai sumber alert SIEM (`SIEM_API_BASE_URL` wajib dari `shared/.env`).
+- Python deterministic sanitizer & **Zero-Standing-Raw Vault** sebagai pengendali privacy utama (`safe_payload`).
+- Local AI sebagai penemu lokasi data sensitif, bukan sanitizer.
+- **Automated Playbook Engine** (`playbook_engine.py`, `playbook_manager.py`) dan **`cloud_collab_allowlist.py`** (*Google Workspace Drive* & *SharePoint/OneDrive*) untuk evaluasi deterministik hemat token pada `safe_payload` dengan mekanisme *blockers-first* (fail-closed) dan `confidence_score`.
+- Gemini sebagai analis fallback atas JSON yang sudah lolos privacy gate, dilengkapi `gemini_key_manager.py` untuk rotasi key `0600` atomik dan probe kesiapan model live.
+- SQLite sebagai lease, retry, cooldown, completion, dan idempotency store.
+- SocMaster dan worker blue/green pada sesi `tmux` `soc-antigravity` sebagai runtime berdaya pulih.
+- SOC Control TUI **0.4.0 (`Gemini · Antigravity Edition`)** dan `socctl.py` sebagai control plane utama.
+- Status Web Viewer (`127.0.0.1:8765`) sebagai read-only visibility plane lokal, serta portal resmi GitHub Pages (`https://christiandimasvidillah.github.io/soc-automation-docs/`) untuk dokumentasi operasional dwibahasa.
 
-Query gagal, identity ambigu, privacy gate blocked, candidate expired, atau live state tidak sesuai menghasilkan manual review.
+## Hasil akhir per tiket
 
-### Deterministic first
-
-Python melakukan sanitasi utama. Local AI hanya mencari residual yang terlewat dan tidak menggantikan sanitizer.
-
-### Operator controlled
-
-Profile, feature, action mode, update, backup, rollback, diagnostics, dan installer build dikelola melalui TUI.
-
-### Observable dan auditable
-
-Master, worker, service, queue, ticket stage, provider, mode, circuit breaker, logs, audit, dan history dapat diperiksa.
-
-## Skill yang diperlihatkan
-
-Python, Linux/WSL, curses TUI, REST API, Jira, SIEM, Local AI, Gemini, SQLite, background services, tmux, systemd user services, blue/green operations, privacy gate, secure package distribution, GitHub Pages, GitHub Releases, dan dokumentasi bilingual.
+- **False Positive eksplisit dan aman (Playbook, Cloud Collab Allowlist, atau AI)**: Pemanggilan Gemini dilewati apabila Playbook aktif cocok penuh (`confidence >= min_confidence`, default `0.90`, tanpa blocker) dan lolos `_classify_fp_decision()`. Verdict `FALSE POSITIVE:` ditulis ke custom field Analysis Result Jira, tiket ditransisikan `False Incident → Done`, alert SIEM ditutup, dan notifikasi Telegram dikirim.
+- **`MANUAL REVIEW REQUIRED` (dari Playbook, AI, kebijakan fitur, atau penolakan safety gate)**: Sistem **tidak menulis/mengupdate** custom field Analysis Result di Jira, membiarkan tiket tetap berstatus `Waiting for User Confirmation`, dan mengirimkan penjelasan tersanitasi melalui notifikasi Telegram saja.
+- **AI/SIEM OFF (Intake-only)**: Intake selesai, tiket tetap di `Waiting for User Confirmation`, notifikasi Telegram terkirim tanpa pengambilan raw SIEM maupun pemanggilan AI.
