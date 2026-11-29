@@ -1,21 +1,28 @@
-# Privasi, Playbook & AI
+# Privacy, Local AI, dan Gemini
 
-## Lapisan perlindungan privasi
+## Brankas Keamanan 3-Zona (*Zero-Standing-Raw Vault* — v0.2.0)
 
-### 1. Sanitasi deterministik
+- **Zone A (`shared/staging/raw_siem/`, `0700`)**: Lease staging sementara `.lease-{ticket}-{pid}-{ns}.raw.json` dibuat atomik melalui `O_CREAT | O_EXCL | O_WRONLY | O_NOFOLLOW` berizin `0600`, dan langsung ditimpa nol serta dihapus (`0` detik) pada blok `try/finally`. Penyapu otomatis (*startup* & berkala setiap `300 detik`) membersihkan lease yatim (*orphan crash sweep*).
+- **Zone A-Q (`shared/staging/quarantine/`, `0700`/`0600`)**: Karantina ber-TTL ketat `24 jam` (`RAW_QUARANTINE_TTL_HOURS=24`, dapat disetel `0`) **khusus** bagi tiket yang diblokir *Fail-Closed Privacy Gate*; otomatis dihapus saat `retest` lulus atau TTL berakhir.
+- **Zone B (`shared/audit_logs/sanitized/`, `0700`/`0600`)**: Menyimpan khusus `{ticket}_sanitized.json` (`safe_payload`) dan `{ticket}_signals.json` (`safe_intake_signals` bebas PII untuk Auto-FP, *sharing allowlist*, dan rekonsiliasi) tanpa pernah menulis `hash_audit_*.csv` *plaintext*.
+- **Zone C (`shared/audit_logs/events/`, `0700`/`0600`)**: Menyimpan aliran kejadian operasional non-rahasia (`privacy_vault.jsonl` & `ticket_events.jsonl`).
 
-Sanitizer Python membersihkan kredensial, token, blok kunci privat, hostname internal, URL internal, alamat IP, identitas pengguna, dan path sensitif menggunakan tokenisasi konsisten.
+## Local AI
 
-### 2. Deteksi residual Local AI
+Local AI hanya menemukan kategori dan dot-path data sensitif. Local AI tidak melakukan sanitasi dan tidak boleh menerima perintah untuk mengembalikan nilai asli.
 
-Local AI memindai struktur payload lokal untuk mendeteksi residual sensitif yang tidak tertangkap pola statis tanpa menggantikan peran sanitizer deterministik.
+## Deterministic sanitizer
 
-### 3. Privacy gate (fail-closed)
+Python menerapkan HMAC pseudonymization, structural rules, recursive redaction, controlled propagation, certificate/private-key blocking, dan residual scan.
 
-Memvalidasi ketiadaan residual sensitif sebelum analisis lanjutan. Bila privacy gate memblokir payload, baik Playbook auto-close maupun pemanggilan Gemini dihentikan sepenuhnya.
+## Privacy gate
 
-### 4. Automated Playbook Engine & Gemini
+Gemini hanya dipanggil jika `safe_for_ai=true`, residual count nol, dan audit berhasil ditulis. Kegagalan mana pun menghasilkan manual review.
 
-- **Playbook Engine**: Hanya membaca `safe_payload` hasil sanitasi; penambangan kandidat aturan (`generate-candidates`) hanya membaca file `*_sanitized.json` dan menolak keras `*_raw.json`, `.env`, maupun file database.
-- **Rotasi Model Gemini**: Menggunakan model analisis teks berjenjang (menyaring modalitas non-teks seperti audio/gambar/TTS) dengan prioritas model reasoning kelas Pro/Gemini 4 sebagai utama dan Flash terbaru sebagai cadangan, dilengkapi hot-reload kredensial dari `shared/.env`.
-- **Output Privacy Gate**: Seluruh teks keputusan wajib melewati `sanitize_ai_output()` sebelum dikirim ke Jira maupun Telegram.
+## Output privacy
+
+Keluaran AI diperiksa untuk credential, token, private key, raw identifier, dan format keputusan. Hanya output aman yang boleh menuju Jira atau Telegram.
+
+## Mode OFF
+
+Gemini OFF tidak boleh dianggap error. Local AI OFF tetap mengizinkan deterministic sanitizer jika profile mengizinkan. SIEM OFF membuat privacy/AI not applicable.

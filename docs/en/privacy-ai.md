@@ -1,21 +1,12 @@
-# Privacy, Playbooks & AI
+# Privacy, Local AI, and Gemini
 
-## Privacy pipeline layers
+## 3-Zone Zero-Standing-Raw Security Vault (v0.2.0)
 
-### 1. Deterministic sanitization
+- **Zone A (`shared/staging/raw_siem/`, `0700`)**: Ephemeral `.lease-{ticket}-{pid}-{ns}.raw.json` files are created via `O_CREAT | O_EXCL | O_WRONLY | O_NOFOLLOW` with `0600` permissions and zero-wiped plus unlinked at `0` seconds inside `try/finally`. Startup and periodic (`300s`) orphan sweeps clean crashed leases automatically.
+- **Zone A-Q (`shared/staging/quarantine/`, `0700`/`0600`)**: Strict `24h` TTL quarantine (`RAW_QUARANTINE_TTL_HOURS=24`, configurable down to `0`) **exclusively** for tickets blocked by the *Fail-Closed Privacy Gate*, automatically wiped upon `retest` PASS or TTL expiry.
+- **Zone B (`shared/audit_logs/sanitized/`, `0700`/`0600`)**: Stores only post-sanitization `{ticket}_sanitized.json` (`safe_payload`) and non-PII `{ticket}_signals.json` (`safe_intake_signals` for Auto-FP, sharing allowlist, and reconciliation), eliminating plaintext `hash_audit_*.csv` reverse maps completely.
+- **Zone C (`shared/audit_logs/events/`, `0700`/`0600`)**: Stores append-only non-secret event streams (`privacy_vault.jsonl` & `ticket_events.jsonl`).
 
-Python deterministic sanitizers redact credentials, tokens, private key blobs, internal hostnames, internal URLs, IP addresses, user identities, and sensitive paths using consistent pseudonyms.
+## Pipeline Controls
 
-### 2. Local AI residual detection
-
-Local AI inspects structured payloads locally to catch residual sensitive strings without replacing deterministic sanitization.
-
-### 3. Fail-closed privacy gate
-
-Validates zero residual exposure before downstream evaluation. If the privacy gate blocks a payload, both Playbook auto-closure and external Gemini calls are halted immediately.
-
-### 4. Automated Playbook Engine & Gemini
-
-- **Playbook Engine**: Evaluates strictly sanitized `safe_payload` structures; candidate mining (`generate-candidates`) reads exclusively `*_sanitized.json` files and rejects `*_raw.json`, `.env`, and database files.
-- **Tiered Gemini Rotation**: Selects verified text `generateContent` models (excluding non-text audio/image/TTS modalities), prioritizing Pro / Gemini 4 reasoning models first and latest Flash models as fallbacks, with automatic `shared/.env` API key hot-reload.
-- **Output Privacy Gate**: Every outgoing summary passes through `sanitize_ai_output()` prior to Jira updates or Telegram notifications.
+Local AI discovers sensitive categories and paths only. Python performs HMAC pseudonymization, structural redaction, controlled propagation, restricted-blob handling, and residual scanning. Gemini is called only when safe_for_ai is true and residual count is zero. AI output is checked again for secrets, identifiers, and decision format. Provider-off states are supported and are not automatically errors.

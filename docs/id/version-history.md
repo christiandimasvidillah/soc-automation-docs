@@ -1,5 +1,8 @@
 # Riwayat Versi
 
+## 0.2.0 — Gemini · Antigravity Edition (Zero-Standing-Raw Security Vault · Pre-release)
+Menerapkan **isolasi brankas keamanan 3-zona** (`Zone A` `shared/staging/raw_siem/` berizin `0700`/`0600` `O_EXCL|O_NOFOLLOW` dengan penghapusan `0` detik di `try/finally` + *startup/periodic orphan crash sweep* setiap `300s`; karantina terisolasi `Zone A-Q` `0700`/`0600` ber-TTL `24 jam` khusus tiket terblokir *Fail-Closed Privacy Gate*; `Zone B` `sanitized/` + `safe_intake_signals`; `Zone C` `events/*.jsonl`), menghapus permanen penulisan `hash_audit_*.csv` *plaintext*, memigrasikan Auto-FP dan rekonsiliasi ke `safe_intake_signals`, serta menambahkan `socctl.py privacy` dan diagnostik TUI **Zero-Standing-Raw Privacy Vault**.
+
 ## 0.0.1 — Gemini · Antigravity Edition (Epoch 2 Foundation · Pre-release)
 Menyatukan nomor versi Runtime, Manager/TUI, `socctl.py`, dan Documentation Viewer ke **SemVer terpadu `0.0.1`** (`epoch: 2`, *Architected by Dimas Vidillah Christian*), membangun struktur paket modular **`soc_automation/`** (12 subpaket domain), menghapus 100% duplikasi kode antara `manager/` dan `release/` serta 141 file sampah/warisan, menambahkan `packaging/prune_dist.py`, dan menghadirkan transisi *upgrade/rollback* lintas-*epoch* (`5.33.3` ↔ `0.x.y`) tanpa `--force`.
 

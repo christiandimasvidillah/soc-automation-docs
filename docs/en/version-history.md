@@ -1,5 +1,8 @@
 # Version History
 
+## 0.2.0 — Gemini · Antigravity Edition (Zero-Standing-Raw Security Vault · Pre-release)
+Implements **3-zone security vault isolation** (`Zone A` `shared/staging/raw_siem/` with `0700`/`0600` `O_EXCL|O_NOFOLLOW` leases wiped at `0` seconds inside `try/finally` + startup and `300s` periodic orphan crash sweeps; isolated `Zone A-Q` `0700`/`0600` `24h` TTL quarantine exclusively for *Fail-Closed Privacy Gate* blocks; `Zone B` `sanitized/` + `safe_intake_signals`; `Zone C` `events/*.jsonl`), eliminates plaintext `hash_audit_*.csv` logs, migrates Auto-FP and reconcilers to `safe_intake_signals`, and adds `socctl.py privacy` plus TUI **Zero-Standing-Raw Privacy Vault** diagnostics.
+
 ## 0.0.1 — Gemini · Antigravity Edition (Epoch 2 Foundation · Pre-release)
 Unifies Runtime, Manager/TUI, `socctl.py`, and Documentation Viewer under a single **unified SemVer `0.0.1`** (`epoch: 2`, *Architected by Dimas Vidillah Christian*), establishes the modular **`soc_automation/`** package across 12 domain subpackages, eliminates 100% of duplicate Python files between `manager/` and `release/` alongside 141 obsolete files, adds `packaging/prune_dist.py`, and enables seamless cross-epoch upgrades and rollbacks (`5.33.3` ↔ `0.x.y`) without `--force`.
 
