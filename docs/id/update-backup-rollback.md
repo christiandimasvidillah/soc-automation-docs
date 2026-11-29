@@ -1,27 +1,23 @@
-# Update, Backup & Rollback
+# Update, Backup, dan Rollback
 
-## Full Installer vs paket patch
+## Update (Online Supervised & Offline Stopped-Safe — v5.33.2)
 
-- **Full Installer (`SOC-Automation-v5.33.3-FULL-INSTALL.zip`)**: digunakan untuk instalasi baru pada root default maupun custom root.
-- **Incremental Runtime Patch (`soc-automation-patch-v5.33.3.zip`)**: memperbarui rilis runtime yang sudah terpasang secara transaksional melalui TUI / `deploy_manager.py`.
-- **Manager/TUI Update (`soc-automation-manager-tui-v1.32.3.zip`)**: memperbarui control plane TUI, `socctl.py`, `soc_master.py`, dan `standby_worker.py` secara atomik dengan backup otomatis.
+`deploy_manager.py` dan `socctl.py deploy` mendukung dua mode aman secara otomatis: **Online Mode** (ketika `SocMaster` berjalan dan `in_flight == 0`: backup `0600` → `dry_run` → `apply` + `py_compile` → graceful worker restart → runtime health check) serta **Offline / Stopped-Safe Mode** (ketika `SocMaster` dan seluruh worker berhenti bersih: backup `0600` → `dry_run` → `apply` + `py_compile` → peralihan atomik `current` → validasi `py_compile` offline tanpa menyalakan layanan paksa, lengkap dengan rollback offline otomatis bila validasi gagal; menolak fail-closed bila masih ada worker orphan atau `in_flight > 0`).
 
-## Mode Online Supervised & Offline Stopped-Safe (v5.33.3)
+Preflight → readiness → backup verification → package inspect → checksum → dry-run → stop jika diwajibkan → transactional staging → syntax/import/test gates → atomic current switch → start → post-update verification.
 
-`deploy_manager.py` dan `socctl.py deploy` secara otomatis mendeteksi apakah layanan sedang menyala (**Online Mode**: memverifikasi `in_flight == 0`, membuat backup `0600`, menerapkan rilis, dan menjalankan graceful worker restart) atau berhenti bersih (**Offline / Stopped-Safe Mode**: membuat backup `0600`, menjalankan `dry_run`, menerapkan rilis beserta `py_compile`, mengalihkan symlink `current` secara atomik, dan memvalidasi `py_compile` offline tanpa memicu kegagalan maupun menyalakan layanan secara paksa; menolak fail-closed apabila masih ada worker orphan atau `in_flight > 0`).
+## Backup
 
-## Alur upgrade runtime transaksional
+Verifier membaca archive tanpa extraction, menghitung SHA-256, dan menolak absolute path, `..`, symlink, hardlink, device, atau member berbahaya.
 
-```text
-verifikasi SHA-256
-→ pemeriksaan maintenance readiness (in_flight = 0)
-→ backup arsip terverifikasi
-→ dry-run validasi manifest dan kompilasi
-→ penerapan atomik dan pengalihan symlink current
-→ verifikasi kesehatan worker pasca-update
-→ rollback otomatis bila validasi gagal
-```
+## Rollback
 
-## Backup dan rollback
+Pilih previous atau target version. Release manager memasang shared links, menjalankan checks, dan mengganti current atomik. Restart komponen yang diminta manifest.
 
-Selalu buat dan verifikasi backup state sebelum perubahan versi. Arsip backup disimpan dengan izin terbatas (`0600`) di luar jalur distribusi publik dan mendukung pengembalian symlink `current` secara atomik kapan saja diperlukan.
+## Migration
+
+Setiap release harus mendokumentasikan minimum version, schema change, compatibility, data migration, service restart, known issues, dan rollback target.
+
+## Transisi Lintas-Epoch (`5.33.x` → `0.x.y` / `1.0.0`)
+
+Mulai `v0.0.1` (`Gemini · Antigravity Edition`), `RELEASE.json` dan `manifest.json` menggunakan `"epoch": 2` (generasi `4.x`/`5.x` diklasifikasikan sebagai `epoch: 1`). `local_release_manager.py` dan `deploy_manager.py` mengevaluasi urutan `(epoch, major, minor, patch)` sehingga instalasi `5.33.3` dapat di-*upgrade* secara atomik ke `0.0.1` (dan seterusnya menuju `1.0.0`) tanpa `--force`, sekaligus mendukung *rollback* kembali ke `5.33.3` baik pada direktori `releases/v5.33.3` maupun `releases/5.33.3`.

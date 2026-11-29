@@ -1,51 +1,56 @@
 # Riwayat Versi
 
-## v5.33.3 | Manager/TUI v1.32.3 — Gemini · Antigravity Patch
+## 0.0.1 — Gemini · Antigravity Edition (Epoch 2 Foundation · Pre-release)
+Menyatukan nomor versi Runtime, Manager/TUI, `socctl.py`, dan Documentation Viewer ke **SemVer terpadu `0.0.1`** (`epoch: 2`, *Architected by Dimas Vidillah Christian*), membangun struktur paket modular **`soc_automation/`** (12 subpaket domain), menghapus 100% duplikasi kode antara `manager/` dan `release/` serta 141 file sampah/warisan, menambahkan `packaging/prune_dist.py`, dan menghadirkan transisi *upgrade/rollback* lintas-*epoch* (`5.33.3` ↔ `0.x.y`) tanpa `--force`.
 
-- Menambahkan **Idle / Non-Mutating Mode (`IDLE_NON_MUTATING`)** pada `feature_control.py`, TUI **v1.32.3** (`[F] Feature Control Center`), dan `socctl.py mode {status,idle,resume}` agar worker tetap menyala dan `healthy`/`ready` untuk diagnostik live serta hot-reload sembari membungkam seluruh mutasi terhadap tiket Jira, alert SIEM, notifikasi Telegram, `playbook_engine`, `autofp`, dan `reconcile`.
-- Menyimpan profil aktif terakhir secara atomik (`0600` `last_active_profile.json`) sehingga operator dapat memulihkan profil sebelumnya melalui satu aksi `resume`.
+## 5.33.3 | Manager/TUI 1.32.3 — Gemini · Antigravity Patch
+Menambahkan **Idle / Non-Mutating Mode (`IDLE_NON_MUTATING`)** pada `feature_control.py`, TUI **1.32.3** (`[F] Feature Control Center`), dan `socctl.py mode {status,idle,resume}` agar layanan/worker tetap menyala dan `healthy`/`ready` untuk diagnostik live & hot-reload, sembari menonaktifkan/membungkam seluruh mutasi terhadap tiket Jira, alert SIEM, notifikasi Telegram, `playbook_engine`, `autofp`, dan `reconcile` (dengan fitur `resume` satu langkah ke profil aktif sebelumnya).
 
-## v5.33.2 | Manager/TUI v1.32.2 — Gemini · Antigravity Patch
+## 5.33.2 | Manager/TUI 1.32.2 — Gemini · Antigravity Patch
+Menambahkan **Offline / Stopped-Safe Deploy Mode** pada `deploy_manager.py`, `maintenance_readiness.py`, `socctl.py deploy` / `restart --if-running`, dan TUI **1.32.2** agar pembaruan paket runtime maupun Manager/TUI tetap berjalan secara transaksional (backup `0600` + `py_compile` + peralihan atomik `current` + rollback offline otomatis) saat layanan sedang berhenti (*stopped*), sambil tetap menjaga proteksi ketat `in_flight == 0` dan graceful restart saat layanan sedang menyala (*online*).
 
-- Menambahkan **Offline / Stopped-Safe Deploy Mode** (`deploy_manager.py`, `maintenance_readiness.py`, `socctl.py deploy` / `restart --if-running`) agar pembaruan paket runtime maupun Manager/TUI tetap berjalan secara transaksional (backup `0600` + `py_compile` + peralihan atomik `current` + rollback offline otomatis) saat layanan sedang berhenti (*stopped*), sambil tetap menjaga keamanan `in_flight == 0` dan graceful restart saat layanan sedang menyala (*online*).
-- Memperbarui `Apply Manager/TUI update` pada TUI **v1.32.2 (`Gemini · Antigravity`)** agar memperbarui seluruh skrip manager dalam `manifest.json` secara atomik dengan backup `.before-*` berizin `0600`.
+## 5.33.1 | Manager/TUI 1.32.1 — Gemini · Antigravity Patch
+Memperbaiki live probe kesiapan Gemini (`socctl.py gemini probe --generate`): model kelas reasoning (`gemini-4-*`, `gemini-3.1-pro-preview`, `gemini-pro-latest`) kini mendapat `max_output_tokens` memadai (1024; Flash 256), timeout 60 detik, dan `thinking_config` minimal bila SDK mendukung, sehingga thinking token tersembunyi tidak lagi menghabiskan jatah output dan model sehat terbaca `READY`, bukan `EMPTY_RESPONSE`. Error bentuk konfigurasi diulang sekali tanpa `thinking_config`; `429`/`503`/`404`/`401` tidak pernah diulang. Tidak ada rahasia terekspos dan `playbook_engine` tetap opt-in `OFF`.
 
-## v5.33.1 | Manager/TUI v1.32.1 — Gemini · Antigravity Patch
+## 5.33.0 | Manager/TUI 1.32.0 — Gemini · Antigravity Upgrade
+Menambahkan manajemen rotasi **`GEMINI_API_KEY` berbasis input tersembunyi** (`gemini_key_manager.py` — validasi format ketat, verifikasi pra-simpan opsional, penyimpanan atomik `0600` ke `shared/.env` dengan hot-reload `resolve_live_gemini_api_key()`, serta audit fingerprint SHA-256 non-rahasia) dan **Live Gemini Model & Quota Readiness Probe** (`READY` / `QUOTA_LIMITED` / `OVERLOADED` / `UNAVAILABLE`) pada TUI **1.32.0** (`[F] Feature Control Center` & `[6] Diagnostics`) serta CLI `socctl.py gemini`.
 
-- Memperbaiki **Live Gemini Readiness Probe (`socctl.py gemini probe --generate`)** pada `gemini_key_manager.py` agar model kelas reasoning (`gemini-4-hydrogen`, `gemini-4-carbon`, `gemini-4-neon`, `gemini-4-argon`, `gemini-3.1-pro-preview`, `gemini-pro-latest`) menerima alokasi `max_output_tokens=1024` (Flash `256`), timeout `60s`, serta `thinking_config` minimal (`LOW` / `MINIMAL` bila didukung SDK `google-genai`), sehingga internal thinking token tidak lagi menghabiskan kuota output dan model aktif terbaca akurat sebagai `READY` (bukan `EMPTY_RESPONSE`).
-- Menambahkan fallback aman satu kali bila bentuk `thinking_config` ditolak endpoint atau terpotong `MAX_TOKENS`, tanpa pernah mengulang error kuota/autentikasi/overload (`429`/`503`/`404`/`401`), serta menyelaraskan Manager/TUI ke **v1.32.1 (`Gemini · Antigravity`)**.
+## 5.32.0 | Manager/TUI 1.31.0 — Gemini · Antigravity Upgrade
+Menambahkan **Automated Playbook Engine** (`playbook_engine.py`, `playbook_manager.py`) untuk evaluasi False Positive deterministik hemat token di atas `safe_payload` (*blockers-first*, `confidence_score >= min_confidence`, atomic `fcntl.flock` store, audit eksekusi, dan generator kandidat `CANDIDATE` dari `*_sanitized.json`), memperbarui perilaku **`MANUAL REVIEW REQUIRED`** agar melewati penulisan custom field Analysis Result di Jira (tiket tetap di `Waiting for User Confirmation` dan notifikasi tersanitasi dikirim ke Telegram saja), mendaftarkan flag `playbook_engine`, serta menaikkan identitas TUI ke **1.31.0 (`Gemini · Antigravity`)** lengkap dengan `[P] Playbook Engine Center` dan `socctl.py playbook`.
 
-## v5.33.0 | Manager/TUI v1.32.0 — Gemini · Antigravity Upgrade
+## 5.31.0–5.31.6
+Penyempurnaan Human Disposition Auto-Reconcile, batas worker paralel, kebijakan *retry latest only*, penanganan status SIEM berbasis string, dan filter terminal observabilitas.
 
-- Menambahkan **Safe Hidden-Input `GEMINI_API_KEY` Rotation** (`gemini_key_manager.py`, `socctl.py gemini set-key`) dengan prompt tersembunyi `getpass`/`--stdin`, validasi format ketat & verifikasi live opsional (`--verify`) sebelum mutasi disk, penulisan atomik `0600` ke `shared/.env` (`fcntl.flock` + `fsync` + `os.replace`), hot-reload `resolve_live_gemini_api_key()` seketika, serta audit sidik jari SHA-256 12-hex (`secrets_disclosed: false`).
-- Menambahkan **Live Gemini Model & Quota Readiness Probe** (`socctl.py gemini status` / `probe [--generate]`) untuk pemetaan model aktif nol-token (`models.list()`) dan uji kesiapan hemat token (`READY`, `QUOTA_LIMITED`, `OVERLOADED`, `UNAVAILABLE`, `AUTH_INVALID`) dengan penyensoran rahasia otomatis (`redact_secrets()`).
-- Menaikkan Manager/TUI ke **v1.32.0 (`Gemini · Antigravity`)** dengan menu **Gemini API & Model Center** pada `[F] Feature Control Center` dan `[6] Diagnostics`, serta menampilkan `key_fingerprint` non-rahasia pada `ai_health.py`.
+## 5.29.0–5.30.1
+SOC Learning Store fase 1 & 2 serta sinkronisasi read-only keputusan analis dari changelog Jira.
 
-## v5.32.0 | Manager/TUI v1.31.0 — Gemini · Antigravity Upgrade
+## 5.24.5–5.24.6
+Perbaikan Web Viewer: fetch helper/rendering, semantic colors, cache busting, PID/service state.
 
-- Menambahkan **Automated Playbook Engine** (`playbook_engine.py`, `playbook_manager.py`) di atas `safe_payload` (*blockers-first*, `confidence_score >= min_confidence`, penyimpanan atomik `fcntl.flock`, log audit eksekusi, dan penambang kandidat `CANDIDATE` dari `*_sanitized.json`).
-- Memperbarui kebijakan **`MANUAL REVIEW REQUIRED`**: tidak menulis/mengupdate custom field Analysis Result di Jira, mempertahankan tiket pada `Waiting for User Confirmation`, dan mengirim ringkasan tersanitasi melalui Telegram saja.
-- Mengaktifkan auto-close penuh pada profil `FULL_AUTOMATION` untuk tiket `False Incident → Done` beserta penutupan alert SIEM meskipun field Analysis Result di Jira kosong, dengan tetap menegakkan `STATUS_ASSIGNEE_CONFIRMED` dan seluruh safety gate.
-- Memperkuat pemuatan kredensial otoritatif `shared/.env` (`override=True`), hot-reload `GEMINI_API_KEY`, dan rotasi model berjenjang (model kelas Pro/Gemini 4 reasoning sebagai utama dan seri Flash terbaru sebagai fallback).
-- Menaikkan Manager/TUI ke **v1.31.0 (`Gemini · Antigravity`)** dengan `[P] Playbook Engine Center` dan subperintah `socctl.py playbook`.
+## 5.25.0
+Unified Feature & AI Control Center, profile, dependency resolver, audited flags, intake-only, model/status AI.
 
-## v5.31.0–v5.31.6
+## 5.25.1
+Hotfix markup panel AI pada Web Viewer.
 
-Penyempurnaan Human Disposition Auto-Reconcile, batas worker paralel, kebijakan *retry latest only*, penanganan status SIEM berbasis string, dan penyaringan status terminal pada observabilitas.
+## 5.25.2
+Workers dipindahkan ke atas; Feature & AI Health dan Service Health menjadi dropdown.
 
-## v5.29.0–v5.30.1
+## 5.26.0
+Fondasi dokumentasi bilingual.
 
-Fondasi SOC Learning Store fase 1 & 2 serta sinkronisasi read-only keputusan analis dari changelog Jira.
+## 5.26.1
+Koreksi kelengkapan awal: referensi menu TUI, instalasi, runbook, known issues.
 
-## v5.27.0-r2 — Portable Full Installation Release
+## 5.27.0
+Complete Automation Operations Manual: instalasi keseluruhan automation, konfigurasi, semua control surface, pipeline, security, testing, troubleshooting, runbook, migration/rollback, serta visual dan search upgrade. Tidak mengubah pipeline produksi.
 
-- Runtime v5.27.0 dan Manager/TUI v1.27.11.
-- Root-aware launcher, metadata `.installation-root`, simulasi custom-root, dan verifikasi checksum internal.
+<!-- custom-root-launcher-v1.27.9 -->
+## Manager/TUI v1.27.9 — Custom Root Launcher & Installer Portability Fix
 
-## v5.26.x–v5.27.0
+Menambahkan launcher root-aware, metadata `.installation-root`, shared directory initialization, validasi launcher, dokumentasi bilingual, troubleshooting, dan acceptance custom root.
 
-Fondasi dokumentasi operasional dwibahasa, edisi portofolio GitHub Pages, serta penguatan builder dan pemindai rahasia.
+<!-- cumulative-installer-generation-v1.27.10 -->
+## Manager/TUI v1.27.10 - Cumulative Installer Generation Fix
 
-## v5.17–v5.25.x
-
-Unified Feature & AI Control Center, kolaborasi allowlist eksternal, korelasi bukti SMB, Controlled/Background Auto-FP, Start ALL, dan Graceful Stop ALL.
+Direkomendasikan untuk instalasi existing. Mendukung upgrade langsung dari v1.27.8 dan v1.27.9. v1.27.9 ditandai superseded.

@@ -1,27 +1,11 @@
-# Update, Backup & Rollback
+# Update, Backup, and Rollback
 
-## Full Installer versus patch packages
+## Online Supervised & Offline Stopped-Safe Modes (v5.33.2)
 
-- **Full Installer (`SOC-Automation-v5.33.3-FULL-INSTALL.zip`)**: designed for fresh installations on default or custom roots.
-- **Incremental Runtime Patch (`soc-automation-patch-v5.33.3.zip`)**: upgrades existing runtime installations transactionally via TUI or `deploy_manager.py`.
-- **Manager/TUI Update (`soc-automation-manager-tui-v1.32.3.zip`)**: atomically updates `soc_control_tui.py`, `socctl.py`, `soc_master.py`, and `standby_worker.py` with automatic backup creation.
+`deploy_manager.py` and `socctl.py deploy` automatically select between **Online Mode** (when `SocMaster` is running and `in_flight == 0`: `0600` pre-deploy backup → `dry_run` → `apply` + `py_compile` → graceful worker restart → runtime health validation) and **Offline / Stopped-Safe Mode** (when `SocMaster` and all workers are cleanly stopped: `0600` pre-deploy backup → `dry_run` → `apply` + `py_compile` → atomic `current` switch → offline `py_compile` validation without starting services, with automatic offline rollback on failure; fails closed if orphan workers or `in_flight > 0` are detected).
 
-## Online Supervised & Offline Stopped-Safe Modes (v5.33.3)
+The safe workflow is preflight, readiness, verified backup, inspect, checksum, dry-run, required stop, transactional staging, syntax/import/tests, atomic current switch, start, and post-update verification. Backups are read without extraction and unsafe members are rejected. Rollback validates a previous release and shared links, then switches atomically. Every release documents minimum version, schema/migration, compatibility, restart, known issues, and rollback target.
 
-`deploy_manager.py` and `socctl.py deploy` automatically select **Online Mode** when `SocMaster` is running (`in_flight == 0` check, `0600` pre-deploy backup, release staging, and supervised graceful worker restart) or **Offline / Stopped-Safe Mode** when services are cleanly stopped (`0600` pre-deploy backup, `dry_run`, release staging with `py_compile`, atomic `current` switch, and offline `py_compile` validation without failing or starting services, while failing closed on orphan workers or `in_flight > 0`).
+## Cross-Epoch Transition (`5.33.x` → `0.x.y` / `1.0.0`)
 
-## Transactional runtime upgrade flow
-
-```text
-SHA-256 verification
-→ maintenance readiness check (in_flight = 0)
-→ verified pre-update backup archive
-→ manifest and compilation dry-run
-→ atomic release staging and current symlink switch
-→ post-update worker health verification
-→ automatic rollback on failure
-```
-
-## Backup and rollback
-
-Always create and verify state backups prior to upgrades. Backups are stored locally with restricted `0600` permissions outside public distribution artifacts and support atomic `current` symlink rollback whenever needed.
+Starting with `v0.0.1` (`Gemini · Antigravity Edition`), `RELEASE.json` and `manifest.json` carry `"epoch": 2` (legacy `4.x`/`5.x` lines map to `epoch: 1`). `local_release_manager.py` and `deploy_manager.py` compare `(epoch, major, minor, patch)`, enabling seamless atomic upgrades from `5.33.3` to `0.0.1` (and onward to `1.0.0`) without `--force`, while preserving verified rollback to `5.33.3` across both `releases/v5.33.3` and `releases/5.33.3` directory layouts.
