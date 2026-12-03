@@ -1,6 +1,6 @@
 # Full Automation Installation (Linux/WSL & Windows Native Launcher)
 
-## Windows Native Launcher (`v0.8.0`)
+## Windows Native Launcher (`v0.9.0`)
 On Windows + WSL2 hosts, run the local shortcut generator from Windows PowerShell to install double-click Desktop & Start Menu `.lnk` shortcuts (`wt.exe -> wsl.exe -> soc-tui`) with a custom Antigravity icon:
 
 ```powershell

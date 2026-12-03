@@ -24,7 +24,7 @@ Pembaruan `GEMINI_API_KEY` dilakukan tanpa pernah membuka atau menampilkan isi `
 
 ## Feature flags & Migrasi Otomatis
 
-File persistent: `shared/control/feature_flags.json`. Penulisan menggunakan file lock, atomic replace, permission terbatas, revision, config hash, backup, dan audit append-only. Flag usang seperti `documentation_viewer` (dipensiunkan di `v0.4.0`) dimigrasikan dan dibersihkan otomatis saat `load()` maupun `resume` tanpa mengganggu profil aktif. Pada profil `FULL_AUTOMATION`, rekonsiliasi penutupan otomatis (`human_analysis_reconcile`) aktif sehingga tiket berstatus `False Incident` tetap ditutup otomatis ke `Done` beserta penutupan alert SIEM meskipun field `Analysis Result` pada Jira kosong.
+File persistent: `shared/control/feature_flags.json`. Penulisan menggunakan file lock, atomic replace, permission terbatas, revision, config hash, backup, dan audit append-only. Pembacaan oleh viewer menggunakan mode **`read_only=True`** sehingga tidak pernah menulis file `.tmp` atau memicu migrasi disk saat melayani endpoint `GET`. Flag usang seperti `documentation_viewer` (dipensiunkan di `v0.4.0`) dimigrasikan dan dibersihkan otomatis saat `load()` oleh operator maupun `resume` tanpa mengganggu profil aktif. Pada profil `FULL_AUTOMATION`, rekonsiliasi penutupan otomatis (`human_analysis_reconcile`) aktif sehingga tiket berstatus `False Incident` tetap ditutup otomatis ke `Done` beserta penutupan alert SIEM meskipun field `Analysis Result` pada Jira kosong.
 
 ## Configured vs effective
 
