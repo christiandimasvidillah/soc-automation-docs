@@ -1,8 +1,8 @@
 # Telegram, Status Viewer, dan Portal Dokumentasi
 
-## Notifikasi Telegram
+## Notifikasi Telegram (Multi-Topik Forum)
 
-Telegram menerima metadata tiket (`[SOC Automation]` dengan project key dinamis dari `JIRA_PROJECT_KEY`) dan ringkasan hasil analisis yang telah melewati filter privasi output (`sanitize_ai_output()`):
+Telegram menerima metadata tiket (`[SOC Automation]` dengan project key dinamis dari `JIRA_PROJECT_KEY`) dan ringkasan hasil analisis yang telah melewati filter privasi output (`sanitize_ai_output()`), lengkap dengan dukungan opsional 4 thread ID forum supergroup (`TELEGRAM_TOPIC_TRIAGE`, `TELEGRAM_TOPIC_AUTO_CLOSE`, `TELEGRAM_TOPIC_PRIVACY_ERRORS`, dan `TELEGRAM_TOPIC_OPS_HEALTH`):
 
 - **False Positive Terkonfirmasi (Playbook / Cloud Collab Allowlist / AI)**: Mengirimkan ringkasan penutupan otomatis setelah custom field Analysis Result Jira diperbarui dan tiket bertransisi `False Incident → Done`.
 - **`MANUAL REVIEW REQUIRED`**: Menjadi satu-satunya kanal pengiriman ringkasan hasil analisis ke analis SOC karena custom field Analysis Result di Jira sengaja tidak ditulis/diubah agar tiket di `Waiting for User Confirmation` tetap bersih. Seluruh alamat IP, email, URL internal, token placeholder sanitizer, maupun pola rahasia disanitasi/ditahan secara fail-closed sebelum dikirim ke Telegram.

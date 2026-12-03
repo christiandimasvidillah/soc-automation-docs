@@ -1,4 +1,11 @@
-# Full Automation Installation
+# Full Automation Installation (Linux/WSL & Windows Native Launcher)
+
+## Windows Native Launcher (`v0.6.0`)
+On Windows + WSL2 hosts, run the local shortcut generator from Windows PowerShell to install double-click Desktop & Start Menu `.lnk` shortcuts (`wt.exe -> wsl.exe -> soc-tui`) with a custom Antigravity icon:
+
+```powershell
+powershell.exe -ExecutionPolicy Bypass -File scripts\install_windows_launcher.ps1 -SocRoot "~/SOC-Automation"
+```
 
 Prepare WSL/Linux, a non-root service user, Python venv/pip, tmux, systemd user services, network access to configured providers, Local AI when enabled, and sufficient persistent disk. Create releases/current/manager/shared/.venv structure; keep persistent state under shared. Install requirements in the virtual environment, create shared/.env with 0600 permission, install optional user services, run configuration/health/privacy/readiness preflights, then Start All through the TUI in safe SHADOW modes. Accept only one active worker, healthy SQLite, passing privacy tests, and localhost-only viewers.
 

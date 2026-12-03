@@ -1,50 +1,26 @@
-# Complete TUI Reference (v0.4.0 · Gemini · Antigravity Edition)
+# Complete 7-Hub TUI Reference (v0.6.0 · Gemini · Antigravity Edition)
 
-## Header Identity, `tmux` Session, & Unified Versioning
+## Modular Architecture, Telemetry Header & Compatible Entrypoint
 
-SOC Control TUI **0.4.0** (`epoch: 2`) carries the **Gemini · Antigravity Edition** (*Architected by Dimas Vidillah Christian*) identity under a single unified semantic version shared across Runtime and `socctl.py`, while preserving cross-epoch upgrade and rollback compatibility with the stable **5.33.3** line. Supervision runs inside the **`soc-antigravity`** `tmux` session and automatically cleans up any legacy `soc-bot` session on start or stop.
+Starting in **`v0.6.0`**, the terminal interface lives in `soc_automation/tui/` (`theme.py`, `header_bar.py`, `config_center.py`, `inspector.py`, `storage_lifecycle.py`, `hubs.py`, `app.py`) with `src/manager/soc_control_tui.py` preserved as a thin compatible entrypoint (`soc-tui`). The 3-line **Persistent Telemetry Header Bar** always shows the unified version, architect `Dimas Vidillah Christian`, runtime state/slot & `InFlight` count, operating mode (`FULL_AUTOMATION` / `IDLE_NON_MUTATING`), non-secret Gemini key fingerprint (`fp=...`), `Zone A` vault hygiene (`0 raw (CLEAN)`), and live `ERR`/`WARN`/`FAIL` badges.
 
-## Dashboard
+## The 7 Non-Overlapping Hubs
 
-Displays the unified version (`v0.4.0 · Gemini · Antigravity Edition`), active slot, SocMaster, blue/green workers, PIDs, heartbeats, Status Web Viewer (`:8765`), feature profile/revision, Local AI, and Gemini status in read-only mode. **`[7] Viewer & Documentation`** and **`[H]`** expose Status Web Viewer controls alongside the official GitHub Pages documentation URL (`https://christiandimasvidillah.github.io/soc-automation-docs/`).
+1. **`[1] Live SOC Radar & Incident Inspector`** — Dashboard, Live Ticket Processing, **Error/Warning/Failed Inspector (`[E]`)** with border-free **Plain-Text (`[T]`)** toggle & **1-Click Sanitized Copy (`[C]`)**, host browser launcher for Status Web Dashboard (**`[W]`** → `http://127.0.0.1:8765`), Status Web Viewer service controls, ghost ticket reconciliation, and observability history.
+2. **`[2] Service & Operating Mode Control`** — Start All, Graceful Stop All, Restart Workers, **Idle / Non-Mutating Mode (`IDLE_NON_MUTATING` / `resume`)**, Feature & AI Dashboard, Operating Profiles, Feature Toggles, and Start SocMaster inside the `soc-antigravity` `tmux` session.
+3. **`[3] All-in-One Config & Gemini AI Center`** — Atomic `0600` editor for `shared/.env` (Jira, SIEM, Gemini + `HASH_SECRET_KEY`, Telegram + 4 `TELEGRAM_TOPIC_*` routes, `RAW_QUARANTINE_TTL_HOURS`, Storage Retention) with masked input, live **Test Connection**, Gemini Key Rotation/Probe, Preflight, Local AI, and VirusTotal.
+4. **`[4] Zero-Standing-Raw Privacy Vault`** — 3-Zone permission status (`0700`/`0600`), orphan crash & `24h` quarantine sweep, `Zone A-Q` reprocess/re-test/requeue/dismiss/restore controls, and privacy regression diagnostics.
+5. **`[5] Playbook, Auto-FP & Sanitized Audit Hub`** — Sanitized Audit Viewer (`Zone B & C` exclusively, supports `[T]` plain-text), **Automated Playbook Engine (`[P]`)**, `cloud_collab_allowlist`, Controlled Auto-FP, Background Auto-FP, Human Disposition Auto-Reconcile, Completed Reanalysis, and SOC Learning Engine.
+6. **`[6] Diagnostics & Qualification Gate`** — Runtime Health Center, Operational Alert History, System/SQLite Health, Maintenance Readiness Gate, Release Qualification Gate, Secret Scan & Safe Full Installer Verification, and Log Viewer.
+7. **`[7] Release, Backup, Storage Lifecycle & Launcher`** — Patch & Manager/TUI updates, Rollback, Backup & Verification, **Storage Lifecycle Preview/Apply** (`MAX_BACKUP_ARCHIVES=5`, `.before-*` > 7d, `.jsonl.gz` compression, and SQLite `wal_checkpoint(TRUNCATE)` + `incremental_vacuum`), `0700`/`0600` permission repair, **Windows Native Launcher (`scripts/install_windows_launcher.ps1`)** guide, and official GitHub Pages links (`[H]`).
 
-## Playbook Engine Center (`[P]` / Diagnostics / Maintenance)
-
-Operational hub for the token-saving **Automated Playbook Engine**:
-
-- **Show Playbook Engine status & feature flag**: Shows counts (`ACTIVE`, `CANDIDATE`, `DISABLED`), `active_usable`, and effective `playbook_engine` flag state.
-- **List all playbooks / List candidate playbooks**: Lists all stored playbooks or filters inactive `CANDIDATE` rules.
-- **Inspect playbook definition**: Displays full JSON conditions (`all_of`, `supporting`), `blockers`, `min_confidence`, and `rationale`.
-- **Run synthetic / sanitized evaluation test**: Dry-runs playbooks against the built-in synthetic probe alert (`--synthetic`) or a `*_sanitized.json` file (strictly rejecting `*_raw.json`, `.env`, `*.sqlite3`, `*.db`).
-- **Generate candidates from sanitized audits**: Mines recurring benign technical fields from `*_sanitized.json` for verified False Positive tickets and saves rules as inactive `CANDIDATE` entries.
-- **Token-saving & AI-skip metrics summary**: Reports `gemini_calls_avoided`, `auto_closed_by_playbook`, `near_miss_by_playbook`, and runtime event counters (`runtime_token_saving_skips`, `runtime_manual_review_jira_skips`).
-- **Approve / enable / disable playbook**: Audited lifecycle transitions with explicit operator confirmation.
-
-## `socctl.py` CLI
-
-Alongside `status`, `restart`, `stop`, `privacy`, and `mode`, `socctl.py` supports:
+## CLI `socctl.py` Extensions
 
 ```bash
-python3 manager/socctl.py --root ~/SOC-Automation docs
-python3 manager/socctl.py --root ~/SOC-Automation privacy status
-python3 manager/socctl.py --root ~/SOC-Automation playbook status
-python3 manager/socctl.py --root ~/SOC-Automation playbook list
-python3 manager/socctl.py --root ~/SOC-Automation playbook candidates
-python3 manager/socctl.py --root ~/SOC-Automation playbook test --synthetic
-python3 manager/socctl.py --root ~/SOC-Automation playbook generate-candidates --source-dir ~/SOC-Automation/shared/audit_logs/sanitized --tickets SOC-1,SOC-2 --dry-run
-python3 manager/socctl.py --root ~/SOC-Automation playbook metrics
-python3 manager/socctl.py --root ~/SOC-Automation gemini status
-python3 manager/socctl.py --root ~/SOC-Automation gemini probe --generate --max-models 5
-python3 manager/socctl.py --root ~/SOC-Automation gemini set-key --verify
-python3 manager/socctl.py --root ~/SOC-Automation gemini audit
+python3 manager/socctl.py --root ~/SOC-Automation config status
+python3 manager/socctl.py --root ~/SOC-Automation config test --target all
+python3 manager/socctl.py --root ~/SOC-Automation diagnostics summary
+python3 manager/socctl.py --root ~/SOC-Automation diagnostics bundle --copy
+python3 manager/socctl.py --root ~/SOC-Automation lifecycle preview
+python3 manager/socctl.py --root ~/SOC-Automation lifecycle apply --confirm
 ```
-
-## Gemini API & Model Center (`[F]` Feature Control Center & `[6]` Diagnostics)
-
-Provides non-secret credential fingerprint status, zero-token live text-model discovery, minimal priority-model quota readiness probing (`READY` / `429` / `503`), masked/hidden `GEMINI_API_KEY` rotation (saved atomically with `0600` mode to `shared/.env` + hot-reload), and key rotation audit history.
-
-## Runtime Control, Update Manager, Diagnostics, Viewers, Release & Maintenance
-
-- **Runtime Control**: Restart Active Worker, Stop Automation, Cut Over to Standby, Start All (`soc-antigravity`), Graceful Stop All.
-- **Update Manager**: Maintenance readiness, Dry-run/Apply Release Patch, Apply Manager/TUI Update, Backup & Verification, Release Qualification Gate.
-- **Feature Control Center (`[F]`)**: Manages operating profiles (including `IDLE_NON_MUTATING`), individual toggles including `playbook_engine`, and Playbook token-saving metrics.

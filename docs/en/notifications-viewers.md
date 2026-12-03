@@ -1,8 +1,8 @@
 # Telegram, Status Viewer, and Official Documentation Portal
 
-## Telegram notifications
+## Telegram notifications (Multi-Topic Routing)
 
-Telegram receives ticket metadata (`[SOC Automation]` with dynamic `JIRA_PROJECT_KEY` resolution) and analysis summaries strictly filtered through `sanitize_ai_output()`:
+Telegram receives ticket metadata (`[SOC Automation]` with dynamic `JIRA_PROJECT_KEY` resolution) and analysis summaries strictly filtered through `sanitize_ai_output()`, supporting 4 optional supergroup topic thread IDs (`TELEGRAM_TOPIC_TRIAGE`, `TELEGRAM_TOPIC_AUTO_CLOSE`, `TELEGRAM_TOPIC_PRIVACY_ERRORS`, and `TELEGRAM_TOPIC_OPS_HEALTH`):
 
 - **Confirmed False Positive (Playbook / Cloud Collab Allowlist / AI)**: Delivers the auto-close summary after the Jira Analysis Result field is updated and the ticket transitions `False Incident → Done`.
 - **`MANUAL REVIEW REQUIRED`**: Serves as the sole channel delivering the analysis summary to SOC analysts, while the Jira Analysis Result custom field is intentionally left untouched and the ticket remains in `Waiting for User Confirmation`. Any IP addresses, emails, URLs, sanitizer tokens, or secret-like blobs are redacted or withheld fail-closed prior to Telegram delivery.

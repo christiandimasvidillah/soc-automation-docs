@@ -6,6 +6,13 @@ Kelompok konfigurasi mencakup `JIRA_DOMAIN`, `JIRA_PROJECT_KEY`, `JIRA_EMAIL`, `
 
 File `shared/.env` dimuat secara **otoritatif** (`override=True`) di atas environment proses warisan (`shell`, `tmux`, maupun `systemd --user`), serta dipantau secara dinamis (`resolve_live_gemini_api_key()`) sehingga pembaruan `GEMINI_API_KEY` langsung diterapkan ulang pada client Gemini dan mereset cache rotasi model tanpa risiko *stale credential*.
 
+## All-in-One Configuration Center (`.env` Safe Editor `0600` — v0.6.0)
+
+Melalui **Hub `[3] All-in-One Config & Gemini AI Center`** di TUI atau `socctl.py config {status,set,test}`, operator dapat mengelola seluruh variabel secara aman tanpa membuka `shared/.env`:
+
+- **Cakupan Variabel**: Jira (`JIRA_DOMAIN`, `JIRA_PROJECT_KEY`, kredensial), Elastic SIEM (`SIEM_API_BASE_URL`, `ELASTIC_API_KEY`), Gemini (`GEMINI_API_KEY`) & `HASH_SECRET_KEY`, Telegram (`TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`, serta 4 routing topik `TELEGRAM_TOPIC_TRIAGE`, `TELEGRAM_TOPIC_AUTO_CLOSE`, `TELEGRAM_TOPIC_PRIVACY_ERRORS`, `TELEGRAM_TOPIC_OPS_HEALTH`), `RAW_QUARANTINE_TTL_HOURS` (`0`–`24`), dan parameter Storage Lifecycle (`MAX_BACKUP_ARCHIVES`, `BACKUP_BEFORE_RETENTION_DAYS`, `JSONL_ROTATE_MAX_MB`, `JSONL_RETENTION_DAYS`).
+- **Masked Input & Penulisan Atomik**: seluruh field rahasia memakai input bermasking (`getpass`/`--stdin`) dan tidak pernah mencetak nilai plaintext maupun awalan karakter di TUI/CLI; hanya fingerprint 12-hex SHA-256 (`fp=...`) yang dicatat. Penulisan menggunakan `O_CREAT | O_EXCL | O_WRONLY | O_NOFOLLOW` + `chmod 0600` + `fcntl.flock` + `fsync`, dilengkapi fitur **Test Connection** live.
+
 ## Rotasi `GEMINI_API_KEY` Aman (Hidden Input & Atomic `0600`)
 
 Pembaruan `GEMINI_API_KEY` dilakukan tanpa pernah membuka atau menampilkan isi `shared/.env` di layar maupun histori shell:
