@@ -1,8 +1,8 @@
-# Complete 7-Hub TUI Reference (v0.6.0 · Gemini · Antigravity Edition)
+# Complete 7-Hub TUI Reference (v0.8.0 · Gemini · Antigravity Edition)
 
-## Modular Architecture, Telemetry Header & Compatible Entrypoint
+## Modular Architecture, Anti-Lag Split-Pane & Compatible Entrypoint
 
-Starting in **`v0.6.0`**, the terminal interface lives in `soc_automation/tui/` (`theme.py`, `header_bar.py`, `config_center.py`, `inspector.py`, `storage_lifecycle.py`, `hubs.py`, `app.py`) with `src/manager/soc_control_tui.py` preserved as a thin compatible entrypoint (`soc-tui`). The 3-line **Persistent Telemetry Header Bar** always shows the unified version, architect `Dimas Vidillah Christian`, runtime state/slot & `InFlight` count, operating mode (`FULL_AUTOMATION` / `IDLE_NON_MUTATING`), non-secret Gemini key fingerprint (`fp=...`), `Zone A` vault hygiene (`0 raw (CLEAN)`), and live `ERR`/`WARN`/`FAIL` badges.
+Introduced in **`v0.6.0`** and upgraded in **`v0.8.0`**, the terminal interface lives in `soc_automation/tui/` (`theme.py`, `header_bar.py`, `config_center.py`, `inspector.py`, `storage_lifecycle.py`, `hubs.py`, `app.py`) with `src/manager/soc_control_tui.py` preserved as a thin compatible entrypoint (`soc-tui`) featuring a **stdlib `.env` graceful fallback** so it runs cleanly under system `/usr/bin/python3` even without `python-dotenv`. The **Persistent Telemetry Header Bar** uses a `7.5s` TTL cache (force-refreshed via `[R]`) and `erase() + noutrefresh()/doupdate()` (<10 ms keypress latency), explicitly displaying `TUI v0.8.0 | Runtime v...`, architect `Dimas Vidillah Christian`, runtime state/slot & `InFlight`, operating mode, non-secret Gemini key fingerprint (`fp=...`), `Zone A` vault hygiene, and live `ERR`/`WARN`/`FAIL` badges. The Main Menu presents a two-column **Split-Pane layout** (7-Hub list on the left, cached Hub status & sub-menu preview on the right) that automatically disables in **Plain-Text (`[T]`)** mode, with 100% synced quick keys (`1-7`, `E`, `C`, `W`, `P`, `F`, `T`, `R`, `H`, `0/Q`).
 
 ## The 7 Non-Overlapping Hubs
 
@@ -19,6 +19,11 @@ Starting in **`v0.6.0`**, the terminal interface lives in `soc_automation/tui/` 
 ```bash
 python3 manager/socctl.py --root ~/SOC-Automation config status
 python3 manager/socctl.py --root ~/SOC-Automation config test --target all
+python3 manager/socctl.py --root ~/SOC-Automation dashboard start
+python3 manager/socctl.py --root ~/SOC-Automation dashboard status
+python3 manager/socctl.py --root ~/SOC-Automation dashboard stop
+python3 manager/socctl.py --root ~/SOC-Automation playbook mine-patterns --source-dir ~/SOC-Automation/shared/audit_logs/sanitized --dry-run
+python3 manager/socctl.py --root ~/SOC-Automation playbook recommend --synthetic
 python3 manager/socctl.py --root ~/SOC-Automation diagnostics summary
 python3 manager/socctl.py --root ~/SOC-Automation diagnostics bundle --copy
 python3 manager/socctl.py --root ~/SOC-Automation lifecycle preview

@@ -1,0 +1,10 @@
+# Diagnostik dan Troubleshooting
+
+- **Start All partial**: periksa `shared/logs/soc_master.out`, PID file, dependency import, startup preflight, dan timeout.
+- **Circuit open**: periksa fingerprint, consecutive failures, dan `open_until`; pulihkan Jira/intake lalu tunggu cooldown/success.
+- **Gemini `401` / `429` / `503` / rotasi model**: buka **`[6] Diagnostics` → `Gemini API key & live model probe`** atau jalankan `python3 manager/socctl.py gemini status` dan `python3 manager/socctl.py gemini probe --generate` untuk memverifikasi `key_fingerprint` aktif, izin `shared/.env` (`0600`), daftar model akun (`models.list()`), serta status per model (`READY`, `QUOTA_LIMITED`, `OVERLOADED`, `UNAVAILABLE`, `AUTH_INVALID`) tanpa pernah membaca atau mencetak API key. Bila key kedaluwarsa atau kuota habis, rotasi aman melalui `socctl.py gemini set-key --verify --restart-workers` dan periksa jejak audit via `socctl.py gemini audit`.
+- **Status probe `EMPTY_RESPONSE` (diperbaiki di 5.33.1)**: model reasoning memakai thinking token tersembunyi dari `max_output_tokens`. Sejak 5.33.1 probe mengirim 1024 token (Flash 256) beserta `thinking_config` minimal, sehingga model sehat terbaca `READY`. Bila masih `EMPTY_RESPONSE`, jalankan ulang `socctl.py gemini probe --generate --max-models 4` dan periksa versi `google-genai` terpasang.
+- **Error Inspector & Troubleshooting Bundle (`[E]` / `[C]`)**: buka **`[1] Live SOC Radar & Incident Inspector` → `Error / Warning / Failed Inspector`** atau jalankan `socctl.py diagnostics summary` / `socctl.py diagnostics bundle --copy` untuk memeriksa error/traceback tersanitasi, toggle mode plain-text `[T]`, dan menyalin Markdown aman langsung ke clipboard Windows via `clip.exe` (`0600` fallback di `shared/logs/troubleshooting_bundle_latest.md`).
+- **Privacy blocked**: jalankan regression/retest; jangan pernah mem-bypass privacy gate.
+- **Viewer gagal**: cek loopback bind (`127.0.0.1`), port, JSON content type, cache-busted asset, dan PID detection.
+- **Ghost ticket**: reconciliation hanya dijalankan bila in-flight nol; hanya state lokal diubah ketika Jira sudah terminal.

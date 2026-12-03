@@ -1,8 +1,8 @@
 # SOC Automation — Manual Operasional Lengkap
 
-> **Bahasa utama:** Indonesia · **Versi dokumentasi:** 0.6.0 (`epoch: 2` · Pre-release menuju `1.0.0`) · **Edisi:** *Gemini · Antigravity Edition* · **Arsitek:** *Dimas Vidillah Christian* (kompatibel lintas-epoch dengan baseline stabil `5.33.3`).
+> **Bahasa utama:** Indonesia · **Versi dokumentasi:** 0.8.0 (`epoch: 2` · Pre-release menuju `1.0.0`) · **Edisi:** *Gemini · Antigravity Edition* · **Arsitek:** *Dimas Vidillah Christian* (kompatibel lintas-epoch dengan baseline stabil `5.33.3`).
 
-Dokumentasi resmi ini disajikan melalui GitHub Pages (`https://christiandimasvidillah.github.io/soc-automation-docs/`) sebagai sumber rujukan utama untuk keseluruhan SOC Automation: pemasangan awal, **All-in-One Configuration Center (`0600`)**, **Modular 7-Hub TUI `0.6.0`** (dengan *Persistent Telemetry Header*, *Error Inspector*, *Plain-Text Mode*, dan *Sanitized Copy* `clip.exe`), **Windows Native Launcher**, **Storage Lifecycle**, Zero-Standing-Raw Privacy Vault, Local AI, Automated Playbook Engine, Gemini, Telegram Topik (`TELEGRAM_TOPIC_*`), Auto-FP, worker blue/green (`soc-antigravity`), Status Web Viewer (`127.0.0.1:8765`), dan riwayat versi.
+Dokumentasi resmi ini disajikan melalui GitHub Pages (`https://christiandimasvidillah.github.io/soc-automation-docs/`) sebagai sumber rujukan utama untuk keseluruhan SOC Automation: pemasangan awal, **All-in-One Configuration Center (`0600`)**, **Anti-Lag Split-Pane 7-Hub TUI `0.8.0`** (cache TTL `7.5s`, `erase()+noutrefresh()/doupdate()`, header `TUI v0.8.0 | Runtime v...`, *Plain-Text Mode* `[T]`, *Sanitized Copy* `[C]`, dan stdlib `.env` fallback), **SIEM Web Dashboard (`127.0.0.1:8765`)**, **Playbook Engine 100% Non-AI (`pattern_miner`)**, **Telegram 4-Topics (`TELEGRAM_TOPIC_*`)**, Zero-Standing-Raw Privacy Vault, Local AI, Gemini, Auto-FP, worker blue/green (`soc-antigravity`), dan riwayat versi.
 
 ## Jalur belajar
 

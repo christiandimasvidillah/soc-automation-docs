@@ -2,7 +2,7 @@
 
 ## Tujuan
 
-SOC Automation (**v0.6.0** · `epoch: 2` · *Gemini · Antigravity Edition* · *Architected by Dimas Vidillah Christian*) mempercepat intake dan triage tiket Jira, menghubungkan alert SIEM, membersihkan data sensitif melalui brankas **Zero-Standing-Raw**, mengevaluasi **Automated Playbook Engine** serta **Cloud Collaboration Allowlist** (`cloud_collab_allowlist`) untuk penutupan False Positive hemat token, menjalankan analisis AI (Gemini) yang dikontrol beserta rotasi `GEMINI_API_KEY` tersembunyi & live model/quota probe, mengirim notifikasi Telegram bertopik (`TELEGRAM_TOPIC_*`) yang aman, serta menjalankan Auto-FP berbasis policy.
+SOC Automation (**v0.8.0** · `epoch: 2` · *Gemini · Antigravity Edition* · *Architected by Dimas Vidillah Christian*) mempercepat intake dan triage tiket Jira, menghubungkan alert SIEM, membersihkan data sensitif melalui brankas **Zero-Standing-Raw**, mengevaluasi **Playbook Engine 100% Non-AI (`pattern_miner`)** serta **Cloud Collaboration Allowlist** (`cloud_collab_allowlist`) untuk penutupan False Positive hemat kuota API, menjalankan analisis AI (Gemini) yang dikontrol beserta rotasi `GEMINI_API_KEY` tersembunyi & live model/quota probe, mengirim notifikasi **Telegram 4-Topics (`TELEGRAM_TOPIC_*`)** yang aman, serta menyajikan **SIEM Web Dashboard lokal (`127.0.0.1:8765`)**.
 
 ## Komponen utama
 
@@ -14,8 +14,8 @@ SOC Automation (**v0.6.0** · `epoch: 2` · *Gemini · Antigravity Edition* · *
 - Gemini sebagai analis fallback atas JSON yang sudah lolos privacy gate, dilengkapi `gemini_key_manager.py` untuk rotasi key `0600` atomik dan probe kesiapan model live.
 - SQLite sebagai lease, retry, cooldown, completion, dan idempotency store.
 - SocMaster dan worker blue/green pada sesi `tmux` `soc-antigravity` sebagai runtime berdaya pulih.
-- **Modular 7-Hub Control TUI `0.6.0` (`soc_automation/tui/`)** dengan *Persistent Telemetry Header*, **All-in-One Config Center (`0600`)**, *Error Inspector + Sanitized `clip.exe` Copy*, *Storage Lifecycle*, serta generator shortcut Windows `scripts/install_windows_launcher.ps1`.
-- Status Web Viewer (`127.0.0.1:8765`) sebagai read-only visibility plane lokal, serta portal resmi GitHub Pages (`https://christiandimasvidillah.github.io/soc-automation-docs/`) untuk dokumentasi operasional dwibahasa.
+- **Anti-Lag Split-Pane 7-Hub Control TUI `0.8.0` (`soc_automation/tui/`)** dengan *Persistent Telemetry Header* (`TUI v0.8.0 | Runtime v...`), cache TTL `7.5s`, **All-in-One Config Center (`0600`)**, *Error Inspector + Sanitized `clip.exe` Copy*, *Storage Lifecycle*, stdlib `.env` fallback tanpa `python-dotenv`, serta generator shortcut Windows `scripts/install_windows_launcher.ps1`.
+- **SIEM Web Dashboard Lokal (`127.0.0.1:8765`)** bertema gelap Antigravity (KPI, grafik SVG, status Zone A/A-Q/B Vault, insiden tersanitasi, panel error/warning, strictly read-only) dan portal resmi GitHub Pages (`https://christiandimasvidillah.github.io/soc-automation-docs/`).
 
 ## Hasil akhir per tiket
 

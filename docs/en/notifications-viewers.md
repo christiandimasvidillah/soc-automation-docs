@@ -8,9 +8,9 @@ Telegram receives ticket metadata (`[SOC Automation]` with dynamic `JIRA_PROJECT
 - **`MANUAL REVIEW REQUIRED`**: Serves as the sole channel delivering the analysis summary to SOC analysts, while the Jira Analysis Result custom field is intentionally left untouched and the ticket remains in `Waiting for User Confirmation`. Any IP addresses, emails, URLs, sanitizer tokens, or secret-like blobs are redacted or withheld fail-closed prior to Telegram delivery.
 - **Intake-only**: Explicitly notes that SIEM retrieval and AI analysis were disabled by the active profile.
 
-## Status Web Viewer
+## Local SIEM Web Dashboard (`http://127.0.0.1:8765`)
 
-Exposes Workers, Feature & AI Health, Service Health, live Ticket Processing, Timeline, History, and Safety on `http://127.0.0.1:8765` (strict read-only, **Gemini · Antigravity Edition** · *Architected by Dimas Vidillah Christian*) without raw SIEM payloads, prompts, tokens, or secrets.
+Renders a dark-theme Antigravity web dashboard (*strict read-only*, strictly bound to **`127.0.0.1:8765`**, rejecting `0.0.0.0`, **Gemini · Antigravity Edition** · *Architected by Dimas Vidillah Christian*): KPI cards & client-side SVG charts (volume, severity, Playbook/Allowlist/AI FP vs Manual Review ratios), Workers & Zone A/A-Q/B Privacy Vault hygiene, searchable sanitized incident history (`/api/incidents`), recent sanitized error/warning inspector (`/api/alerts`), and live pipeline/history. Never exposes raw SIEM payloads, prompts, tokens, or PII. Managed via `socctl.py dashboard {start,stop,status,open}`, Hub `[1]`, or the **`[W]`** shortcut.
 
 ## Official Documentation Portal (GitHub Pages)
 

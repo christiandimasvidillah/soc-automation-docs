@@ -1,8 +1,8 @@
-# Referensi Lengkap TUI 7-Hub (v0.6.0 · Gemini · Antigravity Edition)
+# Referensi Lengkap TUI 7-Hub (v0.8.0 · Gemini · Antigravity Edition)
 
-## Arsitektur Modular, Header Telemetri & Entri Kompatibel
+## Arsitektur Modular, Anti-Lag Split-Pane & Entri Kompatibel
 
-Sejak **`v0.6.0`**, antarmuka terminal dimodularisasi ke `soc_automation/tui/` (`theme.py`, `header_bar.py`, `config_center.py`, `inspector.py`, `storage_lifecycle.py`, `hubs.py`, `app.py`) dengan `src/manager/soc_control_tui.py` sebagai entrypoint tipis kompatibel (`soc-tui`). **Persistent Telemetry Header Bar** (3 baris teratas) menampilkan versi terpadu, arsitek `Dimas Vidillah Christian`, status runtime/slot & `InFlight`, mode operasi (`FULL_AUTOMATION` / `IDLE_NON_MUTATING`), fingerprint key Gemini (`fp=...`), status kebersihan brankas `Zone A` (`0 raw (CLEAN)`), dan lencana `ERR`/`WARN`/`FAIL`.
+Sejak **`v0.6.0`** dan ditingkatkan di **`v0.8.0`**, antarmuka terminal dimodularisasi ke `soc_automation/tui/` (`theme.py`, `header_bar.py`, `config_center.py`, `inspector.py`, `storage_lifecycle.py`, `hubs.py`, `app.py`) dengan `src/manager/soc_control_tui.py` sebagai entrypoint tipis kompatibel (`soc-tui`) yang dilengkapi **stdlib `.env` graceful fallback** agar tetap bisa dijalankan lewat `/usr/bin/python3` sistem tanpa `python-dotenv`. **Persistent Telemetry Header Bar** menggunakan cache TTL `7.5 detik` (refresh paksa via `[R]`) serta rendering `erase() + noutrefresh()/doupdate()` (<10 ms), menampilkan pemisahan eksplisit `TUI v0.8.0 | Runtime v...`, arsitek `Dimas Vidillah Christian`, status runtime/slot & `InFlight`, mode operasi, fingerprint key Gemini (`fp=...`), status kebersihan brankas `Zone A`, dan lencana `ERR`/`WARN`/`FAIL`. Menu utama memakai tata letak **Split-Pane dua kolom** (daftar 7-Hub di kiri, pratinjau status & sub-menu di kanan) yang otomatis nonaktif pada mode **Plain-Text (`[T]`)**, serta memiliki tombol cepat footer yang sinkron 100% (`1-7`, `E`, `C`, `W`, `P`, `F`, `T`, `R`, `H`, `0/Q`).
 
 ## Susunan 7 Hub Utama (Bebas Duplikasi)
 
@@ -19,6 +19,11 @@ Sejak **`v0.6.0`**, antarmuka terminal dimodularisasi ke `soc_automation/tui/` (
 ```bash
 python3 manager/socctl.py --root ~/SOC-Automation config status
 python3 manager/socctl.py --root ~/SOC-Automation config test --target all
+python3 manager/socctl.py --root ~/SOC-Automation dashboard start
+python3 manager/socctl.py --root ~/SOC-Automation dashboard status
+python3 manager/socctl.py --root ~/SOC-Automation dashboard stop
+python3 manager/socctl.py --root ~/SOC-Automation playbook mine-patterns --source-dir ~/SOC-Automation/shared/audit_logs/sanitized --dry-run
+python3 manager/socctl.py --root ~/SOC-Automation playbook recommend --synthetic
 python3 manager/socctl.py --root ~/SOC-Automation diagnostics summary
 python3 manager/socctl.py --root ~/SOC-Automation diagnostics bundle --copy
 python3 manager/socctl.py --root ~/SOC-Automation lifecycle preview

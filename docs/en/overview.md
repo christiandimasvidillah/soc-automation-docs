@@ -2,7 +2,7 @@
 
 ## Purpose
 
-SOC Automation (**v0.6.0** · `epoch: 2` · *Gemini · Antigravity Edition* · *Architected by Dimas Vidillah Christian*) accelerates Jira ticket intake and triage, retrieves SIEM alert evidence, enforces deterministic **Zero-Standing-Raw** privacy sanitization, evaluates the **Automated Playbook Engine** and **Cloud Collaboration Allowlist** (`cloud_collab_allowlist`) for token-saving False Positive finalization, runs controlled Gemini AI fallback analysis with hidden-input `GEMINI_API_KEY` rotation and live model/quota readiness probes, dispatches privacy-safe topic-routed Telegram notifications (`TELEGRAM_TOPIC_*`), and executes policy-bounded Auto-FP.
+SOC Automation (**v0.8.0** · `epoch: 2` · *Gemini · Antigravity Edition* · *Architected by Dimas Vidillah Christian*) accelerates Jira ticket intake and triage, retrieves SIEM alert evidence, enforces deterministic **Zero-Standing-Raw** privacy sanitization, evaluates the **100% Non-AI Deterministic Playbook Engine (`pattern_miner`)** and **Cloud Collaboration Allowlist** (`cloud_collab_allowlist`) for quota-saving False Positive finalization, runs controlled Gemini AI fallback analysis with hidden-input `GEMINI_API_KEY` rotation and live model/quota readiness probes, dispatches privacy-safe **4-Topic Telegram** notifications (`TELEGRAM_TOPIC_*`), and renders a localhost-only **SIEM Web Dashboard (`127.0.0.1:8765`)**.
 
 ## Core components
 
@@ -14,8 +14,8 @@ SOC Automation (**v0.6.0** · `epoch: 2` · *Gemini · Antigravity Edition* · *
 - Gemini cloud analysis as fallback after privacy approval, paired with `gemini_key_manager.py` for atomic `0600` key rotation and live model readiness probing.
 - SQLite for leases, retries, cooldowns, completion tracking, and idempotency.
 - SocMaster blue/green worker supervision inside the `soc-antigravity` `tmux` session.
-- **Modular 7-Hub Control TUI `0.6.0` (`soc_automation/tui/`)** with Persistent Telemetry Header Bar, **All-in-One Config Center (`0600`)**, *Error Inspector + Sanitized `clip.exe` Copy*, *Storage Lifecycle*, and Windows Native Launcher (`scripts/install_windows_launcher.ps1`).
-- Status Web Viewer (`127.0.0.1:8765`) as a localhost-only read-only status plane, paired with official bilingual documentation on GitHub Pages (`https://christiandimasvidillah.github.io/soc-automation-docs/`).
+- **Anti-Lag Split-Pane 7-Hub Control TUI `0.8.0` (`soc_automation/tui/`)** with Persistent Telemetry Header Bar (`TUI v0.8.0 | Runtime v...`), `7.5s` TTL cache, **All-in-One Config Center (`0600`)**, *Error Inspector + Sanitized `clip.exe` Copy*, *Storage Lifecycle*, stdlib `.env` fallback without `python-dotenv`, and Windows Native Launcher (`scripts/install_windows_launcher.ps1`).
+- **Local SIEM Web Dashboard (`127.0.0.1:8765`)** featuring Antigravity dark theme (KPIs, SVG charts, Zone A/A-Q/B Vault hygiene, sanitized incidents, error/warning panel, strictly read-only), paired with official bilingual documentation on GitHub Pages (`https://christiandimasvidillah.github.io/soc-automation-docs/`).
 
 ## Per-ticket outcomes
 

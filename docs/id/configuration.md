@@ -4,9 +4,9 @@
 
 Kelompok konfigurasi mencakup `JIRA_DOMAIN`, `JIRA_PROJECT_KEY`, `JIRA_EMAIL`, `JIRA_API_TOKEN`, `JIRA_ACCOUNT_ID`, `SIEM_API_BASE_URL`, `ELASTIC_API_KEY`, `GEMINI_API_KEY`, `HASH_SECRET_KEY`, `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`, Local AI provider/model/endpoint, polling interval, worker count, timeout, dan policy feature. Mulai **`v0.4.0`**, seluruh domain organisasi dan proyek (`JIRA_DOMAIN`, `JIRA_PROJECT_KEY`, dan `SIEM_API_BASE_URL`) bersifat **wajib (`get_required_env`) tanpa fallback ter-hardcode**, sehingga kode sumber bebas dari identitas organisasi internal. Nilai secret tidak pernah ditampilkan di dashboard; cukup `CONFIGURED` atau `MISSING`.
 
-File `shared/.env` dimuat secara **otoritatif** (`override=True`) di atas environment proses warisan (`shell`, `tmux`, maupun `systemd --user`), serta dipantau secara dinamis (`resolve_live_gemini_api_key()`) sehingga pembaruan `GEMINI_API_KEY` langsung diterapkan ulang pada client Gemini dan mereset cache rotasi model tanpa risiko *stale credential*.
+File `shared/.env` dimuat secara **otoritatif** (`override=True`) di atas environment proses warisan (`shell`, `tmux`, maupun `systemd --user`), serta dipantau secara dinamis (`resolve_live_gemini_api_key()`) sehingga pembaruan `GEMINI_API_KEY` langsung diterapkan ulang pada client Gemini dan mereset cache rotasi model tanpa risiko *stale credential*. Mulai **`v0.8.0`**, `config.py` juga menyediakan **stdlib `.env` graceful fallback** agar TUI tetap dapat diluncurkan dengan `/usr/bin/python3` sistem tanpa `python-dotenv`.
 
-## All-in-One Configuration Center (`.env` Safe Editor `0600` — v0.6.0)
+## All-in-One Configuration Center (`.env` Safe Editor `0600` — v0.8.0)
 
 Melalui **Hub `[3] All-in-One Config & Gemini AI Center`** di TUI atau `socctl.py config {status,set,test}`, operator dapat mengelola seluruh variabel secara aman tanpa membuka `shared/.env`:
 

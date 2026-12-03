@@ -1,8 +1,8 @@
 # SOC Automation — Complete Operations Manual
 
-> **Primary language:** Indonesian (full English parity) · **Documentation version:** 0.6.0 (`epoch: 2` · Pre-release toward `1.0.0`) · **Edition:** *Gemini · Antigravity Edition* · **Architect:** *Dimas Vidillah Christian* (epoch-compatible with stable baseline `5.33.3`).
+> **Primary language:** Indonesian (full English parity) · **Documentation version:** 0.8.0 (`epoch: 2` · Pre-release toward `1.0.0`) · **Edition:** *Gemini · Antigravity Edition* · **Architect:** *Dimas Vidillah Christian* (epoch-compatible with stable baseline `5.33.3`).
 
-This official manual is published on GitHub Pages (`https://christiandimasvidillah.github.io/soc-automation-docs/`) as the authoritative operational reference for SOC Automation: initial deployment, **All-in-One Configuration Center (`0600`)**, **Modular 7-Hub TUI `0.6.0`** (Persistent Telemetry Header, Sanitized Error Inspector, Plain-Text mode, `clip.exe` Troubleshooting Bundle Copy), **Windows Native Launcher**, **Storage Lifecycle**, Zero-Standing-Raw Privacy Vault, Local AI, Automated Playbook Engine, Gemini, Telegram forum topic routing (`TELEGRAM_TOPIC_*`), Auto-FP, blue/green supervision (`soc-antigravity`), Status Web Viewer (`127.0.0.1:8765`), and version history.
+This official manual is published on GitHub Pages (`https://christiandimasvidillah.github.io/soc-automation-docs/`) as the authoritative operational reference for SOC Automation: initial deployment, **All-in-One Configuration Center (`0600`)**, **Anti-Lag Split-Pane 7-Hub TUI `0.8.0`** (`7.5s` TTL cache, `erase()+noutrefresh()/doupdate()`, explicit `TUI v0.8.0 | Runtime v...` header, Plain-Text mode `[T]`, Sanitized Copy `[C]`, and stdlib `.env` fallback), **Local SIEM Web Dashboard (`127.0.0.1:8765`)**, **100% Non-AI Playbook Pattern Miner**, **Telegram 4-Topics (`TELEGRAM_TOPIC_*`)**, Zero-Standing-Raw Privacy Vault, Local AI, Gemini, Auto-FP, blue/green supervision (`soc-antigravity`), and version history.
 
 ## Learning path
 

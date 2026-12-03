@@ -8,9 +8,9 @@ Telegram menerima metadata tiket (`[SOC Automation]` dengan project key dinamis 
 - **`MANUAL REVIEW REQUIRED`**: Menjadi satu-satunya kanal pengiriman ringkasan hasil analisis ke analis SOC karena custom field Analysis Result di Jira sengaja tidak ditulis/diubah agar tiket di `Waiting for User Confirmation` tetap bersih. Seluruh alamat IP, email, URL internal, token placeholder sanitizer, maupun pola rahasia disanitasi/ditahan secara fail-closed sebelum dikirim ke Telegram.
 - **Intake-only**: Menyatakan secara eksplisit bahwa pengambilan SIEM dan analisis AI dinonaktifkan oleh profil aktif.
 
-## Status Web Viewer
+## SIEM Web Dashboard Lokal (`http://127.0.0.1:8765`)
 
-Menampilkan Workers, Feature & AI Health, Service Health, Ticket Processing, Timeline, History, dan Safety di `http://127.0.0.1:8765` (strict read-only, identitas **Gemini · Antigravity Edition** · *Architected by Dimas Vidillah Christian*). Tidak pernah menampilkan raw SIEM, prompt, token, atau secret.
+Menampilkan dashboard tema gelap Antigravity (*strict read-only*, bind ketat ke **`127.0.0.1:8765`**, menolak `0.0.0.0`, identitas **Gemini · Antigravity Edition** · *Architected by Dimas Vidillah Christian*): ringkasan KPI & grafik SVG insiden (volume, severity, rasio False Positive Playbook/Allowlist/AI vs Manual Review), status Workers & Zone A/A-Q/B Privacy Vault, riwayat insiden tersanitasi (`/api/incidents`), panel error/warning terbaru (`/api/alerts`), serta live pipeline & history. Tidak pernah menampilkan raw SIEM, prompt, token, atau PII. Dapat dikontrol melalui `socctl.py dashboard {start,stop,status,open}`, Hub `[1]` TUI, atau pintasan **`[W]`**.
 
 ## Portal Dokumentasi Resmi (GitHub Pages)
 

@@ -1,9 +1,9 @@
 # Instalasi Automation (Linux/WSL & Windows Native Launcher)
 
 ## Instalasi WSL / Linux
-Gunakan installer portabel `SOC-Automation-v0.6.0-FULL-INSTALL.zip` (`python3 install.py --root ~/SOC-Automation`) dan lengkapi `shared/.env` berizin `0600` melalui TUI Hub `[3]` (*All-in-One Config Center*).
+Gunakan installer portabel `SOC-Automation-v0.8.0-FULL-INSTALL.zip` (`python3 install.py --root ~/SOC-Automation`) dan lengkapi `shared/.env` berizin `0600` melalui TUI Hub `[3]` (*All-in-One Config Center*).
 
-## Windows Native Launcher (`v0.6.0`)
+## Windows Native Launcher (`v0.8.0`)
 Untuk pengguna Windows Terminal + WSL2, jalankan generator shortcut lokal berikut dari Windows PowerShell agar `soc-tui` dapat dibuka lewat klik dua kali dengan ikon khusus dari Desktop maupun Start Menu (`wt.exe -> wsl.exe -> soc-tui`):
 
 ```powershell

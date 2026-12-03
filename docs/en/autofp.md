@@ -13,6 +13,7 @@ Starting in Release **5.32.0** (*Gemini · Antigravity Upgrade*), the ticket pip
   5. Only when every `all_of` condition holds, `confidence_score >= min_confidence` (default `0.90`, hard floor `0.80`), and the generated verdict passes `validate_analysis_result()`, `sanitize_ai_output()`, and `_classify_fp_decision()`, Gemini is bypassed (`TOKEN_SAVING_PLAYBOOK_MATCH`), `FALSE POSITIVE:` is written to Jira Analysis Result, the ticket transitions `False Incident → Done`, and the SIEM alert is closed.
 - **Non-Qualifying Alerts**: If unmatched, low-confidence, or blocked, the ticket is never forced to `False Incident`/`Done` and stays in `Waiting for User Confirmation` whenever the final outcome is `MANUAL REVIEW REQUIRED`.
 - **Atomic Storage & Candidate Generation**: Stored in `shared/playbooks/playbooks.json` via `fcntl.flock` + atomic replace (`0600`), audited in `shared/audit_logs/playbook_changes.jsonl` and `playbook_executions.jsonl`. Candidate generation mines stable technical fields strictly from `*_sanitized.json` files and stores rules as inactive `CANDIDATE` (`enabled=false`) entries until explicitly approved.
+- **100% Non-AI Deterministic Pattern Miner (`v0.8.0` · `soc_automation/playbooks/pattern_miner.py`)**: Performs zero-LLM recurring pattern mining and deterministic handling recommendations (`socctl.py playbook mine-patterns` / `recommend`) from Zone B `*_sanitized.json` signatures, local risk signals, and validated dispositions (`STATUS_ASSIGNEE_CONFIRMED`), preserving every fail-closed safety gate.
 
 ## SMB evidence
 
