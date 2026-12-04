@@ -1,5 +1,8 @@
 # Version History
 
+## 1.0.1 — Gemini · Antigravity Edition (GA Patch · Privacy Hardening & Jira/Telegram Formatting)
+Hardens privacy sanitization for positional password arguments in `net user` commands (`process.command_line` and `process.args`) while preserving read-only PAM checks and `/domain` flags, cleans Jira `Analysis Result` formatting for Playbook and Shared Allowlist closures to record concise technical rationales without internal IDs or reason codes, adds distinct headers and explicit `Source` labels on Telegram notifications (`AI Analysis (Gemini)`, `Playbook (Non-AI)`, `Shared Allowlist (Non-AI)`), and synchronizes unified `1.0.1` (`epoch: 2`) metadata across runtime, `socctl.py`, and the Web SIEM Console.
+
 ## 1.0.0 — Gemini · Antigravity Edition (General Availability · Epoch 2 Unified Release)
 Finalizes the **General Availability (`v1.0.0`, `epoch: 2`)** milestone by reversing `viewer_static` directory lookup precedence in `soc_viewer.py` to always prioritize `Path(__file__).resolve().parent / "viewer_static"` before falling back to `SOC_ROOT/current/viewer_static`, standardizing the Web SIEM Console left-rail footer label to **`Console v1.0.0 | Runtime ...`** (with `console_version` on `/api/overview`), adding `test_v100_ga_clean_install_and_upgrade.py` (verifying static precedence, clean-install layout, `v5.33.3` -> `v1.0.0` upgrade, `0600` `.env` permissions, `/usr/bin/python3` execution without virtualenv, and 0 disk writes across all `GET` endpoints), and publishing complete bilingual `v0.0.1` -> `v1.0.0` GA architecture notes plus `v5.33.3` -> `v1.0.0` upgrade guidance.
 

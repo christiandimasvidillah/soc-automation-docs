@@ -2,7 +2,7 @@
 
 ## Tujuan
 
-SOC Automation (**v1.0.0** · `epoch: 2` · *General Availability / GA* · *Gemini · Antigravity Edition* · *Architected by Dimas Vidillah Christian*) mempercepat intake dan triage tiket Jira, menghubungkan alert SIEM, membersihkan data sensitif melalui brankas **Zero-Standing-Raw**, mengevaluasi **Playbook Engine 100% Non-AI (`pattern_miner`)** serta **Cloud Collaboration Allowlist** (`cloud_collab_allowlist`) untuk penutupan False Positive hemat kuota API, menjalankan analisis AI (Gemini) yang dikontrol beserta rotasi `GEMINI_API_KEY` tersembunyi & live model/quota probe, mengirim notifikasi **Telegram 4-Topics (`TELEGRAM_TOPIC_*`)** yang aman, serta menyajikan **SIEM Security Operations Console lokal (`127.0.0.1:8765`, pure read-only)**.
+SOC Automation (**v1.0.1** · `epoch: 2` · *General Availability / GA* · *Gemini · Antigravity Edition* · *Architected by Dimas Vidillah Christian*) mempercepat intake dan triage tiket Jira, menghubungkan alert SIEM, membersihkan data sensitif melalui brankas **Zero-Standing-Raw**, mengevaluasi **Playbook Engine 100% Non-AI (`pattern_miner`)** serta **Cloud Collaboration Allowlist** (`cloud_collab_allowlist`) untuk penutupan False Positive hemat kuota API, menjalankan analisis AI (Gemini) yang dikontrol beserta rotasi `GEMINI_API_KEY` tersembunyi & live model/quota probe, mengirim notifikasi **Telegram 4-Topics (`TELEGRAM_TOPIC_*`)** yang aman, serta menyajikan **SIEM Security Operations Console lokal (`127.0.0.1:8765`, pure read-only)**.
 
 ## Komponen utama
 
@@ -14,8 +14,8 @@ SOC Automation (**v1.0.0** · `epoch: 2` · *General Availability / GA* · *Gemi
 - Gemini sebagai analis fallback atas JSON yang sudah lolos privacy gate, dilengkapi `gemini_key_manager.py` untuk rotasi key `0600` atomik dan probe kesiapan model live.
 - SQLite sebagai lease, retry, cooldown, completion, dan idempotency store.
 - SocMaster dan worker blue/green pada sesi `tmux` `soc-antigravity` sebagai runtime berdaya pulih.
-- **Anti-Lag Split-Pane 7-Hub Control TUI `1.0.0` (`soc_automation/tui/`)** dengan *Persistent Telemetry Header* (`TUI v1.0.0 | Runtime v...`), cache TTL `7.5s`, **All-in-One Config Center (`0600`)**, *Error Inspector + Sanitized `clip.exe` Copy*, *Storage Lifecycle*, stdlib `.env` fallback tanpa `python-dotenv`, serta generator shortcut Windows `scripts/install_windows_launcher.ps1`.
-- **SIEM Security Operations Console Lokal (`127.0.0.1:8765`)** bertema obsidian gelap (*full-viewport* 6 view dengan *Left Rail* berlabel `Console v1.0.0 | Runtime ...`, resolusi `viewer_static` lokal-pertama, *Global Query/Time Bar*, grafik SVG 12-kolom, tabel ber-pagination `15/25/50`, *Right Flyout Inspector*, strictly read-only `0-write` ke `SOC_ROOT`) dan portal resmi GitHub Pages (`https://christiandimasvidillah.github.io/soc-automation-docs/`).
+- **Anti-Lag Split-Pane 7-Hub Control TUI `1.0.1` (`soc_automation/tui/`)** dengan *Persistent Telemetry Header* (`TUI v1.0.1 | Runtime v...`), cache TTL `7.5s`, **All-in-One Config Center (`0600`)**, *Error Inspector + Sanitized `clip.exe` Copy*, *Storage Lifecycle*, stdlib `.env` fallback tanpa `python-dotenv`, serta generator shortcut Windows `scripts/install_windows_launcher.ps1`.
+- **SIEM Security Operations Console Lokal (`127.0.0.1:8765`)** bertema obsidian gelap (*full-viewport* 6 view dengan *Left Rail* berlabel `Console v1.0.1 | Runtime ...`, resolusi `viewer_static` lokal-pertama, *Global Query/Time Bar*, grafik SVG 12-kolom, tabel ber-pagination `15/25/50`, *Right Flyout Inspector*, strictly read-only `0-write` ke `SOC_ROOT`) dan portal resmi GitHub Pages (`https://christiandimasvidillah.github.io/soc-automation-docs/`).
 
 ## Hasil akhir per tiket
 

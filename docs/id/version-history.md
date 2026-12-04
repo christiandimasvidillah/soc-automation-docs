@@ -1,5 +1,8 @@
 # Riwayat Versi
 
+## 1.0.1 — Gemini · Antigravity Edition (GA Patch · Privacy Hardening & Jira/Telegram Formatting)
+Memperkuat sanitasi privasi argumen password posisional pada perintah `net user` (`process.command_line` dan `process.args`) dengan tetap mempertahankan pemeriksaan PAM *read-only* dan flag `/domain`, membersihkan format field `Analysis Result` Jira pada penutupan Playbook dan Shared Allowlist agar hanya memuat alasan teknis bersih tanpa ID/reason code internal, menambahkan header serta baris `Source` eksplisit pada notifikasi Telegram (`AI Analysis (Gemini)`, `Playbook (Non-AI)`, `Shared Allowlist (Non-AI)`), serta menyelaraskan versi terpadu `1.0.1` (`epoch: 2`) pada runtime, `socctl.py`, dan Web SIEM Console.
+
 ## 1.0.0 — Gemini · Antigravity Edition (General Availability · Epoch 2 Unified Release)
 Merampungkan rilis **General Availability (`v1.0.0`, `epoch: 2`)** dengan membalik prioritas resolusi `viewer_static` di `soc_viewer.py` agar selalu memprioritaskan `Path(__file__).resolve().parent / "viewer_static"` sebelum *fallback* ke `SOC_ROOT/current/viewer_static`, menyeragamkan label kaki sidebar konsol Web SIEM menjadi **`Console v1.0.0 | Runtime ...`** (berikut field `console_version` pada `/api/overview`), menambahkan test integrasi *sandbox* otomatis (`test_v100_ga_clean_install_and_upgrade.py` untuk *clean-install*, upgrade lintas-*epoch* `v5.33.3` -> `v1.0.0`, izin `.env` `0600`, eksekusi `/usr/bin/python3` tanpa virtualenv, dan 0 *disk-write* seluruh endpoint `GET`), serta menerbitkan catatan rilis arsitektur lengkap `v0.0.1` -> `v1.0.0` GA dan panduan upgrade `v5.33.3` -> `v1.0.0`.
 
