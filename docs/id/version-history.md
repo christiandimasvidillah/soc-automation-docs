@@ -1,5 +1,8 @@
 # Riwayat Versi
 
+## 1.0.2 — Gemini · Antigravity Edition (GA Patch · Model Telemetry & Web Analytics)
+Memperluas rotasi fallback Gemini bawaan menjadi 19 model teks aktif dengan pelacakan model per-thread (`threading.local()`), menampilkan nama model Gemini aktif pada baris `Source` notifikasi Telegram (`AI Analysis (Gemini) · <model>`), menambahkan endpoint *read-only* `/api/ai-models` beserta panel **Gemini Model Output Analytics** (*dropdown* pilih model, KPI, grafik SVG, dan tabel alert per model) pada Web SIEM Console, serta memperbaiki deteksi `ERROR` palsu pada kategori sanitasi `EXCEPTION_ID`/`EXCEPTION_LIST_ID` di `inspector.py`.
+
 ## 1.0.1 — Gemini · Antigravity Edition (GA Patch · Privacy Hardening & Jira/Telegram Formatting)
 Memperkuat sanitasi privasi argumen password posisional pada perintah `net user` (`process.command_line` dan `process.args`) dengan tetap mempertahankan pemeriksaan PAM *read-only* dan flag `/domain`, membersihkan format field `Analysis Result` Jira pada penutupan Playbook dan Shared Allowlist agar hanya memuat alasan teknis bersih tanpa ID/reason code internal, menambahkan header serta baris `Source` eksplisit pada notifikasi Telegram (`AI Analysis (Gemini)`, `Playbook (Non-AI)`, `Shared Allowlist (Non-AI)`), serta menyelaraskan versi terpadu `1.0.1` (`epoch: 2`) pada runtime, `socctl.py`, dan Web SIEM Console.
 
