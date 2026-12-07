@@ -1,8 +1,8 @@
-# Referensi Lengkap TUI 7-Hub (v1.0.3 · Gemini · Antigravity Edition)
+# Referensi Lengkap TUI 7-Hub (v1.0.4 · Gemini · Antigravity Edition)
 
 ## Arsitektur Modular, Anti-Lag Split-Pane & Entri Kompatibel
 
-Sejak **`v0.6.0`** hingga **`v1.0.3` GA**, antarmuka terminal dimodularisasi ke `soc_automation/tui/` (`theme.py`, `header_bar.py`, `config_center.py`, `inspector.py`, `storage_lifecycle.py`, `hubs.py`, `app.py`) dengan `src/manager/soc_control_tui.py` sebagai entrypoint tipis kompatibel (`soc-tui`) yang dilengkapi **stdlib `.env` graceful fallback** agar tetap bisa dijalankan lewat `/usr/bin/python3` sistem tanpa `python-dotenv`. **Persistent Telemetry Header Bar** menggunakan cache TTL `7.5 detik` (refresh paksa via `[R]`) serta rendering `erase() + noutrefresh()/doupdate()` (<10 ms), menampilkan pemisahan eksplisit `TUI v1.0.3 | Runtime v...`, arsitek `Dimas Vidillah Christian`, status runtime/slot & `InFlight`, mode operasi, fingerprint key Gemini (`fp=...`), status kebersihan brankas `Zone A`, dan lencana `ERR`/`WARN`/`FAIL`. Menu utama memakai tata letak **Split-Pane dua kolom** (daftar 7-Hub di kiri, pratinjau status & sub-menu di kanan) yang otomatis nonaktif pada mode **Plain-Text (`[T]`)**, serta memiliki tombol cepat footer yang sinkron 100% (`1-7`, `E`, `C`, `W`, `P`, `F`, `T`, `R`, `H`, `0/Q`).
+Sejak **`v0.6.0`** hingga **`v1.0.4` GA**, antarmuka terminal dimodularisasi ke `soc_automation/tui/` (`theme.py`, `header_bar.py`, `config_center.py`, `inspector.py`, `storage_lifecycle.py`, `hubs.py`, `app.py`) dengan `src/manager/soc_control_tui.py` sebagai entrypoint tipis kompatibel (`soc-tui`) yang dilengkapi **stdlib `.env` graceful fallback** agar tetap bisa dijalankan lewat `/usr/bin/python3` sistem tanpa `python-dotenv`. **Persistent Telemetry Header Bar** menggunakan cache TTL `7.5 detik` (refresh paksa via `[R]`) serta rendering `erase() + noutrefresh()/doupdate()` (<10 ms), menampilkan pemisahan eksplisit `TUI v1.0.4 | Runtime v...`, arsitek `Dimas Vidillah Christian`, status runtime/slot & `InFlight`, mode operasi, fingerprint key Gemini (`fp=...`), status kebersihan brankas `Zone A`, dan lencana `ERR`/`WARN`/`FAIL`. Menu utama memakai tata letak **Split-Pane dua kolom** (daftar 7-Hub di kiri, pratinjau status & sub-menu di kanan) yang otomatis nonaktif pada mode **Plain-Text (`[T]`)**, serta memiliki tombol cepat footer yang sinkron 100% (`1-7`, `E`, `C`, `W`, `P`, `F`, `T`, `R`, `H`, `0/Q`).
 
 ## Susunan 7 Hub Utama (Bebas Duplikasi)
 
@@ -10,7 +10,7 @@ Sejak **`v0.6.0`** hingga **`v1.0.3` GA**, antarmuka terminal dimodularisasi ke 
 2. **`[2] Service & Operating Mode Control`** — Start All, Graceful Stop All, Restart Workers, **Idle / Non-Mutating Mode (`IDLE_NON_MUTATING` / `resume`)**, Feature & AI Dashboard, Operating Profiles, Feature Toggles, dan Start SocMaster di sesi `tmux` `soc-antigravity`.
 3. **`[3] All-in-One Config & Gemini AI Center`** — Editor atomik `0600` ke `shared/.env` (Jira, SIEM, Gemini + `HASH_SECRET_KEY`, Telegram + 4 `TELEGRAM_TOPIC_*`, `RAW_QUARANTINE_TTL_HOURS`, dan Storage Lifecycle) dengan *masked input*, **Test Connection** live, Gemini Key Rotation/Probe, Preflight, Local AI, dan VirusTotal.
 4. **`[4] Zero-Standing-Raw Privacy Vault`** — Status izin 3-Zona (`0700`/`0600`), penyapu yatim & TTL karantina `24 jam`, manajemen tiket terblokir `Zone A-Q` (*re-test*, *requeue*, *dismiss*, *restore*), serta uji regresi privasi.
-5. **`[5] Playbook, Auto-FP & Sanitized Audit Hub`** — Sanitized Audit Viewer (`Zone B & C` saja, mendukung `[T]` plain-text), **Automated Playbook Engine (`[P]`)**, `cloud_collab_allowlist`, Controlled Auto-FP, Background Auto-FP, Human Disposition Auto-Reconcile, Completed Reanalysis, dan SOC Learning Engine.
+5. **`[5] Playbook, Auto-FP & Sanitized Audit Hub`** — Sanitized Audit Viewer (`Zone B & C` saja, mendukung `[T]` plain-text), **Automated Playbook Engine (`[P]`)**, kontrol **Autonomous Non-AI Miner & Telegram Approval (`auto-mine` / `send-pending` / `soc-playbook-miner.service`)**, `cloud_collab_allowlist`, Controlled Auto-FP, Background Auto-FP, Human Disposition Auto-Reconcile, Completed Reanalysis, dan SOC Learning Engine.
 6. **`[6] Diagnostics & Qualification Gate`** — Runtime Health Center, Operational Alert History, System/SQLite Health, Maintenance Readiness Gate, Release Qualification Gate, Secret Scan & Safe Full Installer Verification, dan Log Viewer.
 7. **`[7] Release, Backup, Storage Lifecycle & Launcher`** — Deploy/Dry-run Patch & Manager Update, Rollback, Backup & Verify, **Storage Lifecycle Preview/Apply** (`MAX_BACKUP_ARCHIVES=5`, `.before-*` > 7 hari, kompresi `.jsonl.gz`, dan SQLite `wal_checkpoint(TRUNCATE)` + `incremental_vacuum`), Permissions `0700`/`0600`, panduan **Windows Native Launcher (`scripts/install_windows_launcher.ps1`)**, serta tautan GitHub Pages (`[H]`).
 
@@ -24,6 +24,11 @@ python3 manager/socctl.py --root ~/SOC-Automation dashboard status
 python3 manager/socctl.py --root ~/SOC-Automation dashboard stop
 python3 manager/socctl.py --root ~/SOC-Automation playbook mine-patterns --source-dir ~/SOC-Automation/shared/audit_logs/sanitized --dry-run
 python3 manager/socctl.py --root ~/SOC-Automation playbook recommend --synthetic
+python3 manager/socctl.py --root ~/SOC-Automation playbook auto-mine --dry-run
+python3 manager/socctl.py --root ~/SOC-Automation playbook approval-status
+python3 manager/socctl.py --root ~/SOC-Automation playbook send-pending
+python3 manager/socctl.py --root ~/SOC-Automation playbook unsuppress <playbook-id-or-fingerprint>
+python3 manager/socctl.py --root ~/SOC-Automation config set TELEGRAM_APPROVER_USER_IDS --value "<USER_ID>"
 python3 manager/socctl.py --root ~/SOC-Automation diagnostics summary
 python3 manager/socctl.py --root ~/SOC-Automation diagnostics bundle --copy
 python3 manager/socctl.py --root ~/SOC-Automation lifecycle preview
