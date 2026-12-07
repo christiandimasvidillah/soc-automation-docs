@@ -1,5 +1,8 @@
 # Riwayat Versi
 
+## 1.0.3 — Gemini · Antigravity Edition (GA Patch · Live Queue Hygiene & Reconciler Telemetry Fix)
+Membersihkan antrean **Live Ticket Processing** pada Web SIEM Console (`soc_viewer.py`) dengan penyaringan stage/status terminal serta *dead-PID guard* secara *strictly read-only* (`0-write`) dan menyelaraskan `active_in_flight`, memperbaiki *forwarding* argumen `emit_ticket_event()` pada `human_analysis_reconciler.py` agar rekonsiliasi `COMPLETED` menimpa *live state* lama, memisahkan eviksi *live state* dari retensi audit `FAILED` 30 hari di `runtime_events.py` dan `ticket_history_retention.py`, serta memindahkan atribut `style=` inline pada `viewer_static/index.html` ke `viewer_static/app.css` demi kepatuhan CSP penuh.
+
 ## 1.0.2 — Gemini · Antigravity Edition (GA Patch · Model Telemetry & Web Analytics)
 Memperluas rotasi fallback Gemini bawaan menjadi 19 model teks aktif dengan pelacakan model per-thread (`threading.local()`), menampilkan nama model Gemini aktif pada baris `Source` notifikasi Telegram (`AI Analysis (Gemini) · <model>`), menambahkan endpoint *read-only* `/api/ai-models` beserta panel **Gemini Model Output Analytics** (*dropdown* pilih model, KPI, grafik SVG, dan tabel alert per model) pada Web SIEM Console, serta memperbaiki deteksi `ERROR` palsu pada kategori sanitasi `EXCEPTION_ID`/`EXCEPTION_LIST_ID` di `inspector.py`.
 
