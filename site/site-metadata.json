@@ -17,6 +17,9 @@
   "full_installer_acceptance": "PASS",
   "default_root_acceptance": "PASS",
   "custom_root_acceptance": "PASS",
-  "edition": "Gemini \u00b7 Antigravity Edition",
-  "epoch": 2
+  "edition": "Gemini · Antigravity Edition",
+  "epoch": 2,
+  "theme": "visual-upgrade-v3-antigravity",
+  "pages": 44,
+  "generated_at": "2026-12-08T23:40:47.933530+00:00"
 }

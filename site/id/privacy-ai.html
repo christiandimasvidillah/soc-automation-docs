@@ -1,4 +1,96 @@
-<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Privacy Ai"><title>Privacy Ai - SOC Automation Platform</title><link rel="stylesheet" href="../assets/docs.css"></head><body><header class="site-header"><button class="mobile-menu" data-menu-toggle aria-label="Toggle navigation">Menu</button><a class="brand" href="../index.html"><span class="brand-mark">SO</span><span>SOC Automation Platform</span></a><div class="header-actions"><span class="status-badge">latest - Runtime v1.0.8 - TUI v1.0.8</span><a class="header-link" href="../en/privacy-ai.html">English</a><a class="header-link portfolio-link" href="../index.html">Portofolio</a><a class="header-link" href="https://github.com/christiandimasvidillah/soc-automation-releases/releases/latest">Download</a></div></header><div class="docs-shell"><aside class="sidebar"><p class="sidebar-title">Dokumentasi operasional</p><a href="index.html">Beranda</a><a href="overview.html">Ikhtisar</a><a href="architecture.html">Arsitektur</a><a href="installation.html">Instalasi</a><a href="configuration.html">Konfigurasi</a><a href="tui-reference.html">Referensi TUI</a><a href="feature-ai.html">Feature dan AI</a><a href="privacy-ai.html">Privacy dan AI</a><a href="jira-siem.html">Jira dan SIEM</a><a href="autofp.html">Auto-FP</a><a href="notifications-viewers.html">Notifikasi dan Viewer</a><a href="operations.html">Operasi Harian</a><a href="update-backup-rollback.html">Update dan Rollback</a><a href="runbooks.html">Runbook</a><a href="troubleshooting.html">Troubleshooting</a><a href="security.html">Keamanan</a><a href="validation.html">Validasi</a><a href="known-issues.html">Known Issues</a><a href="version-history.html">Riwayat Versi</a></aside><div class="content-wrap"><article class="article"><div class="article-header"><h1>Privacy Ai</h1><div class="article-meta"><span class="meta-chip">Runtime v1.0.8</span><span class="meta-chip">Manager/TUI v1.0.8</span><span class="meta-chip">Bahasa Indonesia</span></div></div><h1 id="privacy-local-ai-dan-gemini">Privacy, Local AI, dan Gemini</h1>
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy, Local AI, dan Gemini — SOC Automation Platform v1.0.8</title>
+  <link rel="stylesheet" href="../assets/docs.css">
+</head>
+<body data-base="../">
+
+<div id="scroll-progress" class="scroll-progress"></div>
+<header class="topbar">
+  <div style="display:flex;align-items:center;gap:10px;">
+ <button id="mobile-menu-btn" class="mobile-menu-btn" type="button">Menu</button>
+ <a class="brand" href="../index.html">
+   <span class="brand-mark">SO</span>
+   <span>SOC Automation Platform</span>
+ </a>
+  </div>
+  <nav class="nav-center" aria-label="Primary">
+ <a class="nav-link" href="../index.html">Home</a>
+ <a class="nav-link" href="../id/overview.html">Overview</a>
+ <a class="nav-link" href="../id/architecture.html">Architecture</a>
+ <a class="nav-link" href="../id/tui-reference.html">TUI &amp; CLI</a>
+ <a class="nav-link" href="https://github.com/christiandimasvidillah/soc-automation-releases/releases/latest" target="_blank" rel="noopener">Releases</a>
+  </nav>
+  <div class="nav-actions">
+ <button class="search-trigger" type="button" data-open-cmdk>
+   <span>Search</span>
+   <span class="kbd">Ctrl K</span>
+ </button>
+ <div class="lang-pill" aria-label="Language">
+   <a href="../id/privacy-ai.html" class="active">ID</a>
+   <a href="../en/privacy-ai.html" class="">EN</a>
+ </div>
+ <a class="version-pill" href="https://github.com/christiandimasvidillah/soc-automation-releases/releases/latest" target="_blank" rel="noopener">
+   <span class="dot-live"></span>
+   <span>v1.0.8</span>
+ </a>
+  </div>
+</header>
+
+<div class="docs-shell">
+  <aside id="docs-sidebar" class="sidebar" aria-label="Documentation Navigation">
+    <div class="nav-group">
+      <div class="nav-group-title">Mulai</div>
+      <a class="side-link" href="index.html">SOC Automation — Manual Operasional Lengkap</a>
+      <a class="side-link" href="overview.html">Gambaran Sistem</a>
+      <a class="side-link" href="architecture.html">Arsitektur dan Alur Kerja</a>
+      <a class="side-link" href="installation.html">Instalasi Automation (Linux/WSL &amp; Windows Native Launcher)</a>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-title">Operasional</div>
+      <a class="side-link" href="operations.html">Operasi Harian</a>
+      <a class="side-link" href="tui-reference.html">Referensi Lengkap TUI 7-Hub (v1.0.8 · Gemini · Antigravity Edition)</a>
+      <a class="side-link" href="notifications-viewers.html">Telegram, Status Viewer, dan Portal Dokumentasi</a>
+      <a class="side-link" href="runbooks.html">Runbook Operasional dan Gangguan</a>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-title">AI &amp; Playbook</div>
+      <a class="side-link" href="feature-ai.html">Feature dan AI Control Center</a>
+      <a class="side-link" href="autofp.html">Auto-FP, Playbook Engine, dan Manual Reconciliation</a>
+      <a class="side-link" href="jira-siem.html">Jira dan SIEM</a>
+      <a class="side-link active" href="privacy-ai.html">Privacy, Local AI, dan Gemini</a>
+      <a class="side-link" href="privacy.html">Privacy dan AI Safety</a>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-title">Keamanan &amp; Tata Kelola</div>
+      <a class="side-link" href="security.html">Keamanan dan Hardening</a>
+      <a class="side-link" href="configuration.html">Konfigurasi</a>
+      <a class="side-link" href="validation.html">Pengujian dan Acceptance</a>
+      <a class="side-link" href="maintenance.html">Update, Backup, Rollback, Maintenance</a>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-title">Siklus Rilis &amp; Dukungan</div>
+      <a class="side-link" href="update-backup-rollback.html">Update, Backup, dan Rollback</a>
+      <a class="side-link" href="diagnostics.html">Diagnostik dan Troubleshooting</a>
+      <a class="side-link" href="troubleshooting.html">Troubleshooting</a>
+      <a class="side-link" href="known-issues.html">Known Issues dan Batasan</a>
+      <a class="side-link" href="version-history.html">Riwayat Versi</a>
+    </div>
+  </aside>
+
+  <main class="doc-main">
+ <div class="doc-crumb">
+   <a href="../index.html">Home</a>
+   <span>/</span>
+   <a href="index.html">Docs (ID)</a>
+   <span>/</span>
+   <span>privacy-ai</span>
+ </div>
+ <article class="doc-article">
+   <h1 id="privacy-local-ai-dan-gemini">Privacy, Local AI, dan Gemini</h1>
 <h2 id="brankas-keamanan-3-zona-zero-standing-raw-vault-v020">Brankas Keamanan 3-Zona (<em>Zero-Standing-Raw Vault</em> — v0.2.0)</h2>
 <ul>
 <li><strong>Zone A (<code>shared/staging/raw_siem/</code>, <code>0700</code>)</strong>: Lease staging sementara <code>.lease-{ticket}-{pid}-{ns}.raw.json</code> dibuat atomik melalui <code>O_CREAT | O_EXCL | O_WRONLY | O_NOFOLLOW</code> berizin <code>0600</code>, dan langsung ditimpa nol serta dihapus (<code>0</code> detik) pada blok <code>try/finally</code>. Penyapu otomatis (<em>startup</em> &amp; berkala setiap <code>300 detik</code>) membersihkan lease yatim (<em>orphan crash sweep</em>).</li>
@@ -15,4 +107,46 @@
 <h2 id="output-privacy">Output privacy</h2>
 <p>Keluaran AI diperiksa untuk credential, token, private key, raw identifier, dan format keputusan. Hanya output aman yang boleh menuju Jira atau Telegram.</p>
 <h2 id="mode-off">Mode OFF</h2>
-<p>Gemini OFF tidak boleh dianggap error. Local AI OFF tetap mengizinkan deterministic sanitizer jika profile mengizinkan. SIEM OFF membuat privacy/AI not applicable.</p></article></div></div><footer class="site-footer">Designed, built, and maintained by Dimas Vidillah Christian</footer><script src="../assets/docs.js"></script></body></html>
+<p>Gemini OFF tidak boleh dianggap error. Local AI OFF tetap mengizinkan deterministic sanitizer jika profile mengizinkan. SIEM OFF membuat privacy/AI not applicable.</p>
+ </article>
+ <nav class="doc-pager" aria-label="Pagination">
+   <a class="pager-card" href="jira-siem.html"><span class="pager-dir">&larr; Sebelumnya</span><span class="pager-title">Jira dan SIEM</span></a>
+   <a class="pager-card next" href="privacy.html"><span class="pager-dir">Berikutnya &rarr;</span><span class="pager-title">Privacy dan AI Safety</span></a>
+ </nav>
+ <footer class="footer" style="margin-top:44px;padding:22px 0 0;">
+   <div class="footer-inner">
+     <span>SOC Automation Platform v1.0.8 · Dimas Vidillah Christian</span>
+     <a href="../en/privacy-ai.html">Switch to English</a>
+   </div>
+ </footer>
+  </main>
+
+  <aside class="toc-rail" aria-label="On this page">
+ <div class="toc-title">Di Halaman Ini</div>
+    <a class="toc-link lvl-2" href="#brankas-keamanan-3-zona-zero-standing-raw-vault-v020">Brankas Keamanan 3-Zona (Zero-Standing-Raw Vault — v0.2.0)</a>
+    <a class="toc-link lvl-2" href="#local-ai">Local AI</a>
+    <a class="toc-link lvl-2" href="#deterministic-sanitizer">Deterministic sanitizer</a>
+    <a class="toc-link lvl-2" href="#privacy-gate">Privacy gate</a>
+    <a class="toc-link lvl-2" href="#output-privacy">Output privacy</a>
+    <a class="toc-link lvl-2" href="#mode-off">Mode OFF</a>
+  </aside>
+</div>
+
+
+<div id="cmdk-backdrop" class="cmdk-backdrop" role="dialog" aria-modal="true" aria-label="Quick Search">
+  <div class="cmdk-modal">
+ <div class="cmdk-input-row">
+   <span class="mono" style="color:var(--cyan);font-size:0.9rem;">&gt;_</span>
+   <input id="cmdk-input" class="cmdk-input" type="search" placeholder="Search docs, CLI commands, architecture, troubleshooting..." autocomplete="off">
+   <span class="kbd">ESC</span>
+ </div>
+ <div id="cmdk-results" class="cmdk-results"></div>
+ <div class="cmdk-foot">
+   <span>↑↓ navigate · ↵ open</span>
+   <span>SOC Automation Quick Palette</span>
+ </div>
+  </div>
+</div>
+<script src="../assets/docs.js" defer></script>
+</body>
+</html>
