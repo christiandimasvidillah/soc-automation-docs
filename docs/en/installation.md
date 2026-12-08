@@ -1,9 +1,9 @@
 # Full Automation Installation (Linux/WSL & Windows Native Launcher)
 
 ## Linux / WSL Installation & Cross-Epoch Upgrade
-Use the portable installer `SOC-Automation-v1.0.5-FULL-INSTALL.zip` (`python3 install.py --root ~/SOC-Automation`) and configure `shared/.env` (`0600`) via TUI Hub `[3]` (*All-in-One Config Center*). For cross-epoch upgrades from `v5.33.3` (`epoch: 1`), apply `soc-automation-patch-v1.0.5.zip` and `soc-automation-manager-tui-v1.0.5.zip` after verifying `SHA256SUMS`.
+Use the portable installer `SOC-Automation-v1.0.6-FULL-INSTALL.zip` (`python3 install.py --root ~/SOC-Automation`) and configure `shared/.env` (`0600`) via TUI Hub `[3]` (*All-in-One Config Center*). For cross-epoch upgrades from `v5.33.3` (`epoch: 1`), apply `soc-automation-patch-v1.0.6.zip` and `soc-automation-manager-tui-v1.0.6.zip` after verifying `SHA256SUMS`.
 
-## Windows Native Launcher (`v1.0.5`)
+## Windows Native Launcher (`v1.0.6`)
 On Windows + WSL2 hosts, run the local shortcut generator from Windows PowerShell to install double-click Desktop & Start Menu `.lnk` shortcuts (`wt.exe -> wsl.exe -> soc-tui`) with a custom Antigravity icon:
 
 ```powershell
