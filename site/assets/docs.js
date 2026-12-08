@@ -48,216 +48,224 @@
  });
   });
 
-  // 5. Procedural 3D Antigravity Cyber-Core (Interactive Canvas 3D)
+  // 5. Procedural 3D Antigravity Cyber-Core (High-Contrast Luminous Canvas 3D)
   const canvas = document.getElementById("antigravity-canvas");
   if (canvas && canvas.getContext) {
- const ctx = canvas.getContext("2d");
- const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
- let width = 0, height = 0, dpr = Math.min(window.devicePixelRatio || 1, 2);
- let visible = true;
- let rotX = 0.35, rotY = 0.4, velX = 0.0022, velY = 0.0046;
- let targetMX = 0, targetMY = 0, curMX = 0, curMY = 0;
- let dragging = false, lastX = 0, lastY = 0;
+    const ctx = canvas.getContext("2d");
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let width = 480, height = 450, dpr = Math.min(window.devicePixelRatio || 1, 2);
+    let visible = true;
+    let rotX = 0.42, rotY = 0.55, velX = 0.0024, velY = 0.0052;
+    let targetMX = 0, targetMY = 0, curMX = 0, curMY = 0;
+    let dragging = false, lastX = 0, lastY = 0;
 
- // Build Fibonacci 3D geodesic nodes + inner octahedron + orbital ring
- const nodes = [];
- const N = 42;
- const golden = Math.PI * (3 - Math.sqrt(5));
- for (let i = 0; i < N; i++) {
-   const y = 1 - (i / (N - 1)) * 2;
-   const radius = Math.sqrt(1 - y * y);
-   const theta = golden * i;
-   nodes.push({
-     x: Math.cos(theta) * radius,
-     y,
-     z: Math.sin(theta) * radius,
-     kind: i % 7 === 0 ? "accent" : (i % 11 === 0 ? "green" : "base"),
-   });
- }
- const edges = [];
- for (let i = 0; i < nodes.length; i++) {
-   for (let j = i + 1; j < nodes.length; j++) {
-     const dx = nodes[i].x - nodes[j].x;
-     const dy = nodes[i].y - nodes[j].y;
-     const dz = nodes[i].z - nodes[j].z;
-     const dist = Math.hypot(dx, dy, dz);
-     if (dist < 0.72) edges.push([i, j, dist]);
-   }
- }
- const coreVerts = [
-   [0, 0.46, 0], [0, -0.46, 0],
-   [0.46, 0, 0], [-0.46, 0, 0],
-   [0, 0, 0.46], [0, 0, -0.46],
- ];
- const coreEdges = [
-   [0,2],[0,3],[0,4],[0,5],
-   [1,2],[1,3],[1,4],[1,5],
-   [2,4],[4,3],[3,5],[5,2],
- ];
- const packets = Array.from({ length: 14 }, (_, idx) => ({
-   edgeIdx: (idx * 7) % Math.max(1, edges.length),
-   t: Math.random(),
-   speed: 0.008 + Math.random() * 0.012,
- }));
+    // Geodesic outer shell (48 nodes)
+    const nodes = [];
+    const N = 48;
+    const golden = Math.PI * (3 - Math.sqrt(5));
+    for (let i = 0; i < N; i++) {
+      const y = 1 - (i / (N - 1)) * 2;
+      const r = Math.sqrt(Math.max(0, 1 - y * y));
+      const theta = golden * i;
+      nodes.push({
+        x: Math.cos(theta) * r,
+        y,
+        z: Math.sin(theta) * r,
+        kind: i % 6 === 0 ? "cyan" : (i % 9 === 0 ? "emerald" : "base"),
+      });
+    }
+    const edges = [];
+    for (let i = 0; i < nodes.length; i++) {
+      for (let j = i + 1; j < nodes.length; j++) {
+        const dist = Math.hypot(nodes[i].x - nodes[j].x, nodes[i].y - nodes[j].y, nodes[i].z - nodes[j].z);
+        if (dist < 0.74) edges.push([i, j]);
+      }
+    }
+    const coreVerts = [
+      [0, 0.52, 0], [0, -0.52, 0],
+      [0.52, 0, 0], [-0.52, 0, 0],
+      [0, 0, 0.52], [0, 0, -0.52],
+    ];
+    const coreEdges = [
+      [0,2],[0,3],[0,4],[0,5],
+      [1,2],[1,3],[1,4],[1,5],
+      [2,4],[4,3],[3,5],[5,2],
+    ];
+    const packets = Array.from({ length: 20 }, (_, idx) => ({
+      edgeIdx: (idx * 5) % Math.max(1, edges.length),
+      t: Math.random(),
+      speed: 0.009 + Math.random() * 0.014,
+      color: idx % 3 === 0 ? "#10b981" : "#38bdf8",
+    }));
 
- const resize = () => {
-   const rect = canvas.getBoundingClientRect();
-   width = Math.max(240, rect.width);
-   height = Math.max(240, rect.height);
-   canvas.width = Math.round(width * dpr);
-   canvas.height = Math.round(height * dpr);
-   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
- };
- resize();
- window.addEventListener("resize", resize);
+    const project = (x, y, z, rx, ry, scale) => {
+      const cy = Math.cos(ry), sy = Math.sin(ry);
+      const x1 = x * cy - z * sy;
+      const z1 = x * sy + z * cy;
+      const cx = Math.cos(rx), sx = Math.sin(rx);
+      const y2 = y * cx - z1 * sx;
+      const z2 = y * sx + z1 * cx;
+      const fov = 3.1;
+      const persp = fov / (fov + z2 + 1.35);
+      return { sx: width * 0.5 + x1 * scale * persp, sy: height * 0.5 + y2 * scale * persp, z: z2, p: persp };
+    };
 
- canvas.addEventListener("pointermove", (e) => {
-   const rect = canvas.getBoundingClientRect();
-   targetMX = ((e.clientX - rect.left) / rect.width - 0.5) * 1.1;
-   targetMY = ((e.clientY - rect.top) / rect.height - 0.5) * 1.1;
-   if (dragging) {
-     const dx = e.clientX - lastX;
-     const dy = e.clientY - lastY;
-     rotY += dx * 0.008;
-     rotX += dy * 0.008;
-     lastX = e.clientX;
-     lastY = e.clientY;
-   }
- });
- canvas.addEventListener("pointerdown", (e) => {
-   dragging = true; lastX = e.clientX; lastY = e.clientY;
- });
- window.addEventListener("pointerup", () => { dragging = false; });
+    let tick = 0;
+    const drawFrame = () => {
+      const rx = rotX + curMY * 0.58 + Math.min(0.6, window.scrollY / 900);
+      const ry = rotY + curMX * 0.72;
+      const radius = Math.min(width, height) * 0.44;
 
- if ("IntersectionObserver" in window) {
-   new IntersectionObserver((entries) => {
-     visible = entries[0]?.isIntersecting ?? true;
-   }).observe(canvas);
- }
+      ctx.clearRect(0, 0, width, height);
 
- const project = (x, y, z, rx, ry, scale) => {
-   const cy = Math.cos(ry), sy = Math.sin(ry);
-   const x1 = x * cy - z * sy;
-   const z1 = x * sy + z * cy;
-   const cx = Math.cos(rx), sx = Math.sin(rx);
-   const y2 = y * cx - z1 * sx;
-   const z2 = y * sx + z1 * cx;
-   const fov = 3.2;
-   const persp = fov / (fov + z2 + 1.45);
-   return {
-     sx: width * 0.5 + x1 * scale * persp,
-     sy: height * 0.5 + y2 * scale * persp,
-     z: z2,
-     p: persp,
-   };
- };
+      // Luminous core backdrop bloom
+      const glow = ctx.createRadialGradient(width * 0.5, height * 0.5, 4, width * 0.5, height * 0.5, radius * 1.25);
+      glow.addColorStop(0, "rgba(56, 189, 248, 0.34)");
+      glow.addColorStop(0.38, "rgba(99, 102, 241, 0.16)");
+      glow.addColorStop(0.75, "rgba(16, 185, 129, 0.06)");
+      glow.addColorStop(1, "rgba(5, 7, 13, 0)");
+      ctx.fillStyle = glow;
+      ctx.fillRect(0, 0, width, height);
 
- let t = 0;
- const render = () => {
-   if (visible) {
-     t += 0.016;
-     curMX += (targetMX - curMX) * 0.06;
-     curMY += (targetMY - curMY) * 0.06;
-     const scrollTilt = Math.min(1, window.scrollY / 900) * 0.55;
-     if (!dragging && !reduced) {
-       rotY += velY;
-       rotX += velX * Math.cos(t * 0.35);
-     }
-     const rx = rotX + curMY * 0.55 + scrollTilt;
-     const ry = rotY + curMX * 0.65;
-     const radius = Math.min(width, height) * 0.43;
+      // Dual tilted gyroscopic orbital rings
+      [
+        { rad: 1.26, tiltX: 0.42, tiltY: 0.75, color: "rgba(56, 189, 248, 0.48)", lw: 1.35 },
+        { rad: 1.14, tiltX: -0.68, tiltY: -0.55, color: "rgba(16, 185, 129, 0.36)", lw: 1.1 },
+      ].forEach((ring) => {
+        ctx.beginPath();
+        for (let s = 0; s <= 72; s++) {
+          const a = (s / 72) * Math.PI * 2;
+          const pt = project(Math.cos(a) * ring.rad, Math.sin(a) * 0.16, Math.sin(a) * ring.rad, rx + ring.tiltX, ry * ring.tiltY, radius);
+          if (s === 0) ctx.moveTo(pt.sx, pt.sy); else ctx.lineTo(pt.sx, pt.sy);
+        }
+        ctx.strokeStyle = ring.color;
+        ctx.lineWidth = ring.lw;
+        ctx.stroke();
+      });
 
-     ctx.clearRect(0, 0, width, height);
+      const proj = nodes.map((n) => project(n.x, n.y, n.z, rx, ry, radius));
 
-     // Ambient core glow
-     const g = ctx.createRadialGradient(width * 0.5, height * 0.5, 6, width * 0.5, height * 0.5, radius * 1.15);
-     g.addColorStop(0, "rgba(56, 189, 248, 0.22)");
-     g.addColorStop(0.45, "rgba(99, 102, 241, 0.09)");
-     g.addColorStop(1, "rgba(5, 7, 13, 0)");
-     ctx.fillStyle = g;
-     ctx.fillRect(0, 0, width, height);
+      // Geodesic lattice edges (high contrast)
+      for (let e = 0; e < edges.length; e++) {
+        const [i, j] = edges[e];
+        const a = proj[i], b = proj[j];
+        const depth = (a.z + b.z) * 0.5;
+        const alpha = Math.max(0.14, Math.min(0.68, 0.44 - depth * 0.24));
+        ctx.beginPath();
+        ctx.moveTo(a.sx, a.sy);
+        ctx.lineTo(b.sx, b.sy);
+        ctx.strokeStyle = depth < 0 ? `rgba(56, 189, 248, ${alpha.toFixed(3)})` : `rgba(129, 140, 248, ${alpha.toFixed(3)})`;
+        ctx.lineWidth = depth < 0 ? 1.25 : 0.85;
+        ctx.stroke();
+      }
 
-     // Equatorial orbital ring
-     ctx.beginPath();
-     for (let s = 0; s <= 64; s++) {
-       const ang = (s / 64) * Math.PI * 2;
-       const pt = project(Math.cos(ang) * 1.24, Math.sin(ang) * 0.22, Math.sin(ang) * 1.24, rx + 0.35, ry * 0.7, radius);
-       if (s === 0) ctx.moveTo(pt.sx, pt.sy); else ctx.lineTo(pt.sx, pt.sy);
-     }
-     ctx.strokeStyle = "rgba(56, 189, 248, 0.22)";
-     ctx.lineWidth = 1;
-     ctx.stroke();
+      // Luminous telemetry packets
+      if (edges.length) {
+        packets.forEach((pk) => {
+          if (!reduced) {
+            pk.t += pk.speed;
+            if (pk.t >= 1) { pk.t = 0; pk.edgeIdx = Math.floor(Math.random() * edges.length); }
+          }
+          const [i, j] = edges[pk.edgeIdx];
+          const a = proj[i], b = proj[j];
+          const px = a.sx + (b.sx - a.sx) * pk.t;
+          const py = a.sy + (b.sy - a.sy) * pk.t;
+          ctx.beginPath();
+          ctx.arc(px, py, 3.0, 0, Math.PI * 2);
+          ctx.fillStyle = pk.color;
+          ctx.fill();
+        });
+      }
 
-     // Project outer geodesic nodes
-     const proj = nodes.map((n) => project(n.x, n.y, n.z, rx, ry, radius));
+      // Inner counter-rotating Antigravity Shield Core (Octahedron)
+      const cProj = coreVerts.map(([x, y, z]) => project(x, y, z, -rx * 1.15, -ry * 1.35, radius));
+      ctx.save();
+      ctx.shadowColor = "#38bdf8";
+      ctx.shadowBlur = 14;
+      ctx.strokeStyle = "rgba(125, 211, 252, 0.92)";
+      ctx.lineWidth = 2.0;
+      coreEdges.forEach(([i, j]) => {
+        ctx.beginPath();
+        ctx.moveTo(cProj[i].sx, cProj[i].sy);
+        ctx.lineTo(cProj[j].sx, cProj[j].sy);
+        ctx.stroke();
+      });
+      // Pulsing emerald heart
+      const center = project(0, 0, 0, rx, ry, radius);
+      const pulseR = 6.5 + Math.sin(tick * 2.4) * 1.6;
+      ctx.shadowColor = "#10b981";
+      ctx.shadowBlur = 18;
+      ctx.beginPath();
+      ctx.arc(center.sx, center.sy, pulseR, 0, Math.PI * 2);
+      ctx.fillStyle = "#34d399";
+      ctx.fill();
+      ctx.restore();
 
-     // Draw edges
-     for (let e = 0; e < edges.length; e++) {
-       const [i, j] = edges[e];
-       const a = proj[i], b = proj[j];
-       const depth = (a.z + b.z) * 0.5;
-       const alpha = Math.max(0.05, Math.min(0.36, 0.24 - depth * 0.16));
-       ctx.beginPath();
-       ctx.moveTo(a.sx, a.sy);
-       ctx.lineTo(b.sx, b.sy);
-       ctx.strokeStyle = `rgba(129, 140, 248, ${alpha.toFixed(3)})`;
-       ctx.lineWidth = 0.85;
-       ctx.stroke();
-     }
+      // Z-sorted nodes
+      proj
+        .map((pt, idx) => ({ ...pt, kind: nodes[idx].kind }))
+        .sort((a, b) => b.z - a.z)
+        .forEach((pt) => {
+          const r = (pt.kind === "base" ? 2.6 : 4.2) * pt.p * 1.35;
+          ctx.beginPath();
+          ctx.arc(pt.sx, pt.sy, r, 0, Math.PI * 2);
+          if (pt.kind === "cyan") ctx.fillStyle = "#38bdf8";
+          else if (pt.kind === "emerald") ctx.fillStyle = "#34d399";
+          else ctx.fillStyle = `rgba(226, 232, 240, ${Math.max(0.35, 0.9 - pt.z * 0.35).toFixed(2)})`;
+          ctx.fill();
+        });
+    };
 
-     // Animated telemetry packets traveling along edges
-     if (!reduced && edges.length) {
-       packets.forEach((pk) => {
-         pk.t += pk.speed;
-         if (pk.t >= 1) {
-           pk.t = 0;
-           pk.edgeIdx = Math.floor(Math.random() * edges.length);
-         }
-         const [i, j] = edges[pk.edgeIdx];
-         const a = proj[i], b = proj[j];
-         const px = a.sx + (b.sx - a.sx) * pk.t;
-         const py = a.sy + (b.sy - a.sy) * pk.t;
-         ctx.beginPath();
-         ctx.arc(px, py, 2.2, 0, Math.PI * 2);
-         ctx.fillStyle = "rgba(56, 189, 248, 0.95)";
-         ctx.fill();
-       });
-     }
+    const resize = () => {
+      const rect = canvas.getBoundingClientRect();
+      width = Math.max(260, rect.width || canvas.parentElement?.clientWidth || 480);
+      height = Math.max(260, rect.height || canvas.parentElement?.clientHeight || 450);
+      canvas.width = Math.round(width * dpr);
+      canvas.height = Math.round(height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      drawFrame();
+    };
+    resize();
+    window.addEventListener("resize", resize);
+    if ("ResizeObserver" in window) {
+      new ResizeObserver(resize).observe(canvas);
+    }
 
-     // Inner counter-rotating Antigravity Core (Octahedron)
-     const cProj = coreVerts.map(([x, y, z]) => project(x, y, z, -rx * 1.15, -ry * 1.35, radius));
-     ctx.strokeStyle = "rgba(56, 189, 248, 0.72)";
-     ctx.lineWidth = 1.4;
-     coreEdges.forEach(([i, j]) => {
-       ctx.beginPath();
-       ctx.moveTo(cProj[i].sx, cProj[i].sy);
-       ctx.lineTo(cProj[j].sx, cProj[j].sy);
-       ctx.stroke();
-     });
-     // Glowing emerald center heart
-     const center = project(0, 0, 0, rx, ry, radius);
-     ctx.beginPath();
-     ctx.arc(center.sx, center.sy, 5.5, 0, Math.PI * 2);
-     ctx.fillStyle = "#10b981";
-     ctx.fill();
+    canvas.addEventListener("pointermove", (e) => {
+      const rect = canvas.getBoundingClientRect();
+      targetMX = ((e.clientX - rect.left) / Math.max(1, rect.width) - 0.5) * 1.25;
+      targetMY = ((e.clientY - rect.top) / Math.max(1, rect.height) - 0.5) * 1.25;
+      if (dragging) {
+        rotY += (e.clientX - lastX) * 0.0085;
+        rotX += (e.clientY - lastY) * 0.0085;
+        lastX = e.clientX;
+        lastY = e.clientY;
+        if (reduced) drawFrame();
+      }
+    });
+    canvas.addEventListener("pointerdown", (e) => { dragging = true; lastX = e.clientX; lastY = e.clientY; });
+    window.addEventListener("pointerup", () => { dragging = false; });
 
-     // Draw Z-sorted nodes
-     proj
-       .map((p, idx) => ({ ...p, kind: nodes[idx].kind }))
-       .sort((a, b) => b.z - a.z)
-       .forEach((pt) => {
-         const r = (pt.kind === "base" ? 2.1 : 3.4) * pt.p * 1.35;
-         ctx.beginPath();
-         ctx.arc(pt.sx, pt.sy, r, 0, Math.PI * 2);
-         if (pt.kind === "accent") ctx.fillStyle = "#38bdf8";
-         else if (pt.kind === "green") ctx.fillStyle = "#10b981";
-         else ctx.fillStyle = `rgba(226, 232, 240, ${Math.max(0.22, 0.78 - pt.z * 0.35).toFixed(2)})`;
-         ctx.fill();
-       });
-   }
-   if (!reduced) requestAnimationFrame(render);
- };
- render();
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver((entries) => {
+        visible = entries[0]?.isIntersecting ?? true;
+      }, { threshold: 0.02 }).observe(canvas);
+    }
+
+    const animate = () => {
+      if (visible) {
+        tick += 0.016;
+        curMX += (targetMX - curMX) * 0.07;
+        curMY += (targetMY - curMY) * 0.07;
+        if (!dragging) {
+          rotY += velY;
+          rotX += velX * Math.cos(tick * 0.35);
+        }
+        drawFrame();
+      }
+      requestAnimationFrame(animate);
+    };
+    if (!reduced) requestAnimationFrame(animate);
   }
 
   // 6. Code Copy Buttons in Docs
