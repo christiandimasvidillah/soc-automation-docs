@@ -1,5 +1,14 @@
 # Version History
 
+## 1.0.8 — Gemini · Antigravity Edition (GA Patch · Unified Stack Control & Hardened WSL2 Keep-Alive)
+Introduces **Unified Stack Control** (`soc_automation/stack_control.py`, `socctl.py stack {status,start-all,stop-all,restart-all,enable-all,disable-all,sync-units,service}`, and the Hub 2 single-pane TUI menu) for managing all `systemd --user` services (`soc-master`, `soc-viewer`, `soc-playbook-miner`, `soc-human-disposition-reconcile`, plus optional/legacy visibility), including 1-click **Off-Shift Shutdown (Graceful Stop ALL + Disable Auto-Start)**, single-service control, and live `Linger` + WSL2 keep-alive PID visibility; upgrades `start_all_services.py`, `graceful_stop_all.py`, `socctl.py dashboard stop`, and `service_status.py` for native `systemd --user` supervision; and hardens `install_windows_launcher.ps1` with `--exec /usr/bin/sleep infinity`, automatic default-distro fallback, `tray.log` diagnostics, and an Off-Shift tray menu.
+
+## 1.0.7 — Gemini · Antigravity Edition (GA Patch · Windows Native System Tray & WSL2 Keep-Alive)
+Adds the Windows Native System Tray Controller (`soc-tray.ps1` + `wscript.exe` via `install_windows_launcher.ps1`) with background WSL2 keep-alive protection so closing the `soc-tui` terminal window does not trigger WSL2 auto-shutdown, plus right-click actions for Open TUI, Open Web SIEM Console, Start Automation Stack, Check Live Status, and Graceful Stop ALL.
+
+## 1.0.6 — Gemini · Antigravity Edition (GA Patch · 7-Hub TUI Latency Optimization)
+Optimizes 7-Hub TUI responsiveness with non-blocking header telemetry refresh, backward-seek log inspection, and incremental live queue rendering.
+
 ## 1.0.5 — Gemini · Antigravity Edition (GA Patch · Jira FP Backfill & 12-Rule Host-Agnostic Safe Playbook Mining)
 Introduces the **Jira False Positive & Zero-Standing-Raw SIEM Link Backfill** pipeline (`jira_fp_backfill.py`, rate-limited batch `PLAYBOOK_MINER_JIRA_BACKFILL_BATCH=50`, Non-AI default `PLAYBOOK_MINER_AI_ASSIST=false`) synchronizing confirmed Jira FP tickets, sanitizing fetched SIEM alerts via `PrivacyManager.prepare_payload(..., persist_zone_b=True)` with `0`-second Zone A leases, persisting sanitized summaries inside `jira_fp_backfill` (`shared/playbook_approval.sqlite3`, mode `0600`), and wiring telemetry into `load_comprehensive_dispositions()`, `approval-status` (`backfill_count`), and `/api/playbooks`; adds strict vendor-locked `allow_system_signed` support in `playbook_engine.py` & `auto_miner.py`, single-user + single-host `twg-upkeep.vbs` isolation, host-agnostic discovery enhancements, `socctl.py playbook {backfill-jira,seed-v105}` commands, and unified **`1.0.5`** parity across Runtime, Manager/TUI, and the strictly read-only Web SIEM Console (`127.0.0.1:8765`).
 

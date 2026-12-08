@@ -1,8 +1,8 @@
-# Complete 7-Hub TUI Reference (v1.0.7 · Gemini · Antigravity Edition)
+# Complete 7-Hub TUI Reference (v1.0.8 · Gemini · Antigravity Edition)
 
 ## Modular Architecture, Anti-Lag Split-Pane & Compatible Entrypoint
 
-Introduced in **`v0.6.0`** and finalized through **`v1.0.7` GA**, the terminal interface lives in `soc_automation/tui/` (`theme.py`, `header_bar.py`, `config_center.py`, `inspector.py`, `storage_lifecycle.py`, `hubs.py`, `app.py`) with `src/manager/soc_control_tui.py` preserved as a thin compatible entrypoint (`soc-tui`) featuring a **stdlib `.env` graceful fallback** so it runs cleanly under system `/usr/bin/python3` even without `python-dotenv`. The **Persistent Telemetry Header Bar** uses a `7.5s` TTL cache (force-refreshed via `[R]`) and `erase() + noutrefresh()/doupdate()` (<10 ms keypress latency), explicitly displaying `TUI v1.0.7 | Runtime v...`, architect `Dimas Vidillah Christian`, runtime state/slot & `InFlight`, operating mode, non-secret Gemini key fingerprint (`fp=...`), `Zone A` vault hygiene, and live `ERR`/`WARN`/`FAIL` badges. The Main Menu presents a two-column **Split-Pane layout** (7-Hub list on the left, cached Hub status & sub-menu preview on the right) that automatically disables in **Plain-Text (`[T]`)** mode, with 100% synced quick keys (`1-7`, `E`, `C`, `W`, `P`, `F`, `T`, `R`, `H`, `0/Q`).
+Introduced in **`v0.6.0`** and finalized through **`v1.0.8` GA**, the terminal interface lives in `soc_automation/tui/` (`theme.py`, `header_bar.py`, `config_center.py`, `inspector.py`, `storage_lifecycle.py`, `hubs.py`, `app.py`) with `src/manager/soc_control_tui.py` preserved as a thin compatible entrypoint (`soc-tui`) featuring a **stdlib `.env` graceful fallback** so it runs cleanly under system `/usr/bin/python3` even without `python-dotenv`. The **Persistent Telemetry Header Bar** uses a `7.5s` TTL cache (force-refreshed via `[R]`) and `erase() + noutrefresh()/doupdate()` (<10 ms keypress latency), explicitly displaying `TUI v1.0.8 | Runtime v...`, architect `Dimas Vidillah Christian`, runtime state/slot & `InFlight`, operating mode, non-secret Gemini key fingerprint (`fp=...`), `Zone A` vault hygiene, and live `ERR`/`WARN`/`FAIL` badges. The Main Menu presents a two-column **Split-Pane layout** (7-Hub list on the left, cached Hub status & sub-menu preview on the right) that automatically disables in **Plain-Text (`[T]`)** mode, with 100% synced quick keys (`1-7`, `E`, `C`, `W`, `P`, `F`, `T`, `R`, `H`, `0/Q`).
 
 ## The 7 Non-Overlapping Hubs
 
@@ -36,3 +36,5 @@ python3 manager/socctl.py --root ~/SOC-Automation diagnostics bundle --copy
 python3 manager/socctl.py --root ~/SOC-Automation lifecycle preview
 python3 manager/socctl.py --root ~/SOC-Automation lifecycle apply --confirm
 ```
+
+- **Unified Stack Control (`v1.0.8`, Hub 2 & `socctl.py stack`)**: Single-pane `systemd --user` lifecycle management (`status`, `start-all`, `stop-all`, `restart-all`, `enable-all`, `disable-all`, 1-click **Off-Shift Shutdown**, individual service control, and `sync-units`) with live `Linger` and WSL2 keep-alive PID visibility.

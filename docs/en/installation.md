@@ -1,9 +1,9 @@
 # Full Automation Installation (Linux/WSL & Windows Native Launcher)
 
 ## Linux / WSL Installation & Cross-Epoch Upgrade
-Use the portable installer `SOC-Automation-v1.0.7-FULL-INSTALL.zip` (`python3 install.py --root ~/SOC-Automation`) and configure `shared/.env` (`0600`) via TUI Hub `[3]` (*All-in-One Config Center*). For cross-epoch upgrades from `v5.33.3` (`epoch: 1`), apply `soc-automation-patch-v1.0.7.zip` and `soc-automation-manager-tui-v1.0.7.zip` after verifying `SHA256SUMS`.
+Use the portable installer `SOC-Automation-v1.0.8-FULL-INSTALL.zip` (`python3 install.py --root ~/SOC-Automation`) and configure `shared/.env` (`0600`) via TUI Hub `[3]` (*All-in-One Config Center*). For cross-epoch upgrades from `v5.33.3` (`epoch: 1`), apply `soc-automation-patch-v1.0.8.zip` and `soc-automation-manager-tui-v1.0.8.zip` after verifying `SHA256SUMS`.
 
-## Windows Native Launcher (`v1.0.7`)
+## Windows Native Launcher (`v1.0.8`)
 On Windows + WSL2 hosts, run the local shortcut generator from Windows PowerShell to install double-click Desktop & Start Menu `.lnk` shortcuts (`wt.exe -> wsl.exe -> soc-tui`) with a custom Antigravity icon:
 
 ```powershell
@@ -22,4 +22,4 @@ Starting with Manager/TUI v1.27.9, installations created with `python3 install.p
 
 Cumulative patch v1.27.10 can be installed directly from v1.27.8 or v1.27.9. The installer uses `chr(10)` for root metadata and validates generated `install.py` before distribution.
 
-> **Windows System Tray & WSL Keep-Alive (`v1.0.7`):** By default, `install_windows_launcher.ps1` installs a lightweight **System Tray Controller** (`soc-tray.ps1`) that keeps the WSL2 session alive so closing the terminal window with **`X`** does not terminate active SOC Automation workers. Right-click the tray icon to **Open TUI**, **Open Web SIEM Console**, **Start Automation Stack**, **Check Live Status**, or **Stop Automation & Exit Tray (Graceful ALL)**. Pass `-NoTray` for a direct `wt.exe` shortcut.
+> **Windows System Tray & WSL Keep-Alive (`v1.0.8`):** By default, `install_windows_launcher.ps1` installs a lightweight **System Tray Controller** (`soc-tray.ps1`) that keeps the WSL2 session alive so closing the terminal window with **`X`** does not terminate active SOC Automation workers. Right-click the tray icon to **Open TUI**, **Open Web SIEM Console**, **Start Automation Stack**, **Check Live Status**, or **Stop Automation & Exit Tray (Graceful ALL)**. Pass `-NoTray` for a direct `wt.exe` shortcut.

@@ -1,5 +1,14 @@
 # Riwayat Versi
 
+## 1.0.8 — Gemini · Antigravity Edition (GA Patch · Unified Stack Control & Hardened WSL2 Keep-Alive)
+Menambahkan **Unified Stack Control** (`soc_automation/stack_control.py`, `socctl.py stack {status,start-all,stop-all,restart-all,enable-all,disable-all,sync-units,service}`, dan submenu Hub 2 TUI) sebagai pusat kendali tunggal seluruh layanan `systemd --user` (`soc-master`, `soc-viewer`, `soc-playbook-miner`, `soc-human-disposition-reconcile`, serta pemantauan unit opsional/legacy), mencakup 1-klik **Off-Shift Shutdown (Graceful Stop ALL + Disable Auto-Start)**, kontrol per-layanan, dan visibilitas `Linger` + PID WSL2 keep-alive; memperbarui `start_all_services.py`, `graceful_stop_all.py`, `socctl.py dashboard stop`, dan `service_status.py` ke dukungan `systemd --user` native; serta menyempurnakan `install_windows_launcher.ps1` dengan `--exec /usr/bin/sleep infinity`, *auto-fallback* distro default, diagnostik `tray.log`, dan menu Off-Shift di *system tray*.
+
+## 1.0.7 — Gemini · Antigravity Edition (GA Patch · Windows Native System Tray & WSL2 Keep-Alive)
+Menambahkan Windows Native System Tray Controller (`soc-tray.ps1` + `wscript.exe` melalui `install_windows_launcher.ps1`) dengan penahan sesi WSL2 keep-alive agar menutup jendela terminal `soc-tui` tidak memicu *auto-shutdown* WSL2, lengkap dengan menu klik kanan Open TUI, Open Web SIEM Console, Start Automation Stack, Check Live Status, dan Graceful Stop ALL.
+
+## 1.0.6 — Gemini · Antigravity Edition (GA Patch · Optimasi Latensi 7-Hub TUI)
+Mengoptimalkan responsivitas 7-Hub TUI melalui pembaruan header non-blocking, *backward-seek log inspector*, dan pemuatan *live queue* inkremental.
+
 ## 1.0.5 — Gemini · Antigravity Edition (GA Patch · Jira FP Backfill & 12-Rule Host-Agnostic Safe Playbook Mining)
 Menambahkan pipeline **Jira False Positive & Zero-Standing-Raw SIEM Link Backfill** (`jira_fp_backfill.py`, batch `PLAYBOOK_MINER_JIRA_BACKFILL_BATCH=50`, default 100% Non-AI `PLAYBOOK_MINER_AI_ASSIST=false`) yang menyinkronkan tiket FP Jira terkonfirmasi, mensanitasi JSON SIEM melalui `PrivacyManager.prepare_payload(..., persist_zone_b=True)` dengan lease Zone A `0` detik, menyimpan label tersanitasi di tabel `jira_fp_backfill` pada `shared/playbook_approval.sqlite3` (`0600`), serta menghubungkannya ke `load_comprehensive_dispositions()` dan `approval-status` (`backfill_count`); menambahkan dukungan `allow_system_signed` ber-kunci vendor + executable non-user-writable pada `playbook_engine.py` & `auto_miner.py`, penguncian ganda single-user + single-host `twg-upkeep.vbs`, normalisasi lintas-host (`discover_candidates_from_corpus()`), serta sub-perintah `socctl.py playbook {backfill-jira,seed-v105}` dan penyelarasan versi terpadu **`1.0.5`** di Runtime, Manager/TUI, dan Web SIEM Console (`127.0.0.1:8765`, *strictly read-only*).
 
