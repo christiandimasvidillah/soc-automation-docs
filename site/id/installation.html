@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Instalasi Automation (Linux/WSL &amp; Windows Native Launcher) — SOC Automation Platform v1.0.8</title>
+  <title>Instalasi Automation (Linux/WSL &amp; Windows Native Launcher) — SOC Automation Platform v1.0.9</title>
   <link rel="stylesheet" href="../assets/docs.css">
 </head>
 <body data-base="../">
@@ -35,7 +35,7 @@
  </div>
  <a class="version-pill" href="https://github.com/christiandimasvidillah/soc-automation-releases/releases/latest" target="_blank" rel="noopener">
    <span class="dot-live"></span>
-   <span>v1.0.8</span>
+   <span>v1.0.9</span>
  </a>
   </div>
 </header>
@@ -52,7 +52,7 @@
     <div class="nav-group">
       <div class="nav-group-title">Operasional</div>
       <a class="side-link" href="operations.html">Operasi Harian</a>
-      <a class="side-link" href="tui-reference.html">Referensi Lengkap TUI 7-Hub (v1.0.8 · Gemini · Antigravity Edition)</a>
+      <a class="side-link" href="tui-reference.html">Referensi Lengkap TUI 7-Hub (v1.0.9 · Gemini · Antigravity Edition)</a>
       <a class="side-link" href="notifications-viewers.html">Telegram, Status Viewer, dan Portal Dokumentasi</a>
       <a class="side-link" href="runbooks.html">Runbook Operasional dan Gangguan</a>
     </div>
@@ -92,8 +92,8 @@
  <article class="doc-article">
    <h1 id="instalasi-automation-linuxwsl-windows-native-launcher">Instalasi Automation (Linux/WSL &amp; Windows Native Launcher)</h1>
 <h2 id="instalasi-wsl-linux">Instalasi WSL / Linux</h2>
-<p>Gunakan installer portabel <code>SOC-Automation-v1.0.8-FULL-INSTALL.zip</code> (<code>python3 install.py --root ~/SOC-Automation</code>) dan lengkapi <code>shared/.env</code> berizin <code>0600</code> melalui TUI Hub <code>[3]</code> (<em>All-in-One Config Center</em>). Untuk <em>upgrade</em> lintas-<em>epoch</em> dari <code>v5.33.3</code> (<code>epoch: 1</code>), terapkan <code>soc-automation-patch-v1.0.8.zip</code> dan <code>soc-automation-manager-tui-v1.0.8.zip</code> setelah memverifikasi <code>SHA256SUMS</code>.</p>
-<h2 id="windows-native-launcher-v108">Windows Native Launcher (<code>v1.0.8</code>)</h2>
+<p>Gunakan installer portabel <code>SOC-Automation-v1.0.9-FULL-INSTALL.zip</code> (<code>python3 install.py --root ~/SOC-Automation</code>) dan lengkapi <code>shared/.env</code> berizin <code>0600</code> melalui TUI Hub <code>[3]</code> (<em>All-in-One Config Center</em>). Untuk <em>upgrade</em> lintas-<em>epoch</em> dari <code>v5.33.3</code> (<code>epoch: 1</code>), terapkan <code>soc-automation-patch-v1.0.9.zip</code> dan <code>soc-automation-manager-tui-v1.0.9.zip</code> setelah memverifikasi <code>SHA256SUMS</code>.</p>
+<h2 id="windows-native-launcher-v109">Windows Native Launcher (<code>v1.0.9</code>)</h2>
 <p>Untuk pengguna Windows Terminal + WSL2, jalankan generator shortcut lokal berikut dari Windows PowerShell agar <code>soc-tui</code> dapat dibuka lewat klik dua kali dengan ikon khusus dari Desktop maupun Start Menu (<code>wt.exe -&gt; wsl.exe -&gt; soc-tui</code>):</p>
 <pre><code class="language-powershell">powershell.exe -ExecutionPolicy Bypass -File scripts\install_windows_launcher.ps1 -SocRoot &quot;~/SOC-Automation&quot;
 ``` dari Awal
@@ -151,7 +151,7 @@
 <h2 id="managertui-v12710-instalasi-custom-root">Manager/TUI v1.27.10 - Instalasi custom root</h2>
 <p>Patch cumulative v1.27.10 dapat dipasang langsung dari v1.27.8 atau v1.27.9. Installer menggunakan <code>chr(10)</code> untuk metadata root dan memvalidasi generated <code>install.py</code> sebelum distribusi.</p>
 <blockquote>
-<p><strong>Windows System Tray &amp; WSL Keep-Alive (<code>v1.0.8</code>):</strong> Secara default, <code>install_windows_launcher.ps1</code> memasang <strong>System Tray Controller</strong> (<code>soc-tray.ps1</code>) agar menutup jendela terminal dengan tombol <strong><code>X</code></strong> tidak memicu <em>auto-shutdown</em> WSL2 dan seluruh worker shift tetap berjalan. Gunakan klik kanan ikon tray untuk <strong>Open TUI</strong>, <strong>Open Web SIEM Console</strong>, <strong>Start Automation Stack</strong>, <strong>Check Live Status</strong>, atau <strong>Stop Automation &amp; Exit Tray (Graceful ALL)</strong>. Tambahkan <code>-NoTray</code> jika ingin <em>shortcut</em> langsung ke <code>wt.exe</code>.</p>
+<p><strong>Windows System Tray &amp; WSL Keep-Alive (<code>v1.0.9</code>):</strong> Secara default, <code>install_windows_launcher.ps1</code> memasang <strong>System Tray Controller</strong> (<code>soc-tray.ps1</code>) agar menutup jendela terminal dengan tombol <strong><code>X</code></strong> tidak memicu <em>auto-shutdown</em> WSL2 dan seluruh worker shift tetap berjalan. Gunakan klik kanan ikon tray untuk <strong>Open TUI</strong>, <strong>Open Web SIEM Console</strong>, <strong>Start Automation Stack</strong>, <strong>Check Live Status</strong>, atau <strong>Stop Automation &amp; Exit Tray (Graceful ALL)</strong>. Tambahkan <code>-NoTray</code> jika ingin <em>shortcut</em> langsung ke <code>wt.exe</code>.</p>
 </blockquote>
  </article>
  <nav class="doc-pager" aria-label="Pagination">
@@ -160,7 +160,7 @@
  </nav>
  <footer class="footer" style="margin-top:44px;padding:22px 0 0;">
    <div class="footer-inner">
-     <span>SOC Automation Platform v1.0.8 · Dimas Vidillah Christian</span>
+     <span>SOC Automation Platform v1.0.9 · Dimas Vidillah Christian</span>
      <a href="../en/installation.html">Switch to English</a>
    </div>
  </footer>
@@ -169,7 +169,7 @@
   <aside class="toc-rail" aria-label="On this page">
  <div class="toc-title">Di Halaman Ini</div>
     <a class="toc-link lvl-2" href="#instalasi-wsl-linux">Instalasi WSL / Linux</a>
-    <a class="toc-link lvl-2" href="#windows-native-launcher-v108">Windows Native Launcher (v1.0.8)</a>
+    <a class="toc-link lvl-2" href="#windows-native-launcher-v109">Windows Native Launcher (v1.0.9)</a>
     <a class="toc-link lvl-2" href="#3-virtual-environment">3. Virtual environment</a>
     <a class="toc-link lvl-2" href="#4-shared-configuration">4. Shared configuration</a>
     <a class="toc-link lvl-2" href="#5-service-dan-tmux">5. Service dan tmux</a>

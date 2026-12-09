@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Complete 7-Hub TUI Reference (v1.0.8 · Gemini · Antigravity Edition) — SOC Automation Platform v1.0.8</title>
+  <title>Complete 7-Hub TUI Reference (v1.0.9 · Gemini · Antigravity Edition) — SOC Automation Platform v1.0.9</title>
   <link rel="stylesheet" href="../assets/docs.css">
 </head>
 <body data-base="../">
@@ -35,7 +35,7 @@
  </div>
  <a class="version-pill" href="https://github.com/christiandimasvidillah/soc-automation-releases/releases/latest" target="_blank" rel="noopener">
    <span class="dot-live"></span>
-   <span>v1.0.8</span>
+   <span>v1.0.9</span>
  </a>
   </div>
 </header>
@@ -52,7 +52,7 @@
     <div class="nav-group">
       <div class="nav-group-title">Core Operations</div>
       <a class="side-link" href="operations.html">Daily Operations</a>
-      <a class="side-link active" href="tui-reference.html">Complete 7-Hub TUI Reference (v1.0.8 · Gemini · Antigravity Edition)</a>
+      <a class="side-link active" href="tui-reference.html">Complete 7-Hub TUI Reference (v1.0.9 · Gemini · Antigravity Edition)</a>
       <a class="side-link" href="notifications-viewers.html">Telegram, Status Viewer, and Official Documentation Portal</a>
       <a class="side-link" href="runbooks.html">Operational and Incident Runbooks</a>
     </div>
@@ -90,9 +90,9 @@
    <span>tui-reference</span>
  </div>
  <article class="doc-article">
-   <h1 id="complete-7-hub-tui-reference-v108-gemini-antigravity-edition">Complete 7-Hub TUI Reference (v1.0.8 · Gemini · Antigravity Edition)</h1>
+   <h1 id="complete-7-hub-tui-reference-v109-gemini-antigravity-edition">Complete 7-Hub TUI Reference (v1.0.9 · Gemini · Antigravity Edition)</h1>
 <h2 id="modular-architecture-anti-lag-split-pane-compatible-entrypoint">Modular Architecture, Anti-Lag Split-Pane &amp; Compatible Entrypoint</h2>
-<p>Introduced in <strong><code>v0.6.0</code></strong> and finalized through <strong><code>v1.0.8</code> GA</strong>, the terminal interface lives in <code>soc_automation/tui/</code> (<code>theme.py</code>, <code>header_bar.py</code>, <code>config_center.py</code>, <code>inspector.py</code>, <code>storage_lifecycle.py</code>, <code>hubs.py</code>, <code>app.py</code>) with <code>src/manager/soc_control_tui.py</code> preserved as a thin compatible entrypoint (<code>soc-tui</code>) featuring a <strong>stdlib <code>.env</code> graceful fallback</strong> so it runs cleanly under system <code>/usr/bin/python3</code> even without <code>python-dotenv</code>. The <strong>Persistent Telemetry Header Bar</strong> uses a <code>7.5s</code> TTL cache (force-refreshed via <code>[R]</code>) and <code>erase() + noutrefresh()/doupdate()</code> (&lt;10 ms keypress latency), explicitly displaying <code>TUI v1.0.8 | Runtime v...</code>, architect <code>Dimas Vidillah Christian</code>, runtime state/slot &amp; <code>InFlight</code>, operating mode, non-secret Gemini key fingerprint (<code>fp=...</code>), <code>Zone A</code> vault hygiene, and live <code>ERR</code>/<code>WARN</code>/<code>FAIL</code> badges. The Main Menu presents a two-column <strong>Split-Pane layout</strong> (7-Hub list on the left, cached Hub status &amp; sub-menu preview on the right) that automatically disables in <strong>Plain-Text (<code>[T]</code>)</strong> mode, with 100% synced quick keys (<code>1-7</code>, <code>E</code>, <code>C</code>, <code>W</code>, <code>P</code>, <code>F</code>, <code>T</code>, <code>R</code>, <code>H</code>, <code>0/Q</code>).</p>
+<p>Introduced in <strong><code>v0.6.0</code></strong> and finalized through <strong><code>v1.0.9</code> GA</strong>, the terminal interface lives in <code>soc_automation/tui/</code> (<code>theme.py</code>, <code>header_bar.py</code>, <code>config_center.py</code>, <code>inspector.py</code>, <code>storage_lifecycle.py</code>, <code>hubs.py</code>, <code>app.py</code>) with <code>src/manager/soc_control_tui.py</code> preserved as a thin compatible entrypoint (<code>soc-tui</code>) featuring a <strong>stdlib <code>.env</code> graceful fallback</strong> so it runs cleanly under system <code>/usr/bin/python3</code> even without <code>python-dotenv</code>. The <strong>Persistent Telemetry Header Bar</strong> uses a <code>7.5s</code> TTL cache (force-refreshed via <code>[R]</code>) and <code>erase() + noutrefresh()/doupdate()</code> (&lt;10 ms keypress latency), explicitly displaying <code>TUI v1.0.9 | Runtime v...</code>, architect <code>Dimas Vidillah Christian</code>, runtime state/slot &amp; <code>InFlight</code>, operating mode, non-secret Gemini key fingerprint (<code>fp=...</code>), <code>Zone A</code> vault hygiene, and live <code>ERR</code>/<code>WARN</code>/<code>FAIL</code> badges. The Main Menu presents a two-column <strong>Split-Pane layout</strong> (7-Hub list on the left, cached Hub status &amp; sub-menu preview on the right) that automatically disables in <strong>Plain-Text (<code>[T]</code>)</strong> mode, with 100% synced quick keys (<code>1-7</code>, <code>E</code>, <code>C</code>, <code>W</code>, <code>P</code>, <code>F</code>, <code>T</code>, <code>R</code>, <code>H</code>, <code>0/Q</code>).</p>
 <h2 id="the-7-non-overlapping-hubs">The 7 Non-Overlapping Hubs</h2>
 <ol>
 <li><strong><code>[1] Live SOC Radar &amp; Incident Inspector</code></strong> — Dashboard, Live Ticket Processing, <strong>Error/Warning/Failed Inspector (<code>[E]</code>)</strong> with border-free <strong>Plain-Text (<code>[T]</code>)</strong> toggle &amp; <strong>1-Click Sanitized Copy (<code>[C]</code>)</strong>, host browser launcher for Status Web Dashboard (<strong><code>[W]</code></strong> → <code>http://127.0.0.1:8765</code>), Status Web Viewer service controls, ghost ticket reconciliation, and observability history.</li>
@@ -124,7 +124,7 @@ python3 manager/socctl.py --root ~/SOC-Automation lifecycle preview
 python3 manager/socctl.py --root ~/SOC-Automation lifecycle apply --confirm
 </code></pre>
 <ul>
-<li><strong>Unified Stack Control (<code>v1.0.8</code>, Hub 2 &amp; <code>socctl.py stack</code>)</strong>: Single-pane <code>systemd --user</code> lifecycle management (<code>status</code>, <code>start-all</code>, <code>stop-all</code>, <code>restart-all</code>, <code>enable-all</code>, <code>disable-all</code>, 1-click <strong>Off-Shift Shutdown</strong>, individual service control, and <code>sync-units</code>) with live <code>Linger</code> and WSL2 keep-alive PID visibility.</li>
+<li><strong>Unified Stack Control (<code>v1.0.9</code>, Hub 2 &amp; <code>socctl.py stack</code>)</strong>: Single-pane <code>systemd --user</code> lifecycle management (<code>status</code>, <code>start-all</code>, <code>stop-all</code>, <code>restart-all</code>, <code>enable-all</code>, <code>disable-all</code>, 1-click <strong>Off-Shift Shutdown</strong>, individual service control, and <code>sync-units</code>) with live <code>Linger</code> and WSL2 keep-alive PID visibility.</li>
 </ul>
  </article>
  <nav class="doc-pager" aria-label="Pagination">
@@ -133,7 +133,7 @@ python3 manager/socctl.py --root ~/SOC-Automation lifecycle apply --confirm
  </nav>
  <footer class="footer" style="margin-top:44px;padding:22px 0 0;">
    <div class="footer-inner">
-     <span>SOC Automation Platform v1.0.8 · Dimas Vidillah Christian</span>
+     <span>SOC Automation Platform v1.0.9 · Dimas Vidillah Christian</span>
      <a href="../id/tui-reference.html">Switch to Bahasa Indonesia</a>
    </div>
  </footer>

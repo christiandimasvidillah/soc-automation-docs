@@ -1,5 +1,8 @@
 # Version History
 
+## 1.0.9 — Gemini · Antigravity Edition (GA Patch · Stack Health Watchdog, Read-Only Web Stack Telemetry & TUI Polish)
+Fixes the TUI viewer row-2 subtitle overlap (`app.py`), surfaces strictly read-only **Unified Stack Control** telemetry (`/api/stack` and `/api/services`) as a CSP-clean Health summary card in the Web SIEM Console (`127.0.0.1:8765`), introduces the Off-Shift-aware **Stack Health Watchdog** (`soc_automation/stack_watchdog.py`, `socctl.py stack watchdog`, and TUI Hub 2) with sanitized `TELEGRAM_TOPIC_OPS_HEALTH` alerts for unexpected downtime or `NRestarts` loops, adds stdlib-only `scripts/run_regression_suite.py` and `scripts/release_orchestrator.py`, and fixes `build_full_local_installer.py --output` to handle both `.zip` file and directory targets.
+
 ## 1.0.8 — Gemini · Antigravity Edition (GA Patch · Unified Stack Control & Hardened WSL2 Keep-Alive)
 Introduces **Unified Stack Control** (`soc_automation/stack_control.py`, `socctl.py stack {status,start-all,stop-all,restart-all,enable-all,disable-all,sync-units,service}`, and the Hub 2 single-pane TUI menu) for managing all `systemd --user` services (`soc-master`, `soc-viewer`, `soc-playbook-miner`, `soc-human-disposition-reconcile`, plus optional/legacy visibility), including 1-click **Off-Shift Shutdown (Graceful Stop ALL + Disable Auto-Start)**, single-service control, and live `Linger` + WSL2 keep-alive PID visibility; upgrades `start_all_services.py`, `graceful_stop_all.py`, `socctl.py dashboard stop`, and `service_status.py` for native `systemd --user` supervision; and hardens `install_windows_launcher.ps1` with `--exec /usr/bin/sleep infinity`, automatic default-distro fallback, `tray.log` diagnostics, and an Off-Shift tray menu.
 

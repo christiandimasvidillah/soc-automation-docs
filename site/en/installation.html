@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Full Automation Installation (Linux/WSL &amp; Windows Native Launcher) — SOC Automation Platform v1.0.8</title>
+  <title>Full Automation Installation (Linux/WSL &amp; Windows Native Launcher) — SOC Automation Platform v1.0.9</title>
   <link rel="stylesheet" href="../assets/docs.css">
 </head>
 <body data-base="../">
@@ -35,7 +35,7 @@
  </div>
  <a class="version-pill" href="https://github.com/christiandimasvidillah/soc-automation-releases/releases/latest" target="_blank" rel="noopener">
    <span class="dot-live"></span>
-   <span>v1.0.8</span>
+   <span>v1.0.9</span>
  </a>
   </div>
 </header>
@@ -52,7 +52,7 @@
     <div class="nav-group">
       <div class="nav-group-title">Core Operations</div>
       <a class="side-link" href="operations.html">Daily Operations</a>
-      <a class="side-link" href="tui-reference.html">Complete 7-Hub TUI Reference (v1.0.8 · Gemini · Antigravity Edition)</a>
+      <a class="side-link" href="tui-reference.html">Complete 7-Hub TUI Reference (v1.0.9 · Gemini · Antigravity Edition)</a>
       <a class="side-link" href="notifications-viewers.html">Telegram, Status Viewer, and Official Documentation Portal</a>
       <a class="side-link" href="runbooks.html">Operational and Incident Runbooks</a>
     </div>
@@ -92,8 +92,8 @@
  <article class="doc-article">
    <h1 id="full-automation-installation-linuxwsl-windows-native-launcher">Full Automation Installation (Linux/WSL &amp; Windows Native Launcher)</h1>
 <h2 id="linux-wsl-installation-cross-epoch-upgrade">Linux / WSL Installation &amp; Cross-Epoch Upgrade</h2>
-<p>Use the portable installer <code>SOC-Automation-v1.0.8-FULL-INSTALL.zip</code> (<code>python3 install.py --root ~/SOC-Automation</code>) and configure <code>shared/.env</code> (<code>0600</code>) via TUI Hub <code>[3]</code> (<em>All-in-One Config Center</em>). For cross-epoch upgrades from <code>v5.33.3</code> (<code>epoch: 1</code>), apply <code>soc-automation-patch-v1.0.8.zip</code> and <code>soc-automation-manager-tui-v1.0.8.zip</code> after verifying <code>SHA256SUMS</code>.</p>
-<h2 id="windows-native-launcher-v108">Windows Native Launcher (<code>v1.0.8</code>)</h2>
+<p>Use the portable installer <code>SOC-Automation-v1.0.9-FULL-INSTALL.zip</code> (<code>python3 install.py --root ~/SOC-Automation</code>) and configure <code>shared/.env</code> (<code>0600</code>) via TUI Hub <code>[3]</code> (<em>All-in-One Config Center</em>). For cross-epoch upgrades from <code>v5.33.3</code> (<code>epoch: 1</code>), apply <code>soc-automation-patch-v1.0.9.zip</code> and <code>soc-automation-manager-tui-v1.0.9.zip</code> after verifying <code>SHA256SUMS</code>.</p>
+<h2 id="windows-native-launcher-v109">Windows Native Launcher (<code>v1.0.9</code>)</h2>
 <p>On Windows + WSL2 hosts, run the local shortcut generator from Windows PowerShell to install double-click Desktop &amp; Start Menu <code>.lnk</code> shortcuts (<code>wt.exe -&gt; wsl.exe -&gt; soc-tui</code>) with a custom Antigravity icon:</p>
 <pre><code class="language-powershell">powershell.exe -ExecutionPolicy Bypass -File scripts\install_windows_launcher.ps1 -SocRoot &quot;~/SOC-Automation&quot;
 </code></pre>
@@ -105,7 +105,7 @@
 <h2 id="managertui-v12710-custom-root-installation">Manager/TUI v1.27.10 - Custom-root installation</h2>
 <p>Cumulative patch v1.27.10 can be installed directly from v1.27.8 or v1.27.9. The installer uses <code>chr(10)</code> for root metadata and validates generated <code>install.py</code> before distribution.</p>
 <blockquote>
-<p><strong>Windows System Tray &amp; WSL Keep-Alive (<code>v1.0.8</code>):</strong> By default, <code>install_windows_launcher.ps1</code> installs a lightweight <strong>System Tray Controller</strong> (<code>soc-tray.ps1</code>) that keeps the WSL2 session alive so closing the terminal window with <strong><code>X</code></strong> does not terminate active SOC Automation workers. Right-click the tray icon to <strong>Open TUI</strong>, <strong>Open Web SIEM Console</strong>, <strong>Start Automation Stack</strong>, <strong>Check Live Status</strong>, or <strong>Stop Automation &amp; Exit Tray (Graceful ALL)</strong>. Pass <code>-NoTray</code> for a direct <code>wt.exe</code> shortcut.</p>
+<p><strong>Windows System Tray &amp; WSL Keep-Alive (<code>v1.0.9</code>):</strong> By default, <code>install_windows_launcher.ps1</code> installs a lightweight <strong>System Tray Controller</strong> (<code>soc-tray.ps1</code>) that keeps the WSL2 session alive so closing the terminal window with <strong><code>X</code></strong> does not terminate active SOC Automation workers. Right-click the tray icon to <strong>Open TUI</strong>, <strong>Open Web SIEM Console</strong>, <strong>Start Automation Stack</strong>, <strong>Check Live Status</strong>, or <strong>Stop Automation &amp; Exit Tray (Graceful ALL)</strong>. Pass <code>-NoTray</code> for a direct <code>wt.exe</code> shortcut.</p>
 </blockquote>
  </article>
  <nav class="doc-pager" aria-label="Pagination">
@@ -114,7 +114,7 @@
  </nav>
  <footer class="footer" style="margin-top:44px;padding:22px 0 0;">
    <div class="footer-inner">
-     <span>SOC Automation Platform v1.0.8 · Dimas Vidillah Christian</span>
+     <span>SOC Automation Platform v1.0.9 · Dimas Vidillah Christian</span>
      <a href="../id/installation.html">Switch to Bahasa Indonesia</a>
    </div>
  </footer>
@@ -123,7 +123,7 @@
   <aside class="toc-rail" aria-label="On this page">
  <div class="toc-title">On This Page</div>
     <a class="toc-link lvl-2" href="#linux-wsl-installation-cross-epoch-upgrade">Linux / WSL Installation &amp;amp; Cross-Epoch Upgrade</a>
-    <a class="toc-link lvl-2" href="#windows-native-launcher-v108">Windows Native Launcher (v1.0.8)</a>
+    <a class="toc-link lvl-2" href="#windows-native-launcher-v109">Windows Native Launcher (v1.0.9)</a>
     <a class="toc-link lvl-2" href="#custom-root-and-root-aware-launcher">Custom root and root-aware launcher</a>
     <a class="toc-link lvl-2" href="#managertui-v12710-custom-root-installation">Manager/TUI v1.27.10 - Custom-root installation</a>
   </aside>

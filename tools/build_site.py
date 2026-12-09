@@ -299,7 +299,7 @@ reconcile  core      ACTIVE      ENABLED      soc-human-disposition-reconcile.se
 [3/4] Spawning standby worker &amp; running health preflight ..... HEALTHY
 [4/4] Atomic slot cutover &amp; graceful active worker drain ..... COMMITTED
 
-Deployment committed: 1.0.7 -&gt; {rv} (mode=online, auto_rollback=armed)</pre>
+Deployment committed: 1.0.8 -&gt; {rv} (mode=online, auto_rollback=armed)</pre>
      <pre id="panel-privacy" class="terminal-panel">$ Privacy Pipeline Enforcement (Zone A -&gt; Zone B)
 
 [INGEST]   SIEM alert payload fetched in memory (Zone A lease = 0s)

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Auto-FP, Playbook Engine, and Manual Reconciliation — SOC Automation Platform v1.0.8</title>
+  <title>Auto-FP, Playbook Engine, and Manual Reconciliation — SOC Automation Platform v1.0.9</title>
   <link rel="stylesheet" href="../assets/docs.css">
 </head>
 <body data-base="../">
@@ -35,7 +35,7 @@
  </div>
  <a class="version-pill" href="https://github.com/christiandimasvidillah/soc-automation-releases/releases/latest" target="_blank" rel="noopener">
    <span class="dot-live"></span>
-   <span>v1.0.8</span>
+   <span>v1.0.9</span>
  </a>
   </div>
 </header>
@@ -52,7 +52,7 @@
     <div class="nav-group">
       <div class="nav-group-title">Core Operations</div>
       <a class="side-link" href="operations.html">Daily Operations</a>
-      <a class="side-link" href="tui-reference.html">Complete 7-Hub TUI Reference (v1.0.8 · Gemini · Antigravity Edition)</a>
+      <a class="side-link" href="tui-reference.html">Complete 7-Hub TUI Reference (v1.0.9 · Gemini · Antigravity Edition)</a>
       <a class="side-link" href="notifications-viewers.html">Telegram, Status Viewer, and Official Documentation Portal</a>
       <a class="side-link" href="runbooks.html">Operational and Incident Runbooks</a>
     </div>
@@ -104,7 +104,7 @@
 <li><strong>Non-Qualifying Alerts</strong>: If unmatched, low-confidence, or blocked, the ticket is never forced to <code>False Incident</code>/<code>Done</code> and stays in <code>Waiting for User Confirmation</code> whenever the final outcome is <code>MANUAL REVIEW REQUIRED</code>.</li>
 <li><strong>Atomic Storage &amp; Candidate Generation</strong>: Stored in <code>shared/playbooks/playbooks.json</code> via <code>fcntl.flock</code> + atomic replace (<code>0600</code>), audited in <code>shared/audit_logs/playbook_changes.jsonl</code> and <code>playbook_executions.jsonl</code>. Candidate generation mines stable technical fields strictly from <code>*_sanitized.json</code> files and stores rules as inactive <code>CANDIDATE</code> (<code>enabled=false</code>) entries until explicitly approved.</li>
 <li><strong>100% Non-AI Deterministic Pattern Miner (<code>v0.8.0</code> · <code>soc_automation/playbooks/pattern_miner.py</code>)</strong>: Performs zero-LLM recurring pattern mining and deterministic handling recommendations (<code>socctl.py playbook mine-patterns</code> / <code>recommend</code>) from Zone B <code>*_sanitized.json</code> signatures, local risk signals, and validated dispositions (<code>STATUS_ASSIGNEE_CONFIRMED</code>), preserving every fail-closed safety gate.</li>
-<li><strong>Autonomous Playbook Miner, Jira FP Backfill &amp; Telegram Interactive Approval (<code>v1.0.8</code> · <code>soc-playbook-miner.service</code>)</strong>: Scheduled background service running every <code>30 minutes</code> (<code>PLAYBOOK_MINER_INTERVAL_SECONDS=1800</code>, minimum <code>10</code> confirmed FPs via <code>PLAYBOOK_MINER_MIN_FP</code>) running rate-limited Jira FP label synchronization and <em>Zero-Standing-Raw</em> SIEM alert sanitization (<code>jira_fp_backfill.py</code>, <code>PLAYBOOK_MINER_JIRA_BACKFILL_BATCH=50</code>, Non-AI default <code>PLAYBOOK_MINER_AI_ASSIST=false</code>) followed by a 5-layer adversarial gate (<code>0</code> ticket-level &amp; HAR rule-level Valid Incident conflicts, <code>0</code> collateral blocker vetoes, strict <code>allow_system_signed</code> vendor + non-user-writable executable locking alongside dual single-user + single-host <code>twg-upkeep.vbs</code> isolation, and rejection of <code>high</code>/<code>critical</code> severities or <code>TERM_...</code> tokenized fields). Passing candidates enter <code>PENDING_APPROVAL</code> (<code>enabled=false</code>, never auto-activated) and dispatch sanitized Telegram inline cards to <code>TELEGRAM_TOPIC_PLAYBOOK_APPROVAL</code> (or fallback <code>TELEGRAM_TOPIC_AUTO_CLOSE</code>) with <strong>Aktifkan</strong> (atomic promotion + <code>0600</code> backup), <strong>Ulas Lagi</strong> (<code>REVIEW</code> state + raised re-evaluation target), and <strong>Tolak</strong> (<code>REJECTED</code> + persistent fingerprint suppression in <code>shared/playbook_approval.sqlite3</code> <code>0600</code>, also storing <code>jira_fp_backfill</code>). Button actions fail closed unless the sender's numeric Telegram ID matches <code>TELEGRAM_APPROVER_USER_IDS</code> in <code>shared/.env</code> (hot-reloaded dynamically) under a single-poller <code>flock</code> (<code>shared/control/telegram_getupdates.lock</code>).</li>
+<li><strong>Autonomous Playbook Miner, Jira FP Backfill &amp; Telegram Interactive Approval (<code>v1.0.9</code> · <code>soc-playbook-miner.service</code>)</strong>: Scheduled background service running every <code>30 minutes</code> (<code>PLAYBOOK_MINER_INTERVAL_SECONDS=1800</code>, minimum <code>10</code> confirmed FPs via <code>PLAYBOOK_MINER_MIN_FP</code>) running rate-limited Jira FP label synchronization and <em>Zero-Standing-Raw</em> SIEM alert sanitization (<code>jira_fp_backfill.py</code>, <code>PLAYBOOK_MINER_JIRA_BACKFILL_BATCH=50</code>, Non-AI default <code>PLAYBOOK_MINER_AI_ASSIST=false</code>) followed by a 5-layer adversarial gate (<code>0</code> ticket-level &amp; HAR rule-level Valid Incident conflicts, <code>0</code> collateral blocker vetoes, strict <code>allow_system_signed</code> vendor + non-user-writable executable locking alongside dual single-user + single-host <code>twg-upkeep.vbs</code> isolation, and rejection of <code>high</code>/<code>critical</code> severities or <code>TERM_...</code> tokenized fields). Passing candidates enter <code>PENDING_APPROVAL</code> (<code>enabled=false</code>, never auto-activated) and dispatch sanitized Telegram inline cards to <code>TELEGRAM_TOPIC_PLAYBOOK_APPROVAL</code> (or fallback <code>TELEGRAM_TOPIC_AUTO_CLOSE</code>) with <strong>Aktifkan</strong> (atomic promotion + <code>0600</code> backup), <strong>Ulas Lagi</strong> (<code>REVIEW</code> state + raised re-evaluation target), and <strong>Tolak</strong> (<code>REJECTED</code> + persistent fingerprint suppression in <code>shared/playbook_approval.sqlite3</code> <code>0600</code>, also storing <code>jira_fp_backfill</code>). Button actions fail closed unless the sender's numeric Telegram ID matches <code>TELEGRAM_APPROVER_USER_IDS</code> in <code>shared/.env</code> (hot-reloaded dynamically) under a single-poller <code>flock</code> (<code>shared/control/telegram_getupdates.lock</code>).</li>
 </ul>
 <h2 id="smb-evidence">SMB evidence</h2>
 <p>SMB evidence is constrained to rule, host, process, source, destination port, and time window. Scoped fan-out destinations are evaluated as a cluster.</p>
@@ -123,7 +123,7 @@
  </nav>
  <footer class="footer" style="margin-top:44px;padding:22px 0 0;">
    <div class="footer-inner">
-     <span>SOC Automation Platform v1.0.8 · Dimas Vidillah Christian</span>
+     <span>SOC Automation Platform v1.0.9 · Dimas Vidillah Christian</span>
      <a href="../id/autofp.html">Switch to Bahasa Indonesia</a>
    </div>
  </footer>

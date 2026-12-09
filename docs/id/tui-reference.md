@@ -1,8 +1,8 @@
-# Referensi Lengkap TUI 7-Hub (v1.0.8 · Gemini · Antigravity Edition)
+# Referensi Lengkap TUI 7-Hub (v1.0.9 · Gemini · Antigravity Edition)
 
 ## Arsitektur Modular, Anti-Lag Split-Pane & Entri Kompatibel
 
-Sejak **`v0.6.0`** hingga **`v1.0.8` GA**, antarmuka terminal dimodularisasi ke `soc_automation/tui/` (`theme.py`, `header_bar.py`, `config_center.py`, `inspector.py`, `storage_lifecycle.py`, `hubs.py`, `app.py`) dengan `src/manager/soc_control_tui.py` sebagai entrypoint tipis kompatibel (`soc-tui`) yang dilengkapi **stdlib `.env` graceful fallback** agar tetap bisa dijalankan lewat `/usr/bin/python3` sistem tanpa `python-dotenv`. **Persistent Telemetry Header Bar** menggunakan cache TTL `7.5 detik` (refresh paksa via `[R]`) serta rendering `erase() + noutrefresh()/doupdate()` (<10 ms), menampilkan pemisahan eksplisit `TUI v1.0.8 | Runtime v...`, arsitek `Dimas Vidillah Christian`, status runtime/slot & `InFlight`, mode operasi, fingerprint key Gemini (`fp=...`), status kebersihan brankas `Zone A`, dan lencana `ERR`/`WARN`/`FAIL`. Menu utama memakai tata letak **Split-Pane dua kolom** (daftar 7-Hub di kiri, pratinjau status & sub-menu di kanan) yang otomatis nonaktif pada mode **Plain-Text (`[T]`)**, serta memiliki tombol cepat footer yang sinkron 100% (`1-7`, `E`, `C`, `W`, `P`, `F`, `T`, `R`, `H`, `0/Q`).
+Sejak **`v0.6.0`** hingga **`v1.0.9` GA**, antarmuka terminal dimodularisasi ke `soc_automation/tui/` (`theme.py`, `header_bar.py`, `config_center.py`, `inspector.py`, `storage_lifecycle.py`, `hubs.py`, `app.py`) dengan `src/manager/soc_control_tui.py` sebagai entrypoint tipis kompatibel (`soc-tui`) yang dilengkapi **stdlib `.env` graceful fallback** agar tetap bisa dijalankan lewat `/usr/bin/python3` sistem tanpa `python-dotenv`. **Persistent Telemetry Header Bar** menggunakan cache TTL `7.5 detik` (refresh paksa via `[R]`) serta rendering `erase() + noutrefresh()/doupdate()` (<10 ms), menampilkan pemisahan eksplisit `TUI v1.0.9 | Runtime v...`, arsitek `Dimas Vidillah Christian`, status runtime/slot & `InFlight`, mode operasi, fingerprint key Gemini (`fp=...`), status kebersihan brankas `Zone A`, dan lencana `ERR`/`WARN`/`FAIL`. Menu utama memakai tata letak **Split-Pane dua kolom** (daftar 7-Hub di kiri, pratinjau status & sub-menu di kanan) yang otomatis nonaktif pada mode **Plain-Text (`[T]`)**, serta memiliki tombol cepat footer yang sinkron 100% (`1-7`, `E`, `C`, `W`, `P`, `F`, `T`, `R`, `H`, `0/Q`).
 
 ## Susunan 7 Hub Utama (Bebas Duplikasi)
 
@@ -37,4 +37,4 @@ python3 manager/socctl.py --root ~/SOC-Automation lifecycle preview
 python3 manager/socctl.py --root ~/SOC-Automation lifecycle apply --confirm
 ```
 
-- **Unified Stack Control (`v1.0.8`, Hub 2 & `socctl.py stack`)**: Kontrol terpadu seluruh layanan `systemd --user` (`status`, `start-all`, `stop-all`, `restart-all`, `enable-all`, `disable-all`, 1-klik **Off-Shift Shutdown**, kontrol per-layanan, serta `sync-units`) lengkap dengan visibilitas status `Linger` dan PID WSL2 keep-alive.
+- **Unified Stack Control (`v1.0.9`, Hub 2 & `socctl.py stack`)**: Kontrol terpadu seluruh layanan `systemd --user` (`status`, `start-all`, `stop-all`, `restart-all`, `enable-all`, `disable-all`, 1-klik **Off-Shift Shutdown**, kontrol per-layanan, serta `sync-units`) lengkap dengan visibilitas status `Linger` dan PID WSL2 keep-alive.

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Auto-FP, Playbook Engine, dan Manual Reconciliation — SOC Automation Platform v1.0.8</title>
+  <title>Auto-FP, Playbook Engine, dan Manual Reconciliation — SOC Automation Platform v1.0.9</title>
   <link rel="stylesheet" href="../assets/docs.css">
 </head>
 <body data-base="../">
@@ -35,7 +35,7 @@
  </div>
  <a class="version-pill" href="https://github.com/christiandimasvidillah/soc-automation-releases/releases/latest" target="_blank" rel="noopener">
    <span class="dot-live"></span>
-   <span>v1.0.8</span>
+   <span>v1.0.9</span>
  </a>
   </div>
 </header>
@@ -52,7 +52,7 @@
     <div class="nav-group">
       <div class="nav-group-title">Operasional</div>
       <a class="side-link" href="operations.html">Operasi Harian</a>
-      <a class="side-link" href="tui-reference.html">Referensi Lengkap TUI 7-Hub (v1.0.8 · Gemini · Antigravity Edition)</a>
+      <a class="side-link" href="tui-reference.html">Referensi Lengkap TUI 7-Hub (v1.0.9 · Gemini · Antigravity Edition)</a>
       <a class="side-link" href="notifications-viewers.html">Telegram, Status Viewer, dan Portal Dokumentasi</a>
       <a class="side-link" href="runbooks.html">Runbook Operasional dan Gangguan</a>
     </div>
@@ -104,7 +104,7 @@
 <li><strong>Tidak Memenuhi Syarat</strong>: Bila rule tidak cocok, kondisi belum lengkap, confidence rendah, atau ada blocker, tiket tidak dipaksa ke <code>False Incident</code>/<code>Done</code> dan tetap berada di <code>Waiting for User Confirmation</code> apabila hasil akhirnya <code>MANUAL REVIEW REQUIRED</code>.</li>
 <li><strong>Penyimpanan Atomik &amp; Kandidat</strong>: Disimpan di <code>shared/playbooks/playbooks.json</code> menggunakan <code>fcntl.flock</code> + atomic replace (<code>0600</code>), disertai audit di <code>shared/audit_logs/playbook_changes.jsonl</code> dan <code>playbook_executions.jsonl</code>. Generator kandidat menambang field teknis stabil dari <code>*_sanitized.json</code> dan menyimpannya sebagai <code>CANDIDATE</code> (<code>enabled=false</code>) hingga di-<code>approve</code> secara eksplisit.</li>
 <li><strong>Pattern Mining 100% Non-AI (<code>v0.8.0</code> · <code>soc_automation/playbooks/pattern_miner.py</code>)</strong>: Mendukung penggalian pola berulang dan rekomendasi penanganan deterministik tanpa panggilan Gemini/LLM (<code>socctl.py playbook mine-patterns</code> / <code>recommend</code>) berbasis signature, frekuensi Zone B, sinyal risiko lokal, dan disposisi tervalidasi (<code>STATUS_ASSIGNEE_CONFIRMED</code>), dengan seluruh safety gate <em>fail-closed</em> tetap terjaga.</li>
-<li><strong>Autonomous Playbook Miner, Jira FP Backfill &amp; Approval via Telegram (<code>v1.0.8</code> · <code>soc-playbook-miner.service</code>)</strong>: Layanan latar terjadwal setiap <code>30 menit</code> (<code>PLAYBOOK_MINER_INTERVAL_SECONDS=1800</code>, minimal <code>10</code> FP terkonfirmasi via <code>PLAYBOOK_MINER_MIN_FP</code>) melakukan sinkronisasi label FP &amp; pengambilan/sanitasi <em>Zero-Standing-Raw</em> tautan SIEM dari Jira (<code>jira_fp_backfill.py</code>, batch <code>PLAYBOOK_MINER_JIRA_BACKFILL_BATCH=50</code>, default Non-AI <code>PLAYBOOK_MINER_AI_ASSIST=false</code>) lalu verifikasi adversarial 5-lapisan (<code>0</code> konflik Valid Incident level tiket &amp; level rule di <code>human_analysis_reconcile.sqlite3</code>, <code>0</code> <em>collateral blocker veto</em>, dukungan <code>allow_system_signed</code> ber-kunci vendor + executable non-user-writable serta penguncian ganda user+host <code>twg-upkeep.vbs</code>, dan penolakan severity <code>high</code>/<code>critical</code> maupun field ter-tokenisasi <code>TERM_...</code>). Kandidat tersimpan di <code>PENDING_APPROVAL</code> (<code>enabled=false</code>, <strong>tidak pernah auto-aktif</strong>) dan dikirimkan ke topik Telegram (<code>TELEGRAM_TOPIC_PLAYBOOK_APPROVAL</code> atau <em>fallback</em> <code>TELEGRAM_TOPIC_AUTO_CLOSE</code>) dengan tombol inline <strong>Aktifkan</strong> (promosi atomik + backup <code>0600</code>), <strong>Ulas Lagi</strong> (status <code>REVIEW</code> + evaluasi ulang bertingkat), dan <strong>Tolak</strong> (status <code>REJECTED</code> + <em>suppression</em> permanen di <code>shared/playbook_approval.sqlite3</code> <code>0600</code> yang juga memuat tabel <code>jira_fp_backfill</code>). Seluruh tombol wajib lolos pengecekan <em>fail-closed</em> <code>TELEGRAM_APPROVER_USER_IDS</code> (<code>shared/.env</code>, <em>hot-reload</em>) dan poller tunggal ber-<code>flock</code> (<code>shared/control/telegram_getupdates.lock</code>).</li>
+<li><strong>Autonomous Playbook Miner, Jira FP Backfill &amp; Approval via Telegram (<code>v1.0.9</code> · <code>soc-playbook-miner.service</code>)</strong>: Layanan latar terjadwal setiap <code>30 menit</code> (<code>PLAYBOOK_MINER_INTERVAL_SECONDS=1800</code>, minimal <code>10</code> FP terkonfirmasi via <code>PLAYBOOK_MINER_MIN_FP</code>) melakukan sinkronisasi label FP &amp; pengambilan/sanitasi <em>Zero-Standing-Raw</em> tautan SIEM dari Jira (<code>jira_fp_backfill.py</code>, batch <code>PLAYBOOK_MINER_JIRA_BACKFILL_BATCH=50</code>, default Non-AI <code>PLAYBOOK_MINER_AI_ASSIST=false</code>) lalu verifikasi adversarial 5-lapisan (<code>0</code> konflik Valid Incident level tiket &amp; level rule di <code>human_analysis_reconcile.sqlite3</code>, <code>0</code> <em>collateral blocker veto</em>, dukungan <code>allow_system_signed</code> ber-kunci vendor + executable non-user-writable serta penguncian ganda user+host <code>twg-upkeep.vbs</code>, dan penolakan severity <code>high</code>/<code>critical</code> maupun field ter-tokenisasi <code>TERM_...</code>). Kandidat tersimpan di <code>PENDING_APPROVAL</code> (<code>enabled=false</code>, <strong>tidak pernah auto-aktif</strong>) dan dikirimkan ke topik Telegram (<code>TELEGRAM_TOPIC_PLAYBOOK_APPROVAL</code> atau <em>fallback</em> <code>TELEGRAM_TOPIC_AUTO_CLOSE</code>) dengan tombol inline <strong>Aktifkan</strong> (promosi atomik + backup <code>0600</code>), <strong>Ulas Lagi</strong> (status <code>REVIEW</code> + evaluasi ulang bertingkat), dan <strong>Tolak</strong> (status <code>REJECTED</code> + <em>suppression</em> permanen di <code>shared/playbook_approval.sqlite3</code> <code>0600</code> yang juga memuat tabel <code>jira_fp_backfill</code>). Seluruh tombol wajib lolos pengecekan <em>fail-closed</em> <code>TELEGRAM_APPROVER_USER_IDS</code> (<code>shared/.env</code>, <em>hot-reload</em>) dan poller tunggal ber-<code>flock</code> (<code>shared/control/telegram_getupdates.lock</code>).</li>
 </ul>
 <h2 id="smb-evidence">SMB evidence</h2>
 <p>Rule yang didukung adalah Rare SMB Connection to the Internet. Correlation harus terikat host, process entity, source, destination port, rule, dan time window. Scoped fan-out destination dianalisis sebagai satu cluster.</p>
@@ -123,7 +123,7 @@
  </nav>
  <footer class="footer" style="margin-top:44px;padding:22px 0 0;">
    <div class="footer-inner">
-     <span>SOC Automation Platform v1.0.8 · Dimas Vidillah Christian</span>
+     <span>SOC Automation Platform v1.0.9 · Dimas Vidillah Christian</span>
      <a href="../en/autofp.html">Switch to English</a>
    </div>
  </footer>
