@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Riwayat Versi — SOC Automation Platform v1.2.0</title>
+  <title>Riwayat Versi — SOC Automation Platform v1.3.0</title>
   <link rel="stylesheet" href="../assets/docs.css">
 </head>
 <body data-base="../">
@@ -35,7 +35,7 @@
  </div>
  <a class="version-pill" href="https://github.com/christiandimasvidillah/soc-automation-releases/releases/latest" target="_blank" rel="noopener">
    <span class="dot-live"></span>
-   <span>v1.2.0</span>
+   <span>v1.3.0</span>
  </a>
   </div>
 </header>
@@ -52,7 +52,7 @@
     <div class="nav-group">
       <div class="nav-group-title">Operasional</div>
       <a class="side-link" href="operations.html">Operasi Harian</a>
-      <a class="side-link" href="tui-reference.html">Referensi Lengkap TUI 7-Hub (v1.2.0 · Gemini · Antigravity Edition)</a>
+      <a class="side-link" href="tui-reference.html">Referensi Lengkap TUI 7-Hub (v1.3.0 · Gemini · Antigravity Edition)</a>
       <a class="side-link" href="notifications-viewers.html">Telegram, Status Viewer, dan Portal Dokumentasi</a>
       <a class="side-link" href="runbooks.html">Runbook Operasional dan Gangguan</a>
     </div>
@@ -91,6 +91,8 @@
  </div>
  <article class="doc-article">
    <h1 id="riwayat-versi">Riwayat Versi</h1>
+<h2 id="130-gemini-antigravity-edition-minor-release-unified-regression-suite-observabilitas-karantina-gemini-404-3-repo-release-orchestrator">1.3.0 — Gemini · Antigravity Edition (Minor Release · Unified Regression Suite, Observabilitas Karantina Gemini 404 &amp; 3-Repo Release Orchestrator)</h2>
+<p>Menambahkan <code>scripts/run_regression_suite.py</code> (stdlib) beserta sub-perintah <code>socctl.py verify</code> dan flag opsional <code>socctl.py deploy --verify</code> untuk menyatukan uji regresi lintas-versi (<code>fast</code>/<code>core</code>/<code>all</code>), <code>release_qualification_gate.py</code>, serta pemindaian <em>secret</em> <code>--scan-only</code> dalam satu laporan JSON; menampilkan status karantina 24 jam model Gemini 404 (jumlah dan sisa TTL) secara <em>strictly read-only</em> (<code>0-write</code>, patuh CSP) pada dasbor Telegram <code>soc-control-bot</code> maupun kartu <em>Google Gemini</em> di tab <em>Health</em> Web SIEM Console (<code>127.0.0.1:8765</code>); serta menghadirkan <code>scripts/release_orchestrator.py</code> untuk mengotomatiskan build dan pemindaian 3 arsip rilis, pemulihan arsip patch dari <code>updates/applied/</code> berverifikasi <code>SHA256SUMS</code>, dan audit sinkronisasi wajib 3 repositori GitHub.</p>
 <h2 id="120-gemini-antigravity-edition-minor-release-auto-quarantine-model-gemini-404-24-jam-unified-strict-assignee-guard-opsi-a">1.2.0 — Gemini · Antigravity Edition (Minor Release · Auto-Quarantine Model Gemini 404 24 Jam &amp; Unified Strict Assignee Guard Opsi A)</h2>
 <p>Menambahkan auto-quarantine persisten 24 jam (<code>86400</code> detik) untuk model Gemini yang mengembalikan error <code>404</code> / <code>NOT_FOUND</code> pada <code>gemini_manager.py</code> (disimpan atomik <code>0600</code> di <code>&lt;SOC_ROOT&gt;/shared/gemini_model_quarantine.json</code>, otomatis kedaluwarsa saat <code>time.time() &gt;= expires_at</code>, dilewati pada <code>_discover_models()</code> serta <code>_ordered_usable_models()</code>, diekspos oleh <code>get_rotation_snapshot()</code> dan <code>ai_health.snapshot(..., read_only=True)</code> dengan <code>0</code> disk write, serta mengirim 1x operational alert tersanitasi <code>GEMINI_MODEL_QUARANTINED_404</code> melalui <code>OperationalAlertManager</code> dengan field <code>model</code> &amp; <code>quarantine_hours=24</code>); serta menyatukan strict assignee guard Opsi A lintas seluruh jalur (<code>jira_client.py</code> <code>is_owned_by_other_analyst</code> &amp; <code>is_assignee_takeover_allowed</code>, dipindahkan di atas cabang <code>disposition_statuses</code> pada <code>worker_manager.py</code> untuk melindungi status Open, L1 Analysis, Waiting, <code>False Incident</code>, <code>False Positive</code>, <code>Valid Threat</code>, dan <code>Valid Incident</code>, serta diterapkan pada <code>autofp_service.poll_once()</code> dengan <code>fields=['key', 'status', 'assignee']</code> agar tiket milik analis lain di-skip ketika <code>jira_assignee_takeover=OFF</code>).</p>
 <h2 id="110-gemini-antigravity-edition-minor-release-assignee-takeover-toggle-unified-shift-auto-start-telegram-control-panel-v33">1.1.0 — Gemini · Antigravity Edition (Minor Release · Assignee Takeover Toggle, Unified Shift Auto-Start &amp; Telegram Control Panel v3.3)</h2>
@@ -168,7 +170,7 @@
  </nav>
  <footer class="footer" style="margin-top:44px;padding:22px 0 0;">
    <div class="footer-inner">
-     <span>SOC Automation Platform v1.2.0 · Dimas Vidillah Christian</span>
+     <span>SOC Automation Platform v1.3.0 · Dimas Vidillah Christian</span>
      <a href="../en/version-history.html">Switch to English</a>
    </div>
  </footer>
@@ -176,6 +178,7 @@
 
   <aside class="toc-rail" aria-label="On this page">
  <div class="toc-title">Di Halaman Ini</div>
+    <a class="toc-link lvl-2" href="#130-gemini-antigravity-edition-minor-release-unified-regression-suite-observabilitas-karantina-gemini-404-3-repo-release-orchestrator">1.3.0 — Gemini · Antigravity Edition (Minor Release · Unified Regression Suite, Observabilitas Karantina Gemini 404 &amp;amp; 3-Repo Release Orchestrator)</a>
     <a class="toc-link lvl-2" href="#120-gemini-antigravity-edition-minor-release-auto-quarantine-model-gemini-404-24-jam-unified-strict-assignee-guard-opsi-a">1.2.0 — Gemini · Antigravity Edition (Minor Release · Auto-Quarantine Model Gemini 404 24 Jam &amp;amp; Unified Strict Assignee Guard Opsi A)</a>
     <a class="toc-link lvl-2" href="#110-gemini-antigravity-edition-minor-release-assignee-takeover-toggle-unified-shift-auto-start-telegram-control-panel-v33">1.1.0 — Gemini · Antigravity Edition (Minor Release · Assignee Takeover Toggle, Unified Shift Auto-Start &amp;amp; Telegram Control Panel v3.3)</a>
     <a class="toc-link lvl-2" href="#109-gemini-antigravity-edition-ga-patch-stack-health-watchdog-telemetri-stack-read-only-polesan-tui">1.0.9 — Gemini · Antigravity Edition (GA Patch · Stack Health Watchdog, Telemetri Stack Read-Only &amp;amp; Polesan TUI)</a>
