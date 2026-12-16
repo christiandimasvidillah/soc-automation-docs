@@ -14,6 +14,7 @@
 - `soc_learning_observer`: non-mutating learning observation recorder.
 - `telegram_notification`: operator Telegram alerts.
 - `status_web_viewer`: local read-only status viewer (`127.0.0.1:8765`).
+- `jira_assignee_takeover`: controls takeover of Jira tickets already owned by another analyst (default `OFF`; Option A strict guard across Intake, Disposition, and Auto-FP `Waiting`).
 
 > **`v0.4.0` Note**: The local runtime `documentation_viewer` (`:8766`) was permanently retired and automatically migrated out of `feature_flags.json`. Official bilingual documentation is served via GitHub Pages (`https://christiandimasvidillah.github.io/soc-automation-docs/` or `socctl.py docs`).
 
@@ -31,6 +32,14 @@ Through **`[F] Feature Control Center` → `Gemini API & Model Center`** (or CLI
 - **`gemini probe` (Zero-Token Discovery)**: invokes live `models.list()` to compare account-enabled `generateContent` models against the configured SOC candidate chain (`AVAILABLE` vs `NOT_LISTED`).
 - **`gemini probe --generate` (Live Quota/Readiness Ping)**: runs a minimal readiness check across candidate models and classifies each model as `READY`, `QUOTA_LIMITED` (`429`), `OVERLOADED` (`503`), `UNAVAILABLE` (`404`), or `AUTH_INVALID` (`401`/`403`) with automatic secret redaction.
 - **`gemini set-key` & `gemini audit`**: rotates `GEMINI_API_KEY` via hidden input (`getpass`/`--stdin`), writes `shared/.env` atomically (`0600`), triggers client hot-reload, and inspects fingerprint-only rotation audit logs.
+
+## 24-Hour Auto-Quarantine for Gemini 404 Models (`v1.2.0`)
+
+Starting in **`v1.2.0`**, `gemini_manager.py` separates `404` / `NOT_FOUND` errors (`_is_model_not_found_error`) from generic unavailable errors:
+
+- **Atomic `0600` Persistent Quarantine**: Models returning `404` / `NOT_FOUND` are persisted in `<SOC_ROOT>/shared/gemini_model_quarantine.json` (`tempfile` + `chmod 0600` + `os.replace`) with an `86400`-second TTL (`quarantined_at`, `expires_at`, `reason`, `alert_sent_at`), excluded from `_discover_models()` and `_ordered_usable_models()` until `time.time() >= expires_at`, and automatically restored upon expiry.
+- **Strictly Read-Only Observability (`0-write`)**: `get_rotation_snapshot()` and `ai_health.snapshot(..., read_only=True)` expose `quarantined_models` with `remaining_ttl_seconds` and exclude active quarantined models from the candidate list with zero disk writes.
+- **1x Sanitized Operational Alert**: Dispatches at most one Telegram alert per model per 24h window (`code="GEMINI_MODEL_QUARANTINED_404"`, `component="gemini_manager"`, `severity="WARNING"`, `fingerprint=f"gemini_404:{model_name}"`, `dedupe_seconds=86400`) carrying `model` and `quarantine_hours=24`, without interrupting fallback rotation when alert delivery errors occur.
 
 ## Profiles
 

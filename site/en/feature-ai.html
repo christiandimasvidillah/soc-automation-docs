@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Feature and AI Control Center — SOC Automation Platform v1.1.0</title>
+  <title>Feature and AI Control Center — SOC Automation Platform v1.2.0</title>
   <link rel="stylesheet" href="../assets/docs.css">
 </head>
 <body data-base="../">
@@ -35,7 +35,7 @@
  </div>
  <a class="version-pill" href="https://github.com/christiandimasvidillah/soc-automation-releases/releases/latest" target="_blank" rel="noopener">
    <span class="dot-live"></span>
-   <span>v1.1.0</span>
+   <span>v1.2.0</span>
  </a>
   </div>
 </header>
@@ -52,7 +52,7 @@
     <div class="nav-group">
       <div class="nav-group-title">Core Operations</div>
       <a class="side-link" href="operations.html">Daily Operations</a>
-      <a class="side-link" href="tui-reference.html">Complete 7-Hub TUI Reference (v1.1.0 · Gemini · Antigravity Edition)</a>
+      <a class="side-link" href="tui-reference.html">Complete 7-Hub TUI Reference (v1.2.0 · Gemini · Antigravity Edition)</a>
       <a class="side-link" href="notifications-viewers.html">Telegram, Status Viewer, and Official Documentation Portal</a>
       <a class="side-link" href="runbooks.html">Operational and Incident Runbooks</a>
     </div>
@@ -105,6 +105,7 @@
 <li><code>soc_learning_observer</code>: non-mutating learning observation recorder.</li>
 <li><code>telegram_notification</code>: operator Telegram alerts.</li>
 <li><code>status_web_viewer</code>: local read-only status viewer (<code>127.0.0.1:8765</code>).</li>
+<li><code>jira_assignee_takeover</code>: controls takeover of Jira tickets already owned by another analyst (default <code>OFF</code>; Option A strict guard across Intake, Disposition, and Auto-FP <code>Waiting</code>).</li>
 </ul>
 <blockquote>
 <p><strong><code>v0.4.0</code> Note</strong>: The local runtime <code>documentation_viewer</code> (<code>:8766</code>) was permanently retired and automatically migrated out of <code>feature_flags.json</code>. Official bilingual documentation is served via GitHub Pages (<code>https://christiandimasvidillah.github.io/soc-automation-docs/</code> or <code>socctl.py docs</code>).</p>
@@ -122,6 +123,13 @@
 <li><strong><code>gemini probe</code> (Zero-Token Discovery)</strong>: invokes live <code>models.list()</code> to compare account-enabled <code>generateContent</code> models against the configured SOC candidate chain (<code>AVAILABLE</code> vs <code>NOT_LISTED</code>).</li>
 <li><strong><code>gemini probe --generate</code> (Live Quota/Readiness Ping)</strong>: runs a minimal readiness check across candidate models and classifies each model as <code>READY</code>, <code>QUOTA_LIMITED</code> (<code>429</code>), <code>OVERLOADED</code> (<code>503</code>), <code>UNAVAILABLE</code> (<code>404</code>), or <code>AUTH_INVALID</code> (<code>401</code>/<code>403</code>) with automatic secret redaction.</li>
 <li><strong><code>gemini set-key</code> &amp; <code>gemini audit</code></strong>: rotates <code>GEMINI_API_KEY</code> via hidden input (<code>getpass</code>/<code>--stdin</code>), writes <code>shared/.env</code> atomically (<code>0600</code>), triggers client hot-reload, and inspects fingerprint-only rotation audit logs.</li>
+</ul>
+<h2 id="24-hour-auto-quarantine-for-gemini-404-models-v120">24-Hour Auto-Quarantine for Gemini 404 Models (<code>v1.2.0</code>)</h2>
+<p>Starting in <strong><code>v1.2.0</code></strong>, <code>gemini_manager.py</code> separates <code>404</code> / <code>NOT_FOUND</code> errors (<code>_is_model_not_found_error</code>) from generic unavailable errors:</p>
+<ul>
+<li><strong>Atomic <code>0600</code> Persistent Quarantine</strong>: Models returning <code>404</code> / <code>NOT_FOUND</code> are persisted in <code>&lt;SOC_ROOT&gt;/shared/gemini_model_quarantine.json</code> (<code>tempfile</code> + <code>chmod 0600</code> + <code>os.replace</code>) with an <code>86400</code>-second TTL (<code>quarantined_at</code>, <code>expires_at</code>, <code>reason</code>, <code>alert_sent_at</code>), excluded from <code>_discover_models()</code> and <code>_ordered_usable_models()</code> until <code>time.time() &gt;= expires_at</code>, and automatically restored upon expiry.</li>
+<li><strong>Strictly Read-Only Observability (<code>0-write</code>)</strong>: <code>get_rotation_snapshot()</code> and <code>ai_health.snapshot(..., read_only=True)</code> expose <code>quarantined_models</code> with <code>remaining_ttl_seconds</code> and exclude active quarantined models from the candidate list with zero disk writes.</li>
+<li><strong>1x Sanitized Operational Alert</strong>: Dispatches at most one Telegram alert per model per 24h window (<code>code="GEMINI_MODEL_QUARANTINED_404"</code>, <code>component="gemini_manager"</code>, <code>severity="WARNING"</code>, <code>fingerprint=f"gemini_404:{model_name}"</code>, <code>dedupe_seconds=86400</code>) carrying <code>model</code> and <code>quarantine_hours=24</code>, without interrupting fallback rotation when alert delivery errors occur.</li>
 </ul>
 <h2 id="profiles">Profiles</h2>
 <h3 id="full_automation">FULL_AUTOMATION</h3>
@@ -149,7 +157,7 @@
  </nav>
  <footer class="footer" style="margin-top:44px;padding:22px 0 0;">
    <div class="footer-inner">
-     <span>SOC Automation Platform v1.1.0 · Dimas Vidillah Christian</span>
+     <span>SOC Automation Platform v1.2.0 · Dimas Vidillah Christian</span>
      <a href="../id/feature-ai.html">Switch to Bahasa Indonesia</a>
    </div>
  </footer>
@@ -160,6 +168,7 @@
     <a class="toc-link lvl-2" href="#individual-features">Individual features</a>
     <a class="toc-link lvl-2" href="#token-saving-hybrid-resolution-manual-review-policy-gemini-antigravity-edition">Token-Saving Hybrid Resolution &amp;amp; Manual Review Policy (Gemini · Antigravity Edition)</a>
     <a class="toc-link lvl-2" href="#gemini-api-model-center-key-rotation-live-quota-probe">Gemini API &amp;amp; Model Center (Key Rotation &amp;amp; Live Quota Probe)</a>
+    <a class="toc-link lvl-2" href="#24-hour-auto-quarantine-for-gemini-404-models-v120">24-Hour Auto-Quarantine for Gemini 404 Models (v1.2.0)</a>
     <a class="toc-link lvl-2" href="#profiles">Profiles</a>
     <a class="toc-link lvl-3" href="#full_automation">FULL_AUTOMATION</a>
     <a class="toc-link lvl-3" href="#jira_intake_only">JIRA_INTAKE_ONLY</a>

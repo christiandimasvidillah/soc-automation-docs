@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Version History — SOC Automation Platform v1.1.0</title>
+  <title>Version History — SOC Automation Platform v1.2.0</title>
   <link rel="stylesheet" href="../assets/docs.css">
 </head>
 <body data-base="../">
@@ -35,7 +35,7 @@
  </div>
  <a class="version-pill" href="https://github.com/christiandimasvidillah/soc-automation-releases/releases/latest" target="_blank" rel="noopener">
    <span class="dot-live"></span>
-   <span>v1.1.0</span>
+   <span>v1.2.0</span>
  </a>
   </div>
 </header>
@@ -52,7 +52,7 @@
     <div class="nav-group">
       <div class="nav-group-title">Core Operations</div>
       <a class="side-link" href="operations.html">Daily Operations</a>
-      <a class="side-link" href="tui-reference.html">Complete 7-Hub TUI Reference (v1.1.0 · Gemini · Antigravity Edition)</a>
+      <a class="side-link" href="tui-reference.html">Complete 7-Hub TUI Reference (v1.2.0 · Gemini · Antigravity Edition)</a>
       <a class="side-link" href="notifications-viewers.html">Telegram, Status Viewer, and Official Documentation Portal</a>
       <a class="side-link" href="runbooks.html">Operational and Incident Runbooks</a>
     </div>
@@ -91,6 +91,8 @@
  </div>
  <article class="doc-article">
    <h1 id="version-history">Version History</h1>
+<h2 id="120-gemini-antigravity-edition-minor-release-24h-gemini-404-auto-quarantine-option-a-unified-strict-assignee-guard">1.2.0 — Gemini · Antigravity Edition (Minor Release · 24h Gemini 404 Auto-Quarantine &amp; Option A Unified Strict Assignee Guard)</h2>
+<p>Adds persistent 24-hour (<code>86400</code>s) auto-quarantine for Gemini models returning <code>404</code> / <code>NOT_FOUND</code> in <code>gemini_manager.py</code> (persisted atomically at mode <code>0600</code> in <code>&lt;SOC_ROOT&gt;/shared/gemini_model_quarantine.json</code>, auto-expiring at <code>time.time() &gt;= expires_at</code>, excluded from <code>_discover_models()</code> and <code>_ordered_usable_models()</code>, surfaced in <code>get_rotation_snapshot()</code> and strictly <code>0-write</code> <code>ai_health.snapshot(..., read_only=True)</code>, and emitting 1x sanitized <code>GEMINI_MODEL_QUARANTINED_404</code> alert via <code>OperationalAlertManager</code> with <code>model</code> and <code>quarantine_hours=24</code>); and unifies the Option A strict assignee guard across all processing paths (<code>is_owned_by_other_analyst</code> and <code>is_assignee_takeover_allowed</code> in <code>jira_client.py</code>, enforced ahead of <code>disposition_statuses</code> in <code>worker_manager.py</code> across Open, L1 Analysis, Waiting, <code>False Incident</code>, <code>False Positive</code>, <code>Valid Threat</code>, and <code>Valid Incident</code>, and enforced in <code>autofp_service.poll_once()</code> with <code>fields=['key', 'status', 'assignee']</code> to skip analyst-owned <code>Waiting</code> items whenever <code>jira_assignee_takeover=OFF</code>).</p>
 <h2 id="110-gemini-antigravity-edition-minor-release-assignee-takeover-toggle-unified-shift-auto-start-telegram-control-panel-v33">1.1.0 — Gemini · Antigravity Edition (Minor Release · Assignee Takeover Toggle, Unified Shift Auto-Start &amp; Telegram Control Panel v3.3)</h2>
 <p>Adds the <code>jira_assignee_takeover</code> feature flag (default <code>OFF</code>) in <code>feature_control.py</code> backed by a 2-layer race-safe guard (<code>worker_manager.py</code> &amp; <code>jira_client.py</code>) so Jira tickets already assigned to another analyst are skipped automatically unless explicitly toggled <code>ON</code> from TUI Hub 2 or Telegram Control Panel without restarting services; aligns <code>Start All</code> and <code>Restart All</code> across TUI, <code>socctl</code> CLI, and Telegram Control Panel to automatically enable <code>systemd --user</code> auto-start (<code>ALL_ENABLED</code>) while <code>Stop All</code> disables auto-start (<code>ALL_DISABLED</code>) for clean Off-Shift posture; consolidates <code>scripts/soc_control_bot.py</code> into the main repository with a mobile-friendly <code>4 × 2</code> inline grid, live <code>Takeover: ON/OFF</code> toggle, direct <code>socctl.py stack</code> execution, <code>httpx</code> secret-log suppression, and <code>systemd</code>-state-aware Watchdog alerts (silent during <code>OFF_SHIFT</code>, single alert on crash or OOM); and removes retired <code>gemini-4-argon</code> (<code>404 NOT_FOUND</code>) from the fallback rotation list so all 18 configured models remain <code>AVAILABLE</code>.</p>
 <h2 id="109-gemini-antigravity-edition-ga-patch-stack-health-watchdog-read-only-web-stack-telemetry-tui-polish">1.0.9 — Gemini · Antigravity Edition (GA Patch · Stack Health Watchdog, Read-Only Web Stack Telemetry &amp; TUI Polish)</h2>
@@ -166,7 +168,7 @@
  </nav>
  <footer class="footer" style="margin-top:44px;padding:22px 0 0;">
    <div class="footer-inner">
-     <span>SOC Automation Platform v1.1.0 · Dimas Vidillah Christian</span>
+     <span>SOC Automation Platform v1.2.0 · Dimas Vidillah Christian</span>
      <a href="../id/version-history.html">Switch to Bahasa Indonesia</a>
    </div>
  </footer>
@@ -174,6 +176,7 @@
 
   <aside class="toc-rail" aria-label="On this page">
  <div class="toc-title">On This Page</div>
+    <a class="toc-link lvl-2" href="#120-gemini-antigravity-edition-minor-release-24h-gemini-404-auto-quarantine-option-a-unified-strict-assignee-guard">1.2.0 — Gemini · Antigravity Edition (Minor Release · 24h Gemini 404 Auto-Quarantine &amp;amp; Option A Unified Strict Assignee Guard)</a>
     <a class="toc-link lvl-2" href="#110-gemini-antigravity-edition-minor-release-assignee-takeover-toggle-unified-shift-auto-start-telegram-control-panel-v33">1.1.0 — Gemini · Antigravity Edition (Minor Release · Assignee Takeover Toggle, Unified Shift Auto-Start &amp;amp; Telegram Control Panel v3.3)</a>
     <a class="toc-link lvl-2" href="#109-gemini-antigravity-edition-ga-patch-stack-health-watchdog-read-only-web-stack-telemetry-tui-polish">1.0.9 — Gemini · Antigravity Edition (GA Patch · Stack Health Watchdog, Read-Only Web Stack Telemetry &amp;amp; TUI Polish)</a>
     <a class="toc-link lvl-2" href="#108-gemini-antigravity-edition-ga-patch-unified-stack-control-hardened-wsl2-keep-alive">1.0.8 — Gemini · Antigravity Edition (GA Patch · Unified Stack Control &amp;amp; Hardened WSL2 Keep-Alive)</a>

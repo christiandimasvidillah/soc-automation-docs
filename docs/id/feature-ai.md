@@ -14,6 +14,7 @@
 - `soc_learning_observer`: pencatatan observasi pembelajaran non-mutasi.
 - `telegram_notification`: notifikasi operator via Telegram.
 - `status_web_viewer`: status viewer lokal (`127.0.0.1:8765`, strict read-only).
+- `jira_assignee_takeover`: kontrol pengambilalihan tiket Jira yang sudah dimiliki analis lain (default `OFF`; penjagaan ketat Opsi A lintas Intake, Disposition, dan Auto-FP `Waiting`).
 
 > **Catatan `v0.4.0`**: Layanan lokal `documentation_viewer` (`:8766`) telah dipensiunkan permanen dan dimigrasikan keluar dari `feature_flags.json`. Seluruh dokumentasi resmi diakses melalui GitHub Pages (`https://christiandimasvidillah.github.io/soc-automation-docs/` atau `socctl.py docs`).
 
@@ -31,6 +32,14 @@ Melalui **`[F] Feature Control Center` → `Gemini API & Model Center`** (atau C
 - **`gemini probe` (Zero-Token Discovery)**: memanggil `models.list()` secara live untuk memetakan daftar model aktif pada akun yang mendukung `generateContent` terhadap rantai kandidat SOC (`AVAILABLE` vs `NOT_LISTED`).
 - **`gemini probe --generate` (Live Quota/Readiness Ping)**: menjalankan uji kesiapan hemat token pada model kandidat dan mengklasifikasikan status secara presisi menjadi `READY`, `QUOTA_LIMITED` (`429`), `OVERLOADED` (`503`), `UNAVAILABLE` (`404`), atau `AUTH_INVALID` (`401`/`403`) dengan redaksi rahasia penuh.
 - **`gemini set-key` & `gemini audit`**: merotasi `GEMINI_API_KEY` via input tersembunyi (`getpass`/`--stdin`), menulis atomik `0600` ke `shared/.env`, memicu hot-reload client, dan meninjau riwayat sidik jari rotasi.
+
+## Auto-Quarantine 24 Jam untuk Model Gemini 404 (`v1.2.0`)
+
+Mulai **`v1.2.0`**, `gemini_manager.py` memisahkan error `404` / `NOT_FOUND` (`_is_model_not_found_error`) dari error sementara lain:
+
+- **Karantina Persisten Atomik `0600`**: Model yang mengembalikan `404` / `NOT_FOUND` disimpan ke `<SOC_ROOT>/shared/gemini_model_quarantine.json` (`tempfile` + `chmod 0600` + `os.replace`) dengan TTL `86400` detik (`quarantined_at`, `expires_at`, `reason`, `alert_sent_at`), dilewati dalam `_discover_models()` maupun `_ordered_usable_models()` hingga `time.time() >= expires_at`, lalu pulih otomatis ketika jendela 24 jam berakhir.
+- **Observabilitas Strictly Read-Only (`0-write`)**: `get_rotation_snapshot()` dan `ai_health.snapshot(..., read_only=True)` mengekspos `quarantined_models` beserta `remaining_ttl_seconds` serta menyaring model terkarantina dari daftar kandidat aktif tanpa menulis ke disk.
+- **1x Operational Alert Tersanitasi**: Mengirimkan maksimal 1 notifikasi Telegram per model per jendela 24 jam (`code="GEMINI_MODEL_QUARANTINED_404"`, `component="gemini_manager"`, `severity="WARNING"`, `fingerprint=f"gemini_404:{model_name}"`, `dedupe_seconds=86400`) berisi `model` & `quarantine_hours=24` tanpa menghambat rotasi fallback jika pengiriman alert gagal.
 
 ## Profile
 

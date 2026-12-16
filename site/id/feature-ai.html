@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Feature dan AI Control Center — SOC Automation Platform v1.1.0</title>
+  <title>Feature dan AI Control Center — SOC Automation Platform v1.2.0</title>
   <link rel="stylesheet" href="../assets/docs.css">
 </head>
 <body data-base="../">
@@ -35,7 +35,7 @@
  </div>
  <a class="version-pill" href="https://github.com/christiandimasvidillah/soc-automation-releases/releases/latest" target="_blank" rel="noopener">
    <span class="dot-live"></span>
-   <span>v1.1.0</span>
+   <span>v1.2.0</span>
  </a>
   </div>
 </header>
@@ -52,7 +52,7 @@
     <div class="nav-group">
       <div class="nav-group-title">Operasional</div>
       <a class="side-link" href="operations.html">Operasi Harian</a>
-      <a class="side-link" href="tui-reference.html">Referensi Lengkap TUI 7-Hub (v1.1.0 · Gemini · Antigravity Edition)</a>
+      <a class="side-link" href="tui-reference.html">Referensi Lengkap TUI 7-Hub (v1.2.0 · Gemini · Antigravity Edition)</a>
       <a class="side-link" href="notifications-viewers.html">Telegram, Status Viewer, dan Portal Dokumentasi</a>
       <a class="side-link" href="runbooks.html">Runbook Operasional dan Gangguan</a>
     </div>
@@ -105,6 +105,7 @@
 <li><code>soc_learning_observer</code>: pencatatan observasi pembelajaran non-mutasi.</li>
 <li><code>telegram_notification</code>: notifikasi operator via Telegram.</li>
 <li><code>status_web_viewer</code>: status viewer lokal (<code>127.0.0.1:8765</code>, strict read-only).</li>
+<li><code>jira_assignee_takeover</code>: kontrol pengambilalihan tiket Jira yang sudah dimiliki analis lain (default <code>OFF</code>; penjagaan ketat Opsi A lintas Intake, Disposition, dan Auto-FP <code>Waiting</code>).</li>
 </ul>
 <blockquote>
 <p><strong>Catatan <code>v0.4.0</code></strong>: Layanan lokal <code>documentation_viewer</code> (<code>:8766</code>) telah dipensiunkan permanen dan dimigrasikan keluar dari <code>feature_flags.json</code>. Seluruh dokumentasi resmi diakses melalui GitHub Pages (<code>https://christiandimasvidillah.github.io/soc-automation-docs/</code> atau <code>socctl.py docs</code>).</p>
@@ -122,6 +123,13 @@
 <li><strong><code>gemini probe</code> (Zero-Token Discovery)</strong>: memanggil <code>models.list()</code> secara live untuk memetakan daftar model aktif pada akun yang mendukung <code>generateContent</code> terhadap rantai kandidat SOC (<code>AVAILABLE</code> vs <code>NOT_LISTED</code>).</li>
 <li><strong><code>gemini probe --generate</code> (Live Quota/Readiness Ping)</strong>: menjalankan uji kesiapan hemat token pada model kandidat dan mengklasifikasikan status secara presisi menjadi <code>READY</code>, <code>QUOTA_LIMITED</code> (<code>429</code>), <code>OVERLOADED</code> (<code>503</code>), <code>UNAVAILABLE</code> (<code>404</code>), atau <code>AUTH_INVALID</code> (<code>401</code>/<code>403</code>) dengan redaksi rahasia penuh.</li>
 <li><strong><code>gemini set-key</code> &amp; <code>gemini audit</code></strong>: merotasi <code>GEMINI_API_KEY</code> via input tersembunyi (<code>getpass</code>/<code>--stdin</code>), menulis atomik <code>0600</code> ke <code>shared/.env</code>, memicu hot-reload client, dan meninjau riwayat sidik jari rotasi.</li>
+</ul>
+<h2 id="auto-quarantine-24-jam-untuk-model-gemini-404-v120">Auto-Quarantine 24 Jam untuk Model Gemini 404 (<code>v1.2.0</code>)</h2>
+<p>Mulai <strong><code>v1.2.0</code></strong>, <code>gemini_manager.py</code> memisahkan error <code>404</code> / <code>NOT_FOUND</code> (<code>_is_model_not_found_error</code>) dari error sementara lain:</p>
+<ul>
+<li><strong>Karantina Persisten Atomik <code>0600</code></strong>: Model yang mengembalikan <code>404</code> / <code>NOT_FOUND</code> disimpan ke <code>&lt;SOC_ROOT&gt;/shared/gemini_model_quarantine.json</code> (<code>tempfile</code> + <code>chmod 0600</code> + <code>os.replace</code>) dengan TTL <code>86400</code> detik (<code>quarantined_at</code>, <code>expires_at</code>, <code>reason</code>, <code>alert_sent_at</code>), dilewati dalam <code>_discover_models()</code> maupun <code>_ordered_usable_models()</code> hingga <code>time.time() &gt;= expires_at</code>, lalu pulih otomatis ketika jendela 24 jam berakhir.</li>
+<li><strong>Observabilitas Strictly Read-Only (<code>0-write</code>)</strong>: <code>get_rotation_snapshot()</code> dan <code>ai_health.snapshot(..., read_only=True)</code> mengekspos <code>quarantined_models</code> beserta <code>remaining_ttl_seconds</code> serta menyaring model terkarantina dari daftar kandidat aktif tanpa menulis ke disk.</li>
+<li><strong>1x Operational Alert Tersanitasi</strong>: Mengirimkan maksimal 1 notifikasi Telegram per model per jendela 24 jam (<code>code="GEMINI_MODEL_QUARANTINED_404"</code>, <code>component="gemini_manager"</code>, <code>severity="WARNING"</code>, <code>fingerprint=f"gemini_404:{model_name}"</code>, <code>dedupe_seconds=86400</code>) berisi <code>model</code> &amp; <code>quarantine_hours=24</code> tanpa menghambat rotasi fallback jika pengiriman alert gagal.</li>
 </ul>
 <h2 id="profile">Profile</h2>
 <h3 id="full_automation">FULL_AUTOMATION</h3>
@@ -149,7 +157,7 @@
  </nav>
  <footer class="footer" style="margin-top:44px;padding:22px 0 0;">
    <div class="footer-inner">
-     <span>SOC Automation Platform v1.1.0 · Dimas Vidillah Christian</span>
+     <span>SOC Automation Platform v1.2.0 · Dimas Vidillah Christian</span>
      <a href="../en/feature-ai.html">Switch to English</a>
    </div>
  </footer>
@@ -160,6 +168,7 @@
     <a class="toc-link lvl-2" href="#fitur-individual">Fitur individual</a>
     <a class="toc-link lvl-2" href="#resolusi-hybrid-hemat-token-perilaku-manual-review-gemini-antigravity-edition">Resolusi Hybrid Hemat Token &amp;amp; Perilaku Manual Review (Gemini · Antigravity Edition)</a>
     <a class="toc-link lvl-2" href="#gemini-api-model-center-rotasi-key-live-quota-probe">Gemini API &amp;amp; Model Center (Rotasi Key &amp;amp; Live Quota Probe)</a>
+    <a class="toc-link lvl-2" href="#auto-quarantine-24-jam-untuk-model-gemini-404-v120">Auto-Quarantine 24 Jam untuk Model Gemini 404 (v1.2.0)</a>
     <a class="toc-link lvl-2" href="#profile">Profile</a>
     <a class="toc-link lvl-3" href="#full_automation">FULL_AUTOMATION</a>
     <a class="toc-link lvl-3" href="#jira_intake_only">JIRA_INTAKE_ONLY</a>
