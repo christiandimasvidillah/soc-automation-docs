@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Riwayat Versi — SOC Automation Platform v1.0.9</title>
+  <title>Riwayat Versi — SOC Automation Platform v1.1.0</title>
   <link rel="stylesheet" href="../assets/docs.css">
 </head>
 <body data-base="../">
@@ -35,7 +35,7 @@
  </div>
  <a class="version-pill" href="https://github.com/christiandimasvidillah/soc-automation-releases/releases/latest" target="_blank" rel="noopener">
    <span class="dot-live"></span>
-   <span>v1.0.9</span>
+   <span>v1.1.0</span>
  </a>
   </div>
 </header>
@@ -52,7 +52,7 @@
     <div class="nav-group">
       <div class="nav-group-title">Operasional</div>
       <a class="side-link" href="operations.html">Operasi Harian</a>
-      <a class="side-link" href="tui-reference.html">Referensi Lengkap TUI 7-Hub (v1.0.9 · Gemini · Antigravity Edition)</a>
+      <a class="side-link" href="tui-reference.html">Referensi Lengkap TUI 7-Hub (v1.1.0 · Gemini · Antigravity Edition)</a>
       <a class="side-link" href="notifications-viewers.html">Telegram, Status Viewer, dan Portal Dokumentasi</a>
       <a class="side-link" href="runbooks.html">Runbook Operasional dan Gangguan</a>
     </div>
@@ -91,6 +91,8 @@
  </div>
  <article class="doc-article">
    <h1 id="riwayat-versi">Riwayat Versi</h1>
+<h2 id="110-gemini-antigravity-edition-minor-release-assignee-takeover-toggle-unified-shift-auto-start-telegram-control-panel-v33">1.1.0 — Gemini · Antigravity Edition (Minor Release · Assignee Takeover Toggle, Unified Shift Auto-Start &amp; Telegram Control Panel v3.3)</h2>
+<p>Menambahkan sakelar fitur <code>jira_assignee_takeover</code> (default <code>OFF</code>) pada <code>feature_control.py</code> dengan perlindungan 2 lapis (<code>worker_manager.py</code> &amp; <code>jira_client.py</code>) anti <em>race condition</em> agar tiket Jira yang sudah ditangani analis lain otomatis di-<em>skip</em> kecuali diaktifkan eksplisit lewat TUI Hub 2 atau Telegram Control Panel tanpa perlu restart layanan; menyelaraskan <code>Start All</code> dan <code>Restart All</code> di TUI, CLI <code>socctl</code>, serta bot Telegram agar otomatis mengaktifkan <code>systemd --user enable</code> (<code>ALL_ENABLED</code>) dan <code>Stop All</code> menonaktifkan auto-start (<code>ALL_DISABLED</code>) untuk mode Off-Shift; mengonsolidasikan <code>scripts/soc_control_bot.py</code> ke repositori utama dengan tata letak tombol <code>4 × 2</code> ramah layar ponsel, toggle langsung <code>Takeover: ON/OFF</code>, eksekusi langsung ke <code>socctl.py stack</code>, redaksi log <em>secret</em> <code>httpx</code>, dan Watchdog berbasis status <code>systemd</code> (hening saat <code>OFF_SHIFT</code>, peringatan tunggal hanya saat <em>crash</em> atau OOM); serta menghapus model nonaktif <code>gemini-4-argon</code> (<code>404 NOT_FOUND</code>) dari rotasi fallback sehingga seluruh 18 model cadangan tetap <code>AVAILABLE</code>.</p>
 <h2 id="109-gemini-antigravity-edition-ga-patch-stack-health-watchdog-telemetri-stack-read-only-polesan-tui">1.0.9 — Gemini · Antigravity Edition (GA Patch · Stack Health Watchdog, Telemetri Stack Read-Only &amp; Polesan TUI)</h2>
 <p>Memperbaiki tumpang-tindih baris 2 pada viewer TUI (<code>app.py</code>), menampilkan telemetri <strong>Unified Stack Control</strong> secara <em>strictly read-only</em> (<code>/api/stack</code> dan <code>/api/services</code>) sebagai kartu ringkasan patuh CSP di tab Health Web SIEM Console (<code>127.0.0.1:8765</code>), menambahkan <strong>Stack Health Watchdog</strong> sadar Off-Shift (<code>soc_automation/stack_watchdog.py</code>, <code>socctl.py stack watchdog</code>, dan TUI Hub 2) dengan notifikasi tersanitasi ke <code>TELEGRAM_TOPIC_OPS_HEALTH</code> saat unit inti mati atau mengalami <em>restart loop</em> (<code>NRestarts</code>), menyediakan <code>scripts/run_regression_suite.py</code> (stdlib) dan <code>scripts/release_orchestrator.py</code>, serta menyempurnakan <code>build_full_local_installer.py --output</code> agar menerima path file <code>.zip</code> maupun direktori.</p>
 <h2 id="108-gemini-antigravity-edition-ga-patch-unified-stack-control-hardened-wsl2-keep-alive">1.0.8 — Gemini · Antigravity Edition (GA Patch · Unified Stack Control &amp; Hardened WSL2 Keep-Alive)</h2>
@@ -164,7 +166,7 @@
  </nav>
  <footer class="footer" style="margin-top:44px;padding:22px 0 0;">
    <div class="footer-inner">
-     <span>SOC Automation Platform v1.0.9 · Dimas Vidillah Christian</span>
+     <span>SOC Automation Platform v1.1.0 · Dimas Vidillah Christian</span>
      <a href="../en/version-history.html">Switch to English</a>
    </div>
  </footer>
@@ -172,6 +174,7 @@
 
   <aside class="toc-rail" aria-label="On this page">
  <div class="toc-title">Di Halaman Ini</div>
+    <a class="toc-link lvl-2" href="#110-gemini-antigravity-edition-minor-release-assignee-takeover-toggle-unified-shift-auto-start-telegram-control-panel-v33">1.1.0 — Gemini · Antigravity Edition (Minor Release · Assignee Takeover Toggle, Unified Shift Auto-Start &amp;amp; Telegram Control Panel v3.3)</a>
     <a class="toc-link lvl-2" href="#109-gemini-antigravity-edition-ga-patch-stack-health-watchdog-telemetri-stack-read-only-polesan-tui">1.0.9 — Gemini · Antigravity Edition (GA Patch · Stack Health Watchdog, Telemetri Stack Read-Only &amp;amp; Polesan TUI)</a>
     <a class="toc-link lvl-2" href="#108-gemini-antigravity-edition-ga-patch-unified-stack-control-hardened-wsl2-keep-alive">1.0.8 — Gemini · Antigravity Edition (GA Patch · Unified Stack Control &amp;amp; Hardened WSL2 Keep-Alive)</a>
     <a class="toc-link lvl-2" href="#107-gemini-antigravity-edition-ga-patch-windows-native-system-tray-wsl2-keep-alive">1.0.7 — Gemini · Antigravity Edition (GA Patch · Windows Native System Tray &amp;amp; WSL2 Keep-Alive)</a>
