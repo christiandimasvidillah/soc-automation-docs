@@ -1,5 +1,8 @@
 # Version History
 
+## 1.4.0 — Gemini · Antigravity Edition (Minor Release · Automated Shift Scheduler & Post-Shift Hook)
+Adds stdlib-only `soc_automation/shift_scheduler.py` and `socctl.py schedule` driven by `shared/shift_schedule.csv` for edge-triggered shift start (`lead_in_minutes=5`) and off-shift transitions (`HARD_STOP` via `stop-all --disable-autostart` or `SOFT_IDLE` via `mode idle`, `grace_drain_minutes=15`, respecting manual overrides and back-to-back shifts), `systemd --user` 1-minute timer orchestration (`soc-shift-scheduler.timer`), a decoupled optional post-shift hook (`+20m`) for external post-shift workflows, and strictly read-only (`0-write`, CSP-clean) schedule observability across `/api/schedule`, the Web SIEM Console Health view, and the Telegram Control Panel (`soc-control-bot`).
+
 ## 1.3.0 — Gemini · Antigravity Edition (Minor Release · Unified Regression Suite, Gemini 404 Quarantine Observability & 3-Repo Release Orchestrator)
 Adds stdlib-only `scripts/run_regression_suite.py` alongside `socctl.py verify` and optional `socctl.py deploy --verify` pre-deploy verification combining milestone regression suites (`fast`/`core`/`all`), `release_qualification_gate.py`, and `--scan-only` secret scanning into a single JSON report; surfaces strictly read-only (`0-write`, CSP-clean) 24-hour Gemini 404 quarantine telemetry (active count and remaining TTL) directly inside the Telegram Control Panel (`soc-control-bot`) and the Web SIEM Console Health view (`127.0.0.1:8765`); and introduces `scripts/release_orchestrator.py` to automate 3-package builds, `--scan-package` security scans, `updates/applied/` patch restoration with `SHA256SUMS` validation, and mandatory 3-repository GitHub synchronization audits.
 

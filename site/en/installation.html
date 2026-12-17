@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Full Automation Installation (Linux/WSL &amp; Windows Native Launcher) — SOC Automation Platform v1.3.0</title>
+  <title>Full Automation Installation (Linux/WSL &amp; Windows Native Launcher) — SOC Automation Platform v1.4.0</title>
   <link rel="stylesheet" href="../assets/docs.css">
 </head>
 <body data-base="../">
@@ -35,7 +35,7 @@
  </div>
  <a class="version-pill" href="https://github.com/christiandimasvidillah/soc-automation-releases/releases/latest" target="_blank" rel="noopener">
    <span class="dot-live"></span>
-   <span>v1.3.0</span>
+   <span>v1.4.0</span>
  </a>
   </div>
 </header>
@@ -52,7 +52,7 @@
     <div class="nav-group">
       <div class="nav-group-title">Core Operations</div>
       <a class="side-link" href="operations.html">Daily Operations</a>
-      <a class="side-link" href="tui-reference.html">Complete 7-Hub TUI Reference (v1.3.0 · Gemini · Antigravity Edition)</a>
+      <a class="side-link" href="tui-reference.html">Complete 7-Hub TUI Reference (v1.4.0 · Gemini · Antigravity Edition)</a>
       <a class="side-link" href="notifications-viewers.html">Telegram, Status Viewer, and Official Documentation Portal</a>
       <a class="side-link" href="runbooks.html">Operational and Incident Runbooks</a>
     </div>
@@ -92,7 +92,7 @@
  <article class="doc-article">
    <h1 id="full-automation-installation-linuxwsl-windows-native-launcher">Full Automation Installation (Linux/WSL &amp; Windows Native Launcher)</h1>
 <h2 id="linux-wsl-installation-cross-epoch-upgrade">Linux / WSL Installation &amp; Cross-Epoch Upgrade</h2>
-<p>Use the portable installer <code>SOC-Automation-v1.3.0-FULL-INSTALL.zip</code> (<code>python3 install.py --root ~/SOC-Automation</code>) and configure <code>shared/.env</code> (<code>0600</code>) via TUI Hub <code>[3]</code> (<em>All-in-One Config Center</em>). For cross-epoch upgrades from <code>v5.33.3</code> (<code>epoch: 1</code>), apply <code>soc-automation-patch-v1.3.0.zip</code> and <code>soc-automation-manager-tui-v1.3.0.zip</code> after verifying <code>SHA256SUMS</code>.</p>
+<p>Use the portable installer <code>SOC-Automation-v1.4.0-FULL-INSTALL.zip</code> (<code>python3 install.py --root ~/SOC-Automation</code>) and configure <code>shared/.env</code> (<code>0600</code>) via TUI Hub <code>[3]</code> (<em>All-in-One Config Center</em>). For cross-epoch upgrades from <code>v5.33.3</code> (<code>epoch: 1</code>), apply <code>soc-automation-patch-v1.4.0.zip</code> and <code>soc-automation-manager-tui-v1.4.0.zip</code> after verifying <code>SHA256SUMS</code>.</p>
 <h2 id="windows-native-launcher-v109">Windows Native Launcher (<code>v1.0.9</code>)</h2>
 <p>On Windows + WSL2 hosts, run the local shortcut generator from Windows PowerShell to install double-click Desktop &amp; Start Menu <code>.lnk</code> shortcuts (<code>wt.exe -&gt; wsl.exe -&gt; soc-tui</code>) with a custom Antigravity icon:</p>
 <pre><code class="language-powershell">powershell.exe -ExecutionPolicy Bypass -File scripts\install_windows_launcher.ps1 -SocRoot &quot;~/SOC-Automation&quot;
@@ -114,7 +114,7 @@
  </nav>
  <footer class="footer" style="margin-top:44px;padding:22px 0 0;">
    <div class="footer-inner">
-     <span>SOC Automation Platform v1.3.0 · Dimas Vidillah Christian</span>
+     <span>SOC Automation Platform v1.4.0 · Dimas Vidillah Christian</span>
      <a href="../id/installation.html">Switch to Bahasa Indonesia</a>
    </div>
  </footer>
