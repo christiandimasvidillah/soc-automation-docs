@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Riwayat Versi — SOC Automation Platform v1.4.0</title>
+  <title>Riwayat Versi — SOC Automation Platform v1.4.1</title>
   <link rel="stylesheet" href="../assets/docs.css">
 </head>
 <body data-base="../">
@@ -35,7 +35,7 @@
  </div>
  <a class="version-pill" href="https://github.com/christiandimasvidillah/soc-automation-releases/releases/latest" target="_blank" rel="noopener">
    <span class="dot-live"></span>
-   <span>v1.4.0</span>
+   <span>v1.4.1</span>
  </a>
   </div>
 </header>
@@ -52,7 +52,7 @@
     <div class="nav-group">
       <div class="nav-group-title">Operasional</div>
       <a class="side-link" href="operations.html">Operasi Harian</a>
-      <a class="side-link" href="tui-reference.html">Referensi Lengkap TUI 7-Hub (v1.4.0 · Gemini · Antigravity Edition)</a>
+      <a class="side-link" href="tui-reference.html">Referensi Lengkap TUI 7-Hub (v1.4.1 · Gemini · Antigravity Edition)</a>
       <a class="side-link" href="notifications-viewers.html">Telegram, Status Viewer, dan Portal Dokumentasi</a>
       <a class="side-link" href="runbooks.html">Runbook Operasional dan Gangguan</a>
     </div>
@@ -91,6 +91,8 @@
  </div>
  <article class="doc-article">
    <h1 id="riwayat-versi">Riwayat Versi</h1>
+<h2 id="141-gemini-antigravity-edition-patch-release-tui-shift-scheduler-menu-atomic-csv-import">1.4.1 — Gemini · Antigravity Edition (Patch Release · TUI Shift Scheduler Menu &amp; Atomic CSV Import)</h2>
+<p>Menambahkan submenu <strong>Shift Scheduler &amp; CSV Schedule Import</strong> pada TUI Hub <code>[2]</code> (<code>soc_automation/tui/hubs.py</code>) serta sub-perintah CLI <code>socctl.py schedule import --file &lt;path&gt; --mode {merge,replace} [--dry-run]</code>, dilengkapi normalisasi otomatis path Windows <em>Copy as path</em> (<code>"D:\..."</code> → <code>/mnt/d/...</code>), validasi ketat <em>fail-closed</em> per baris CSV sebelum menyentuh produksi, dukungan penggabungan lintas bulan tanpa duplikat (<code>merge</code>), backup otomatis <code>0600</code> di <code>shared/backups/</code>, dan penulisan atomik <code>0600</code> ke <code>shared/shift_schedule.csv</code>.</p>
 <h2 id="140-gemini-antigravity-edition-minor-release-automated-shift-scheduler-post-shift-hook">1.4.0 — Gemini · Antigravity Edition (Minor Release · Automated Shift Scheduler &amp; Post-Shift Hook)</h2>
 <p>Menambahkan <code>soc_automation/shift_scheduler.py</code> (<code>stdlib</code>-only) dan sub-perintah <code>socctl.py schedule</code> berbasis CSV (<code>shared/shift_schedule.csv</code>) yang menjalankan <em>start-all</em> (<code>lead_in_minutes=5</code>) dan mode <em>off-shift</em> (<code>HARD_STOP</code> via <code>stop-all --disable-autostart</code> atau <code>SOFT_IDLE</code> via <code>mode idle</code>, <code>grace_drain_minutes=15</code>) secara <em>edge-triggered</em> (1x per shift, menghormati override manual &amp; shift <em>back-to-back</em>), dilengkapi manajemen timer <code>systemd --user</code> (<code>soc-shift-scheduler.timer</code>), <em>post-shift hook</em> eksternal opsional (<code>+20m</code>) untuk integrasi otomasi pasca-shift terpisah, serta observabilitas <em>read-only</em> (<code>0-write</code>, patuh CSP) pada <code>/api/schedule</code>, kartu <em>Shift Scheduler</em> di Web SIEM Console, dan dasbor Telegram <code>soc-control-bot</code>.</p>
 <h2 id="130-gemini-antigravity-edition-minor-release-unified-regression-suite-observabilitas-karantina-gemini-404-3-repo-release-orchestrator">1.3.0 — Gemini · Antigravity Edition (Minor Release · Unified Regression Suite, Observabilitas Karantina Gemini 404 &amp; 3-Repo Release Orchestrator)</h2>
@@ -172,7 +174,7 @@
  </nav>
  <footer class="footer" style="margin-top:44px;padding:22px 0 0;">
    <div class="footer-inner">
-     <span>SOC Automation Platform v1.4.0 · Dimas Vidillah Christian</span>
+     <span>SOC Automation Platform v1.4.1 · Dimas Vidillah Christian</span>
      <a href="../en/version-history.html">Switch to English</a>
    </div>
  </footer>
@@ -180,6 +182,7 @@
 
   <aside class="toc-rail" aria-label="On this page">
  <div class="toc-title">Di Halaman Ini</div>
+    <a class="toc-link lvl-2" href="#141-gemini-antigravity-edition-patch-release-tui-shift-scheduler-menu-atomic-csv-import">1.4.1 — Gemini · Antigravity Edition (Patch Release · TUI Shift Scheduler Menu &amp;amp; Atomic CSV Import)</a>
     <a class="toc-link lvl-2" href="#140-gemini-antigravity-edition-minor-release-automated-shift-scheduler-post-shift-hook">1.4.0 — Gemini · Antigravity Edition (Minor Release · Automated Shift Scheduler &amp;amp; Post-Shift Hook)</a>
     <a class="toc-link lvl-2" href="#130-gemini-antigravity-edition-minor-release-unified-regression-suite-observabilitas-karantina-gemini-404-3-repo-release-orchestrator">1.3.0 — Gemini · Antigravity Edition (Minor Release · Unified Regression Suite, Observabilitas Karantina Gemini 404 &amp;amp; 3-Repo Release Orchestrator)</a>
     <a class="toc-link lvl-2" href="#120-gemini-antigravity-edition-minor-release-auto-quarantine-model-gemini-404-24-jam-unified-strict-assignee-guard-opsi-a">1.2.0 — Gemini · Antigravity Edition (Minor Release · Auto-Quarantine Model Gemini 404 24 Jam &amp;amp; Unified Strict Assignee Guard Opsi A)</a>

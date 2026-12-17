@@ -1,5 +1,8 @@
 # Version History
 
+## 1.4.1 — Gemini · Antigravity Edition (Patch Release · TUI Shift Scheduler Menu & Atomic CSV Import)
+Adds the interactive **Shift Scheduler & CSV Schedule Import** submenu under TUI Hub `[2]` (`soc_automation/tui/hubs.py`) alongside `socctl.py schedule import --file <path> --mode {merge,replace} [--dry-run]`, supporting automatic Windows Explorer *Copy as path* normalization (`"D:\..."` → `/mnt/d/...`), fail-closed CSV row validation prior to production writes, chronological deduplicated **`merge`** for monthly schedule rollovers, automatic `0600` backups under `shared/backups/`, and atomic `0600` updates to `shared/shift_schedule.csv`.
+
 ## 1.4.0 — Gemini · Antigravity Edition (Minor Release · Automated Shift Scheduler & Post-Shift Hook)
 Adds stdlib-only `soc_automation/shift_scheduler.py` and `socctl.py schedule` driven by `shared/shift_schedule.csv` for edge-triggered shift start (`lead_in_minutes=5`) and off-shift transitions (`HARD_STOP` via `stop-all --disable-autostart` or `SOFT_IDLE` via `mode idle`, `grace_drain_minutes=15`, respecting manual overrides and back-to-back shifts), `systemd --user` 1-minute timer orchestration (`soc-shift-scheduler.timer`), a decoupled optional post-shift hook (`+20m`) for external post-shift workflows, and strictly read-only (`0-write`, CSP-clean) schedule observability across `/api/schedule`, the Web SIEM Console Health view, and the Telegram Control Panel (`soc-control-bot`).
 

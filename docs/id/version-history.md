@@ -1,5 +1,8 @@
 # Riwayat Versi
 
+## 1.4.1 — Gemini · Antigravity Edition (Patch Release · TUI Shift Scheduler Menu & Atomic CSV Import)
+Menambahkan submenu **Shift Scheduler & CSV Schedule Import** pada TUI Hub `[2]` (`soc_automation/tui/hubs.py`) serta sub-perintah CLI `socctl.py schedule import --file <path> --mode {merge,replace} [--dry-run]`, dilengkapi normalisasi otomatis path Windows *Copy as path* (`"D:\..."` → `/mnt/d/...`), validasi ketat *fail-closed* per baris CSV sebelum menyentuh produksi, dukungan penggabungan lintas bulan tanpa duplikat (`merge`), backup otomatis `0600` di `shared/backups/`, dan penulisan atomik `0600` ke `shared/shift_schedule.csv`.
+
 ## 1.4.0 — Gemini · Antigravity Edition (Minor Release · Automated Shift Scheduler & Post-Shift Hook)
 Menambahkan `soc_automation/shift_scheduler.py` (`stdlib`-only) dan sub-perintah `socctl.py schedule` berbasis CSV (`shared/shift_schedule.csv`) yang menjalankan *start-all* (`lead_in_minutes=5`) dan mode *off-shift* (`HARD_STOP` via `stop-all --disable-autostart` atau `SOFT_IDLE` via `mode idle`, `grace_drain_minutes=15`) secara *edge-triggered* (1x per shift, menghormati override manual & shift *back-to-back*), dilengkapi manajemen timer `systemd --user` (`soc-shift-scheduler.timer`), *post-shift hook* eksternal opsional (`+20m`) untuk integrasi otomasi pasca-shift terpisah, serta observabilitas *read-only* (`0-write`, patuh CSP) pada `/api/schedule`, kartu *Shift Scheduler* di Web SIEM Console, dan dasbor Telegram `soc-control-bot`.
 
