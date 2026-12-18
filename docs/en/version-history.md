@@ -1,5 +1,8 @@
 # Version History
 
+## 1.4.2 — Gemini · Antigravity Edition (Hotfix · Shift Scheduler Auto-Start & Soft-Idle Signatures)
+Fixes `START_ALL_failed:TypeError` in `soc_automation/shift_scheduler.py` (`_default_start_stack`) by passing `sync_first=True, enable_autostart=True` instead of `sync=True` to `stack_control.start_all()`, aligns `SOFT_IDLE` callbacks with `FeatureControl.enter_idle_mode()` and `resume_active_mode()`, and adds a real-signature contract regression suite (`tests/test_v142_shift_scheduler_stack_signature.py`).
+
 ## 1.4.1 — Gemini · Antigravity Edition (Patch Release · TUI Shift Scheduler Menu & Atomic CSV Import)
 Adds the interactive **Shift Scheduler & CSV Schedule Import** submenu under TUI Hub `[2]` (`soc_automation/tui/hubs.py`) alongside `socctl.py schedule import --file <path> --mode {merge,replace} [--dry-run]`, supporting automatic Windows Explorer *Copy as path* normalization (`"D:\..."` → `/mnt/d/...`), fail-closed CSV row validation prior to production writes, chronological deduplicated **`merge`** for monthly schedule rollovers, automatic `0600` backups under `shared/backups/`, and atomic `0600` updates to `shared/shift_schedule.csv`.
 

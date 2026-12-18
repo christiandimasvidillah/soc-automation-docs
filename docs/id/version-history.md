@@ -1,5 +1,8 @@
 # Riwayat Versi
 
+## 1.4.2 — Gemini · Antigravity Edition (Hotfix · Shift Scheduler Auto-Start & Soft-Idle Signatures)
+Memperbaiki `START_ALL_failed:TypeError` pada `soc_automation/shift_scheduler.py` (`_default_start_stack`) dengan menyesuaikan argumen pemanggilan `stack_control.start_all()` dari `sync=True` menjadi `sync_first=True, enable_autostart=True`, menyelaraskan callback `SOFT_IDLE` ke `FeatureControl.enter_idle_mode()` dan `resume_active_mode()`, serta menambahkan *contract regression test* (`tests/test_v142_shift_scheduler_stack_signature.py`).
+
 ## 1.4.1 — Gemini · Antigravity Edition (Patch Release · TUI Shift Scheduler Menu & Atomic CSV Import)
 Menambahkan submenu **Shift Scheduler & CSV Schedule Import** pada TUI Hub `[2]` (`soc_automation/tui/hubs.py`) serta sub-perintah CLI `socctl.py schedule import --file <path> --mode {merge,replace} [--dry-run]`, dilengkapi normalisasi otomatis path Windows *Copy as path* (`"D:\..."` → `/mnt/d/...`), validasi ketat *fail-closed* per baris CSV sebelum menyentuh produksi, dukungan penggabungan lintas bulan tanpa duplikat (`merge`), backup otomatis `0600` di `shared/backups/`, dan penulisan atomik `0600` ke `shared/shift_schedule.csv`.
 

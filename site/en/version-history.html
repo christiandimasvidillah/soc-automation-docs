@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Version History — SOC Automation Platform v1.4.1</title>
+  <title>Version History — SOC Automation Platform v1.4.2</title>
   <link rel="stylesheet" href="../assets/docs.css">
 </head>
 <body data-base="../">
@@ -35,7 +35,7 @@
  </div>
  <a class="version-pill" href="https://github.com/christiandimasvidillah/soc-automation-releases/releases/latest" target="_blank" rel="noopener">
    <span class="dot-live"></span>
-   <span>v1.4.1</span>
+   <span>v1.4.2</span>
  </a>
   </div>
 </header>
@@ -52,7 +52,7 @@
     <div class="nav-group">
       <div class="nav-group-title">Core Operations</div>
       <a class="side-link" href="operations.html">Daily Operations</a>
-      <a class="side-link" href="tui-reference.html">Complete 7-Hub TUI Reference (v1.4.1 · Gemini · Antigravity Edition)</a>
+      <a class="side-link" href="tui-reference.html">Complete 7-Hub TUI Reference (v1.4.2 · Gemini · Antigravity Edition)</a>
       <a class="side-link" href="notifications-viewers.html">Telegram, Status Viewer, and Official Documentation Portal</a>
       <a class="side-link" href="runbooks.html">Operational and Incident Runbooks</a>
     </div>
@@ -91,6 +91,8 @@
  </div>
  <article class="doc-article">
    <h1 id="version-history">Version History</h1>
+<h2 id="142-gemini-antigravity-edition-hotfix-shift-scheduler-auto-start-soft-idle-signatures">1.4.2 — Gemini · Antigravity Edition (Hotfix · Shift Scheduler Auto-Start &amp; Soft-Idle Signatures)</h2>
+<p>Fixes <code>START_ALL_failed:TypeError</code> in <code>soc_automation/shift_scheduler.py</code> (<code>_default_start_stack</code>) by passing <code>sync_first=True, enable_autostart=True</code> instead of <code>sync=True</code> to <code>stack_control.start_all()</code>, aligns <code>SOFT_IDLE</code> callbacks with <code>FeatureControl.enter_idle_mode()</code> and <code>resume_active_mode()</code>, and adds a real-signature contract regression suite (<code>tests/test_v142_shift_scheduler_stack_signature.py</code>).</p>
 <h2 id="141-gemini-antigravity-edition-patch-release-tui-shift-scheduler-menu-atomic-csv-import">1.4.1 — Gemini · Antigravity Edition (Patch Release · TUI Shift Scheduler Menu &amp; Atomic CSV Import)</h2>
 <p>Adds the interactive <strong>Shift Scheduler &amp; CSV Schedule Import</strong> submenu under TUI Hub <code>[2]</code> (<code>soc_automation/tui/hubs.py</code>) alongside <code>socctl.py schedule import --file &lt;path&gt; --mode {merge,replace} [--dry-run]</code>, supporting automatic Windows Explorer <em>Copy as path</em> normalization (<code>"D:\..."</code> → <code>/mnt/d/...</code>), fail-closed CSV row validation prior to production writes, chronological deduplicated <strong><code>merge</code></strong> for monthly schedule rollovers, automatic <code>0600</code> backups under <code>shared/backups/</code>, and atomic <code>0600</code> updates to <code>shared/shift_schedule.csv</code>.</p>
 <h2 id="140-gemini-antigravity-edition-minor-release-automated-shift-scheduler-post-shift-hook">1.4.0 — Gemini · Antigravity Edition (Minor Release · Automated Shift Scheduler &amp; Post-Shift Hook)</h2>
@@ -174,7 +176,7 @@
  </nav>
  <footer class="footer" style="margin-top:44px;padding:22px 0 0;">
    <div class="footer-inner">
-     <span>SOC Automation Platform v1.4.1 · Dimas Vidillah Christian</span>
+     <span>SOC Automation Platform v1.4.2 · Dimas Vidillah Christian</span>
      <a href="../id/version-history.html">Switch to Bahasa Indonesia</a>
    </div>
  </footer>
@@ -182,6 +184,7 @@
 
   <aside class="toc-rail" aria-label="On this page">
  <div class="toc-title">On This Page</div>
+    <a class="toc-link lvl-2" href="#142-gemini-antigravity-edition-hotfix-shift-scheduler-auto-start-soft-idle-signatures">1.4.2 — Gemini · Antigravity Edition (Hotfix · Shift Scheduler Auto-Start &amp;amp; Soft-Idle Signatures)</a>
     <a class="toc-link lvl-2" href="#141-gemini-antigravity-edition-patch-release-tui-shift-scheduler-menu-atomic-csv-import">1.4.1 — Gemini · Antigravity Edition (Patch Release · TUI Shift Scheduler Menu &amp;amp; Atomic CSV Import)</a>
     <a class="toc-link lvl-2" href="#140-gemini-antigravity-edition-minor-release-automated-shift-scheduler-post-shift-hook">1.4.0 — Gemini · Antigravity Edition (Minor Release · Automated Shift Scheduler &amp;amp; Post-Shift Hook)</a>
     <a class="toc-link lvl-2" href="#130-gemini-antigravity-edition-minor-release-unified-regression-suite-gemini-404-quarantine-observability-3-repo-release-orchestrator">1.3.0 — Gemini · Antigravity Edition (Minor Release · Unified Regression Suite, Gemini 404 Quarantine Observability &amp;amp; 3-Repo Release Orchestrator)</a>
