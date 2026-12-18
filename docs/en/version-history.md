@@ -1,5 +1,8 @@
 # Version History
 
+## 1.4.3 — Gemini · Antigravity Edition (Patch Release · Targeted Assignee Takeover Allowlist & Telegram Control)
+Adds customizable **Targeted Assignee Takeover Allowlists** (`soc_automation/takeover_policy.py`, `jira_client.py`, `worker_manager.py`, `autofp_service.py`) manageable via TUI Hub `[2]`, `socctl.py takeover`, and Telegram (`/takeover {status,set,on,off,clear,statuses}` plus the `Target Takeover` button), restricting automated takeovers to configured target assignees and active statuses (`Open`, `L1 Analysis`, `Waiting for User Confirmation`, `Waiting`), and hard-blocking `Done` and disposition statuses across Layer-1 & Layer-2 guards.
+
 ## 1.4.2 — Gemini · Antigravity Edition (Hotfix · Shift Scheduler Auto-Start & Soft-Idle Signatures)
 Fixes `START_ALL_failed:TypeError` in `soc_automation/shift_scheduler.py` (`_default_start_stack`) by passing `sync_first=True, enable_autostart=True` instead of `sync=True` to `stack_control.start_all()`, aligns `SOFT_IDLE` callbacks with `FeatureControl.enter_idle_mode()` and `resume_active_mode()`, and adds a real-signature contract regression suite (`tests/test_v142_shift_scheduler_stack_signature.py`).
 

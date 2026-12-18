@@ -1,5 +1,8 @@
 # Riwayat Versi
 
+## 1.4.3 — Gemini · Antigravity Edition (Patch Release · Targeted Assignee Takeover Allowlist & Telegram Control)
+Menambahkan kebijakan **Targeted Assignee Takeover Allowlist** (`soc_automation/takeover_policy.py`, `jira_client.py`, `worker_manager.py`, `autofp_service.py`) yang dapat dikustomisasi melalui TUI Hub `[2]`, `socctl.py takeover`, maupun Telegram (`/takeover {status,set,on,off,clear,statuses}` + tombol `Target Takeover`), membatasi pengambilan alih hanya pada *assignee* target dan status aktif yang diizinkan (`Open`, `L1 Analysis`, `Waiting for User Confirmation`, `Waiting`), serta memblokir keras status `Done` dan disposisi di Layer-1 & Layer-2.
+
 ## 1.4.2 — Gemini · Antigravity Edition (Hotfix · Shift Scheduler Auto-Start & Soft-Idle Signatures)
 Memperbaiki `START_ALL_failed:TypeError` pada `soc_automation/shift_scheduler.py` (`_default_start_stack`) dengan menyesuaikan argumen pemanggilan `stack_control.start_all()` dari `sync=True` menjadi `sync_first=True, enable_autostart=True`, menyelaraskan callback `SOFT_IDLE` ke `FeatureControl.enter_idle_mode()` dan `resume_active_mode()`, serta menambahkan *contract regression test* (`tests/test_v142_shift_scheduler_stack_signature.py`).
 
